@@ -799,3 +799,31 @@
 .pat-app .card-accordion[open] > .card-accordion-body {
   margin-top: 0.75rem;
 }
+
+.pat-app .report-who {
+  margin: 12px 0 16px;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+}
+.pat-app .report-who h4 {
+  margin: 0 0 8px;
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+.pat-app .report-who ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+.pat-app .report-who li {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.pat-app .report-who li strong { color: var(--ink); }
+.pat-app .report-who .report-limits {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+}
