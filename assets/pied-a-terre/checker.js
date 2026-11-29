@@ -72,6 +72,8 @@
     citywidePanel: document.getElementById("citywidePanel"),
     citywideStatsGrid: document.getElementById("citywideStatsGrid"),
     resultSection: document.getElementById("resultSection"),
+    answerBlock: document.getElementById("answerBlock"),
+    searchForm: document.getElementById("searchForm"),
     parcelBadges: document.getElementById("parcelBadges"),
     parcelAddressTitle: document.getElementById("parcelAddressTitle"),
     parcelSubline: document.getElementById("parcelSubline"),
@@ -245,10 +247,11 @@
     try {
       const health = await apiGet("/health");
       if (health.db_ready) {
-        els.statusBadge.textContent = `Live · ${fmtNum(health.parcel_count)} parcels (${health.dataset_version})`;
+        els.statusBadge.textContent = "Live · NYC FY2027 final roll";
+        els.statusBadge.title = `${fmtNum(health.parcel_count)} properties (${health.dataset_version})`;
         els.statusBadge.className = "status-pill ok";
       } else {
-        els.statusBadge.textContent = "Index empty — run scripts/build_db.py";
+        els.statusBadge.textContent = "Data temporarily unavailable";
         els.statusBadge.className = "status-pill err";
       }
       partnerCfg = {
@@ -287,9 +290,9 @@
         });
       }
     } catch (err) {
-      els.statusBadge.textContent = "API offline or unreachable";
+      els.statusBadge.textContent = "Lookup temporarily unavailable";
       els.statusBadge.className = "status-pill err";
-      showError(`Could not reach API /health endpoint: ${err.message}`);
+      showError("The lookup service is not responding right now. Please try again in a minute.");
       return;
     }
 
@@ -297,28 +300,9 @@
       const summary = await apiGet("/v1/stats/cliff-summary");
       const city = summary.citywide || {};
       if (city.parcel_count > 0) {
-        els.citywideMeta.textContent = `Roll ${summary.meta.dof_roll_year || "2027"} Period ${summary.meta.dof_roll_period || "3"} · ${fmtNum(city.above_threshold_count)} parcels above threshold`;
+        els.citywideMeta.textContent = `${fmtNum(city.above_threshold_count)} homes are over the line this year`;
         els.citywideStatsGrid.innerHTML = `
-          <div class="kpi-box">
-            <div class="kpi-label">Indexed Parcels</div>
-            <div class="kpi-value">${fmtNum(city.parcel_count)}</div>
-            <div class="kpi-note">${fmtNum(city.in_scope_count)} covered condo/co-op/Class 1</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">Above Threshold</div>
-            <div class="kpi-value">${fmtNum(city.above_threshold_count)}</div>
-            <div class="kpi-note">Illustrative universe if non-primary</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">Near bracket boundary</div>
-            <div class="kpi-value">${fmtNum(city.near_boundary_count)}</div>
-            <div class="kpi-note">Within 15% of the current lower boundary</div>
-          </div>
-          <div class="kpi-box">
-            <div class="kpi-label">With Linked Protest</div>
-            <div class="kpi-value">${fmtNum(city.protested_above_threshold_count)}</div>
-            <div class="kpi-note">Above threshold carrying DOF protest code</div>
-          </div>
+          <p class="stats-line"><strong>${fmtNum(city.above_threshold_count)}</strong> condos, co-ops and houses are over the surcharge line on the FY2027 city roll, out of <strong>${fmtNum(city.in_scope_count)}</strong> covered homes in New York City.</p>
         `;
         els.citywidePanel.hidden = false;
       }
@@ -491,28 +475,26 @@
     if (needsReview) renderBundleLots();
 
     const badges = [
-      `<span class="badge badge-blue">BBL ${escapeHtml(p.bbl)}</span>`,
-      `<span class="badge badge-blue">${escapeHtml(p.borough_name)}</span>`,
-      `<span class="badge badge-blue">Class ${escapeHtml(p.bldg_class || "N/A")} (Tax Class ${escapeHtml(p.curtaxclass || "?")})</span>`,
+      `<span class="badge badge-blue">${escapeHtml(propertyKind(scope, p))} · Tax Class ${escapeHtml(p.curtaxclass || "?")}</span>`,
     ];
     if (needsReview) {
       badges.push('<span class="badge badge-blue">Combined residence needs review</span>');
     } else if (!exp.in_scope) {
-      badges.push(`<span class="badge badge-green">Outside Pied-a-Terre Residential Schedule</span>`);
+      badges.push(`<span class="badge badge-green">Outside the surcharge</span>`);
     } else if (scope.is_coop_building) {
       badges.push('<span class="badge badge-blue">Unit share estimate</span>');
     } else if (exp.above_entry_threshold) {
-      badges.push(`<span class="badge badge-red">Above Entry Threshold (${fmtPct(exp.statutory_rate_pct)})</span>`);
+      badges.push(`<span class="badge badge-red">Over the line (${fmtPct(exp.statutory_rate_pct)})</span>`);
     } else {
-      badges.push(`<span class="badge badge-green">Below Entry Threshold (0%)</span>`);
+      badges.push(`<span class="badge badge-green">Below the line (0%)</span>`);
     }
     if (assess.has_protest_code) {
-      badges.push(`<span class="badge badge-blue">DOF Protest Code ${escapeHtml(assess.protest_1)}</span>`);
+      badges.push(`<span class="badge badge-blue">Prior value protest on record</span>`);
     }
 
     els.parcelBadges.innerHTML = badges.join("");
     els.parcelAddressTitle.textContent = p.full_address;
-    els.parcelSubline.textContent = `Block ${p.block} · Lot ${p.lot} · ZIP ${p.zip_code || "N/A"}`;
+    els.parcelSubline.textContent = `${p.borough_name || ""} · ZIP ${p.zip_code || "N/A"} · Block ${p.block}, Lot ${p.lot} (BBL ${p.bbl})`;
 
     const displayExposure = scope.is_coop_building && data.coop_default_estimate
       ? data.coop_default_estimate.exposure
@@ -550,13 +532,13 @@
       const canBuy = reportApplies && (reportCfg.dynamic || reportCfg.enabled);
       els.paidReportBox.hidden = !canBuy;
       if (canBuy && els.paidReportBuyBtn) {
-        els.paidReportBuyBtn.textContent = `Order $${reportCfg.priceUsd} Public-Record PDF (Stripe)`;
+        els.paidReportBuyBtn.textContent = `Get the full report ($${reportCfg.priceUsd})`;
       }
     }
 
     if (reportApplies && reportCfg.previewEnabled) {
       els.reportPreviewBtn.href = `${apiBase}/v1/report/sample.pdf`;
-      els.reportPreviewBtn.textContent = "View Sample PDF (Example Unit)";
+      els.reportPreviewBtn.textContent = "See a sample report";
       els.reportPreviewBtn.hidden = false;
     } else {
       els.reportPreviewBtn.hidden = true;
@@ -636,6 +618,7 @@
     nextUrl.searchParams.delete("session_id");
     nextUrl.searchParams.delete("checkout");
     window.history.replaceState({}, "", nextUrl.toString());
+    renderAnswer({ p, scope, assess, exp, displayExposure, reportApplies, needsReview, coopEstimate: data.coop_default_estimate });
     if (newParcel && needsReview && bundleReview.companion) {
       lookUpBundleLot(bundleReview.companion);
     }
@@ -830,6 +813,48 @@
       .join("");
   }
 
+  function propertyKind(scope, p) {
+    if (scope.is_coop_building) return "Co-op building";
+    if (scope.schedule_type === "condo_coop") return "Condo unit";
+    if (scope.in_scope) return "1–3 family house";
+    return `Building class ${p.bldg_class || "N/A"}`;
+  }
+
+  function renderAnswer(ctx) {
+    if (!els.answerBlock) return;
+    const { scope, assess, exp, displayExposure, reportApplies, needsReview, coopEstimate } = ctx;
+    let state = "below";
+    let headline = "Below the line: no surcharge on this value";
+    if (needsReview) { state = "review"; headline = "Check first: this home may combine apartments"; }
+    else if (!exp.in_scope) { state = "out"; headline = "Outside the surcharge"; }
+    else if (scope.is_coop_building) { state = displayExposure.above_entry_threshold ? "over" : "below"; headline = "Co-op: estimate from your shares"; }
+    else if (displayExposure.above_entry_threshold) { state = "over"; headline = "Over the line"; }
+    const value = scope.is_coop_building && coopEstimate ? coopEstimate.estimated_unit_market_value : assess.finmkttot;
+    const valueLabel = scope.is_coop_building ? "Estimated unit value (equal shares)" : "City market value";
+    const canBuy = reportApplies && els.reportCheckoutBtn && !els.reportCheckoutBtn.hidden;
+    const stats = exp.in_scope && !needsReview ? `
+      <dl class="answer-stats">
+        <div><dt>${escapeHtml(valueLabel)}</dt><dd>${fmtUsd(value)}</dd></div>
+        <div><dt>Surcharge rate</dt><dd>${fmtPct(displayExposure.statutory_rate_pct)}</dd></div>
+        <div><dt>Charge per year if not a primary residence</dt><dd>${fmtUsd(displayExposure.annual_surcharge_if_non_primary)}</dd></div>
+      </dl>` : "";
+    const cta = canBuy ? `
+      <div class="answer-cta">
+        <button type="button" class="btn-primary js-unlock-pdf">Get the full report ($${reportCfg.priceUsd})</button>
+        <a class="answer-sample" href="${apiBase}/v1/report/sample.pdf" target="_blank" rel="noopener">See a sample report</a>
+      </div>
+      <p class="answer-trust">Built from public NYC records · Secure payment by Stripe · <a href="../refunds/">Refund policy</a></p>` : "";
+    const deadline = exp.in_scope && scope.tc107_deadline_label
+      ? `<p class="answer-deadline">Appeal deadline (Form TC107): <strong>${escapeHtml(scope.tc107_deadline_label)}</strong></p>` : "";
+    const note = state === "out" ? `<p class="answer-note">${escapeHtml(scope.scope_reason || "")}</p>` : "";
+    [els.reportCheckoutBtn, els.reportPreviewBtn].forEach(function (b) { if (b) b.classList.toggle("dup-hidden", !!canBuy); });
+    els.answerBlock.className = `answer-block answer-${state}`;
+    els.answerBlock.querySelector(".answer-body").innerHTML = `<p class="answer-status">${escapeHtml(headline)}</p>${note}${stats}${deadline}${cta}`;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    els.answerBlock.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    els.answerBlock.focus({ preventScroll: true });
+  }
+
   async function loadParcel(bbl) {
     try {
       clearError();
@@ -884,6 +909,19 @@
       els.acList.hidden = true;
     }
   });
+
+  if (els.searchForm) {
+    els.searchForm.addEventListener("submit", async function (evt) {
+      evt.preventDefault();
+      const q = els.searchInput.value.trim();
+      if (!q) { els.searchInput.focus(); return; }
+      if (/^[1-5]\d{9}$/.test(q)) { els.acList.hidden = true; loadParcel(q); return; }
+      if (!els.acList.hidden && acMatches.length) { selectMatch(acMatches[activeAcIndex >= 0 ? activeAcIndex : 0]); return; }
+      await runAutocomplete(q);
+      if (acMatches.length === 1) selectMatch(acMatches[0]);
+      else if (!acMatches.length) showError("No match found. Try the street number and name, add the apartment, or use the 10-digit BBL from your DOF notice.");
+    });
+  }
 
   els.clearBtn.addEventListener("click", function () {
     els.searchInput.value = "";
@@ -982,7 +1020,7 @@
       await navigator.clipboard.writeText(text);
       els.copyCitationBtn.textContent = "Copied!";
       setTimeout(function () {
-        els.copyCitationBtn.textContent = "Copy Citation & Link";
+        els.copyCitationBtn.textContent = "Copy link";
       }, 1800);
     } catch (_err) {
       showError(`Citation text ready: ${text}`);
@@ -1065,8 +1103,12 @@
       loadParcel(initialBbl);
     } else if (params.get("q")) {
       els.searchInput.value = params.get("q").slice(0, 120);
-      els.searchInput.dispatchEvent(new Event("input", { bubbles: true }));
       els.searchInput.focus();
+      if (els.searchForm && typeof els.searchForm.requestSubmit === "function") {
+        els.searchForm.requestSubmit();
+      } else {
+        els.searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+      }
     }
   });
 })();

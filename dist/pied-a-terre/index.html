@@ -18,8 +18,8 @@
   <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
   <link rel="stylesheet" href="../assets/site.css?v=20261125ux5">
   <link rel="stylesheet" href="../assets/stories.css?v=20261125ux5">
-  <link rel="stylesheet" href="../assets/tools.css?v=20261119calc">
-  <link rel="stylesheet" href="../assets/pied-a-terre/checker.css?v=20261129b">
+  <link rel="stylesheet" href="../assets/tools.css?v=20261129ux">
+  <link rel="stylesheet" href="../assets/pied-a-terre/checker.css?v=20261129ux">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"NYC Pied-a-Terre Surcharge & Live Unit Checker","url":"https://nychousingdata.com/pied-a-terre/","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"Live parcel-level NYC FY2026-27 Department of Finance Final Roll lookup covering 968,294 properties for enacted Phase 1 pied-a-terre surcharge brackets and threshold status.","creator":{"@type":"Person","name":"Pablo Loschi","sameAs":"https://orcid.org/0009-0004-9455-4713"},"isBasedOn":"https://doi.org/10.5281/zenodo.24605004"}</script>
 </head>
 <body>
@@ -45,10 +45,10 @@
     <section class="hero-card">
       <div class="hero-kicker">Pied-à-terre tax · FY2027 city values</div>
       <h1>NYC pied-à-terre tax checker</h1>
-      <p class="hero-sub">Is your condo, co-op or one- to three-family house over the line? Search by street address, ZIP code or BBL to see the city's value, the surcharge bracket and, for a co-op, an estimate from your shares.</p>
-      <p class="muted-line"><strong>First bills due January 1, 2027.</strong> Appeal DOF&#x27;s value or residency determination with Form TC107 by <strong>March 1</strong> (condos and co-ops) or <strong>March 15</strong> (houses). Tax Law Article 30-C, §§ 1350–1356.</p>
+      <p class="hero-sub">Is your condo, co-op or house over the line? Check it free: the city&#x27;s value, the surcharge rate and the yearly charge.</p>
+      <p class="deadline-strip"><strong>First bills due Jan 1, 2027</strong><span aria-hidden="true"> · </span>Appeal with Form TC107 by <strong>March 1</strong> (condos, co-ops) or <strong>March 15</strong> (houses)</p>
 
-      <div class="search-shell">
+      <form id="searchForm" class="search-shell" role="search" autocomplete="off">
         <label class="sr-only" for="parcelSearch">Search by address, BBL or ZIP</label>
         <div class="search-input-row">
           <input
@@ -56,23 +56,24 @@
             type="search"
             autocomplete="off"
             spellcheck="false"
-            placeholder="Try street address (e.g. 20 WEST STREET), 10-digit BBL (1000151102), or ZIP code"
+            placeholder="Address and apt, ZIP or BBL"
             aria-autocomplete="list"
             aria-controls="autocompleteList"
             aria-expanded="false"
           >
           <button id="clearSearchBtn" class="clear-btn" type="button" hidden>Clear</button>
+          <button id="searchSubmitBtn" class="search-submit" type="submit">Check</button>
         </div>
         <ul id="autocompleteList" class="autocomplete-list" role="listbox" hidden></ul>
-      </div>
+      </form>
 
       <div class="search-meta-row">
         <span id="statusBadge" class="status-pill">Connecting to NYC Valuation API...</span>
-        <span class="meta-summary"><span id="citywideMeta"></span> · <a href="https://api.nychousingdata.com/v1/report/sample.pdf" target="_blank" rel="noopener">View Sample PDF (Example Unit)</a></span>
+        <span class="meta-summary"><span id="citywideMeta"></span> · <a href="https://api.nychousingdata.com/v1/report/sample.pdf" target="_blank" rel="noopener">See a sample report</a></span>
       </div>
 
-      <div id="examplePills" class="preset-row" aria-label="Sample lookups"></div>
-      <p class="privacy-line"><strong>Privacy &amp; Security:</strong> Lookups are anonymous; we do not store searched addresses, names, emails, or payment cards on our server. All $79 checkouts run directly on Stripe.</p>
+      <div class="preset-wrap"><span class="preset-label">Try:</span><div id="examplePills" class="preset-row" aria-label="Sample lookups"></div></div>
+      <p class="privacy-line">Built from public NYC records · Lookups are anonymous: no searched addresses, names, emails or cards are stored · $79 checkout runs on Stripe · Tax Law Article 30-C, §§ 1350–1356</p>
     </section>
 
     <section id="errorBanner" class="alert-banner" hidden></section>
@@ -85,15 +86,18 @@
 
     <section id="resultSection" class="results-stack" hidden>
       <article class="card parcel-header-card">
+        <div id="answerBlock" class="answer-block" tabindex="-1" aria-live="polite">
+          <h2 id="parcelAddressTitle">Parcel Address</h2>
+          <div class="answer-body"></div>
+        </div>
         <div class="parcel-top">
           <div>
             <div class="badge-row" id="parcelBadges"></div>
-            <h2 id="parcelAddressTitle">Parcel Address</h2>
             <p id="parcelSubline" class="muted-line"></p>
           </div>
           <div class="action-buttons">
-            <button id="copyCitationBtn" class="btn-secondary" type="button">Copy Citation &amp; Link</button>
-            <a id="reportPreviewBtn" class="btn-secondary" href="https://api.nychousingdata.com/v1/report/sample.pdf" target="_blank" rel="noopener" hidden>View Sample PDF (Example Unit)</a>
+            <button id="copyCitationBtn" class="btn-secondary" type="button">Copy link</button>
+            <a id="reportPreviewBtn" class="btn-secondary" href="https://api.nychousingdata.com/v1/report/sample.pdf" target="_blank" rel="noopener" hidden>See a sample report</a>
             <a id="reportCheckoutBtn" class="btn-primary" href="#" target="_blank" rel="noopener" hidden></a>
             <a id="partnerInquiryBtn" class="btn-secondary" href="#" target="_blank" rel="noopener" hidden></a>
           </div>
@@ -107,8 +111,8 @@
             <p class="muted-line">Includes 4 server-locked sections not shown free on screen: DOF rental-income valuation &amp; assigned rental comps, a 12-unit building peer table, prior DOF protest code &amp; attorney group, and nearby ACRIS recorded sales with a printable TC107 checklist.</p>
           </div>
           <div class="paid-report-actions">
-            <button id="paidReportBuyBtn" type="button" class="btn-primary js-unlock-pdf">Order $79 Public-Record PDF (Stripe)</button>
-            <a class="btn-secondary" href="https://api.nychousingdata.com/v1/report/sample.pdf" target="_blank" rel="noopener">View 2-Page Sample PDF</a>
+            <button id="paidReportBuyBtn" type="button" class="btn-primary js-unlock-pdf">Get the full report ($79)</button>
+            <a class="btn-secondary" href="https://api.nychousingdata.com/v1/report/sample.pdf" target="_blank" rel="noopener">See a sample report</a>
           </div>
         </div>
 
@@ -226,7 +230,7 @@
           </ul>
           <div class="how-to-buy">
             <strong>How to order ($79 unit PDF):</strong>
-            <span>1. Search your apartment or BBL above. 2. When your result sits above the surcharge line, click <em>Order $79 Public-Record PDF</em> right on the parcel card. 3. Pay on Stripe and download immediately.</span>
+            <span>1. Search your apartment or BBL above. 2. When your result sits above the surcharge line, click <em>Get the full report ($79)</em> in the result. 3. Pay on Stripe and download immediately.</span>
             <span class="how-to-buy-links"><a href="./?bbl=1011714520">See live Buy button example (1 West End Ave #20A) →</a> · <a href="for-buildings/">Board or manager? Building summary ($149 / $99) →</a></span>
           </div>
         </div>
@@ -304,7 +308,7 @@
     window.PIED_A_TERRE_API_BASE = "https://api.nychousingdata.com";
   </script>
   <script type="module" src="../assets/theme.js?v=20261116bat2"></script>
-  <script src="../assets/pied-a-terre/checker.js?v=20261127b"></script>
+  <script src="../assets/pied-a-terre/checker.js?v=20261129ux"></script>
   <script type="module" src="../assets/analytics.js"></script>
 </body>
 </html>

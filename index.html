@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/site.css?v=20261126home">
   <link rel="stylesheet" href="./assets/stories.css?v=20261126home">
-  <link rel="stylesheet" href="./assets/tools.css?v=20261119calc">
+  <link rel="stylesheet" href="./assets/tools.css?v=20261129ux">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://nychousingdata.com/#website", "name": "NYC Housing Data", "alternateName": "Reading the Housing Record", "url": "https://nychousingdata.com/", "description": "Independent research and open public-record benchmark on New York City housing transactions.", "publisher": {"@id": "https://nychousingdata.com/#author"}}, {"@type": "Person", "@id": "https://nychousingdata.com/#author", "name": "Pablo Loschi", "url": "https://nychousingdata.com/#about", "sameAs": ["https://orcid.org/0009-0004-9455-4713", "https://scholar.google.com/citations?user=bdzZzDoAAAAJ&hl=en", "https://github.com/pgold30"]}]}</script>
   <link rel="stylesheet" href="assets/research-explorer.css?v=20261116bat2">
 </head>
@@ -41,8 +41,14 @@
         <h1>New York’s housing records, explained</h1>
         <p class="lead">Public property files mix market trades with tax notches, statutory deed formulas, and billing-lot keys. These studies and open tables link New York City sales to deeds, mortgages, and property tax bills to show what the records measure and what they miss.</p>
         <p class="hero-metrics"><span>729,047 sales (2016–2025)</span> · <span>4 NYC studies + 1 simulation note</span> · <span>Open post-ZTRAX NYC benchmark</span> · <span>CC BY 4.0 on Zenodo</span></p>
+        <form class="home-search" action="pied-a-terre/" method="get" role="search">
+          <label for="homeSearch">Is your condo, co-op or house over the pied-à-terre tax line? Check it free.</label>
+          <div class="home-search-row">
+            <input id="homeSearch" name="q" type="search" placeholder="Address and apt, ZIP or BBL" autocomplete="off" enterkeyhint="search" required>
+            <button type="submit">Check</button>
+          </div>
+        </form>
         <div class="action-row">
-          <a class="tool-button" href="pied-a-terre/">Pied-à-terre tax checker</a>
           <a class="tool-button secondary" href="#papers">Read the research</a>
           <a class="tool-button secondary" href="data/">Dataset &amp; code</a>
           <a class="tool-button secondary" href="guide/">Understand a property record</a>
@@ -69,7 +75,7 @@
           <span>Compare New York’s buyer mansion tax and mortgage recording tax across prices, loan amounts, and CEMA refinancing structures.</span>
         </a>
       </div>
-      <p class="fine-print" style="margin:14px 0 0"><strong>March 1, 2027 pied-à-terre guides:</strong> <a href="pied-a-terre/tax-list/">Pied-à-terre tax list</a> · <a href="pied-a-terre/houses/">Houses over $5M</a> · <a href="pied-a-terre/coop-shares/">Co-op share calculator</a> · <a href="pied-a-terre/exemptions/">Exemptions, LLCs &amp; trusts</a> · <a href="tc107-guide/">Form TC107 Guide</a> · <a href="condo-rental-comps/">Rental Comps (RPTL § 581)</a> · <a href="march-1-deadline/">Appeal deadlines</a> · <a href="explore/">Linked Sales Explorer</a></p>
+      <p class="fine-print home-guides">Pied-à-terre guides: <a href="tc107-guide/">How to appeal (Form TC107)</a> · <a href="march-1-deadline/">Deadlines</a> · <a href="pied-a-terre/exemptions/">Exemptions</a> · <a href="pied-a-terre/coop-shares/">Co-op shares</a></p>
     </div></section>
 
     <section class="section home-latest" id="latest-stories"><div class="wrap">
