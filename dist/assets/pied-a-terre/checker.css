@@ -801,29 +801,48 @@
 }
 
 .pat-app .report-who {
-  margin: 12px 0 16px;
-  padding: 13px 16px;
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+  padding: 16px 18px 14px;
   border: 1px solid var(--line);
-  border-radius: 7px;
+  border-radius: 8px;
   background: var(--paper);
 }
 .pat-app .report-who h4 {
-  margin: 0 0 8px;
-  font-size: 0.98rem;
+  margin: 0 0 12px;
+  font-size: 1rem;
   color: var(--ink);
 }
 .pat-app .report-who ul {
+  list-style: none;
   margin: 0;
-  padding-left: 1.1rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
 }
 .pat-app .report-who li {
-  margin: 0 0 8px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--blue);
+  border-radius: 6px;
+  background: var(--white, #fff);
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   line-height: 1.5;
 }
-.pat-app .report-who li strong { color: var(--ink); }
+.pat-app .report-who li strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.35;
+}
 .pat-app .report-who .report-limits {
-  margin: 8px 0 0;
-  font-size: 0.82rem;
+  margin: 12px 0 0;
+  font-size: 0.8rem;
+}
+@media (max-width: 900px) {
+  .pat-app .report-who ul { grid-template-columns: minmax(0, 1fr); }
 }
