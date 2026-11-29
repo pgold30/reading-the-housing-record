@@ -930,3 +930,4 @@
 }
 
 .dup-hidden{display:none!important}
+.pat-app .answer-block:focus,.pat-app .answer-block:focus-visible{outline:none}
