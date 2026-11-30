@@ -907,7 +907,8 @@
             <button type="button" class="btn-primary js-unlock-pdf">Get the full report ($${reportCfg.priceUsd})</button>
             <a class="answer-sample" href="${apiBase}/v1/report/sample.pdf" target="_blank" rel="noopener">See a sample report</a>
           </div>
-          <p class="answer-trust">Two-page PDF from public NYC records · Secure payment by Stripe · <a href="../refunds/">Refund policy</a></p>
+          <p class="answer-proof">Checked against <a href="../stories/first-second-home-tax-bills/">200 public November 2026 tax bills</a>.</p>
+          <p class="answer-trust">Two-page PDF from public NYC records · Secure payment by Stripe · <a href="../refunds/">Refund policy</a> · Questions? <a href="mailto:loschi.pablo@gmail.com?subject=Pied-%C3%A0-terre%20report%20question">Email Pablo</a></p>
         </div>
       </div>` : "";
     const nextSteps = !canBuy && !needsApt && !needsReview ? `

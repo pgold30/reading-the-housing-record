@@ -963,3 +963,4 @@ body .pat-app .hero-kicker{font-size:.78rem}
 .sticky-buy .btn-primary{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:6px;padding:0 16px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer}
 .sticky-buy .btn-primary:focus-visible{outline:3px solid #e29833;outline-offset:2px}
 @media(max-width:520px){.pat-app .answer-next span{display:none}.pat-app .answer-next a{display:block}}
+.pat-app .answer-proof{margin:4px 0 2px;font-size:.84rem;font-weight:600}
