@@ -890,6 +890,9 @@
         <div><dt>Surcharge rate</dt><dd>${fmtPct(displayExposure.statutory_rate_pct)}</dd></div>
         <div><dt>Charge per year if not a primary residence</dt><dd>${fmtUsd(displayExposure.annual_surcharge_if_non_primary)}</dd></div>
       </dl>` : "";
+    const nearBelow = stats && state === "below" && Number.isFinite(value) &&
+      value >= 0.9 * displayExposure.entry_threshold && value < displayExposure.entry_threshold
+      ? '<p class="answer-note">Values close to the line can change on appeal or in next year\'s roll.</p>' : "";
     const deadlineShort = String(scope.tc107_deadline_label || "").replace(/\s*\(.*\)$/, "");
     const cta = canBuy ? `
       <p class="answer-why">If this is a primary residence, or the city's value looks too high, an appeal on Form TC107 by <strong>${escapeHtml(deadlineShort)}</strong> can remove or lower the charge. The report gathers the public records for it. It does not suggest a value to claim or promise an outcome.</p>
@@ -920,7 +923,7 @@
     [els.reportCheckoutBtn, els.reportPreviewBtn].forEach(function (b) { if (b) b.classList.toggle("dup-hidden", !!canBuy); });
     updateStickyBuy(canBuy ? `${fmtUsd(displayExposure.annual_surcharge_if_non_primary)}/yr if not a primary residence` : "");
     els.answerBlock.className = `answer-block answer-${state}`;
-    els.answerBlock.querySelector(".answer-body").innerHTML = `<p class="answer-status">${escapeHtml(headline)}</p>${note}${picker}${stats}${deadline}${cta}${nextSteps}`;
+    els.answerBlock.querySelector(".answer-body").innerHTML = `<p class="answer-status">${escapeHtml(headline)}</p>${note}${picker}${stats}${nearBelow}${deadline}${cta}${nextSteps}`;
     const aptSelect = document.getElementById("coopAptSelect");
     if (aptSelect) {
       aptSelect.addEventListener("change", function () {
