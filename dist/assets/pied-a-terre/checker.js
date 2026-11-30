@@ -487,18 +487,10 @@
     ];
     if (needsReview) {
       badges.push('<span class="badge badge-blue">Combined residence needs review</span>');
-    } else if (!exp.in_scope) {
-      badges.push(`<span class="badge badge-green">Outside the surcharge</span>`);
     } else if (scope.is_coop_building && dofUnit) {
-      badges.push(`<span class="badge badge-blue">Apt ${escapeHtml(coopUnits.selected)} · DOF apartment value</span>`);
-    } else if (needsApt) {
-      badges.push('<span class="badge badge-blue">DOF lists apartment values</span>');
-    } else if (scope.is_coop_building) {
-      badges.push('<span class="badge badge-blue">Unit share estimate</span>');
-    } else if (exp.above_entry_threshold) {
-      badges.push(`<span class="badge badge-red">Over the line (${fmtPct(exp.statutory_rate_pct)})</span>`);
-    } else {
-      badges.push(`<span class="badge badge-green">Below the line (0%)</span>`);
+      badges.push('<span class="badge badge-blue">Value from DOF\'s apartment record</span>');
+    } else if (scope.is_coop_building && !needsApt) {
+      badges.push('<span class="badge badge-blue">Equal-share estimate</span>');
     }
     if (assess.has_protest_code) {
       badges.push(`<span class="badge badge-blue">Prior value protest on record</span>`);
@@ -546,7 +538,7 @@
 
     if (els.paidReportBox) {
       const canBuy = reportApplies && (reportCfg.dynamic || reportCfg.enabled);
-      els.paidReportBox.hidden = !canBuy;
+      els.paidReportBox.hidden = true;
       if (canBuy && els.paidReportBuyBtn) {
         els.paidReportBuyBtn.textContent = `Get the full report ($${reportCfg.priceUsd})`;
       }
@@ -843,6 +835,36 @@
     return `Building class ${p.bldg_class || "N/A"}`;
   }
 
+  let stickyBuy = null;
+  let answerVisible = true;
+  function updateStickyBuy(text) {
+    if (!stickyBuy) {
+      stickyBuy = document.createElement("div");
+      stickyBuy.className = "sticky-buy";
+      stickyBuy.hidden = true;
+      stickyBuy.innerHTML = `<span class="sticky-buy-text"></span><button type="button" class="btn-primary js-unlock-pdf">Get the report ($${reportCfg.priceUsd})</button>`;
+      document.body.appendChild(stickyBuy);
+      if ("IntersectionObserver" in window && els.answerBlock) {
+        new IntersectionObserver(function (entries) {
+          answerVisible = entries[0].isIntersecting;
+          stickyBuy.hidden = !stickyBuy.dataset.on || answerVisible;
+        }).observe(els.answerBlock);
+      }
+    }
+    stickyBuy.dataset.on = text ? "1" : "";
+    stickyBuy.querySelector(".sticky-buy-text").textContent = text;
+    stickyBuy.hidden = !text || answerVisible;
+  }
+
+  document.addEventListener("click", function (evt) {
+    const again = evt.target.closest && evt.target.closest(".js-search-again");
+    if (!again) return;
+    evt.preventDefault();
+    els.searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
+    els.searchInput.focus({ preventScroll: true });
+    els.searchInput.select();
+  });
+
   function renderAnswer(ctx) {
     if (!els.answerBlock) return;
     const { p, scope, assess, exp, displayExposure, reportApplies, needsReview, coopEstimate, coopUnits, dofUnit, needsApt } = ctx;
@@ -868,18 +890,35 @@
         <div><dt>Surcharge rate</dt><dd>${fmtPct(displayExposure.statutory_rate_pct)}</dd></div>
         <div><dt>Charge per year if not a primary residence</dt><dd>${fmtUsd(displayExposure.annual_surcharge_if_non_primary)}</dd></div>
       </dl>` : "";
+    const deadlineShort = String(scope.tc107_deadline_label || "").replace(/\s*\(.*\)$/, "");
     const cta = canBuy ? `
-      <div class="answer-cta">
-        <button type="button" class="btn-primary js-unlock-pdf">Get the full report ($${reportCfg.priceUsd})</button>
-        <a class="answer-sample" href="${apiBase}/v1/report/sample.pdf" target="_blank" rel="noopener">See a sample report</a>
-      </div>
-      <p class="answer-trust">Built from public NYC records · Secure payment by Stripe · <a href="../refunds/">Refund policy</a></p>` : "";
+      <p class="answer-why">If this is a primary residence, or the city's value looks too high, an appeal on Form TC107 by <strong>${escapeHtml(deadlineShort)}</strong> can remove or lower the charge. The report gathers the public records for it. It does not suggest a value to claim or promise an outcome.</p>
+      <div class="answer-offer">
+        <a class="answer-thumb" href="${apiBase}/v1/report/sample.pdf" target="_blank" rel="noopener" aria-label="Open a sample report">
+          <img src="../assets/pied-a-terre/sample-unit-page1.png?v=20261126n" alt="" width="935" height="1210" loading="lazy">
+        </a>
+        <div class="answer-offer-body">
+          <ul class="answer-includes">
+            <li>How DOF valued the building and the rentals it compared it with</li>
+            <li>Recorded sales and other units' city values</li>
+            <li>A TC107 checklist to print</li>
+          </ul>
+          <div class="answer-cta">
+            <button type="button" class="btn-primary js-unlock-pdf">Get the full report ($${reportCfg.priceUsd})</button>
+            <a class="answer-sample" href="${apiBase}/v1/report/sample.pdf" target="_blank" rel="noopener">See a sample report</a>
+          </div>
+          <p class="answer-trust">Two-page PDF from public NYC records · Secure payment by Stripe · <a href="../refunds/">Refund policy</a></p>
+        </div>
+      </div>` : "";
+    const nextSteps = !canBuy && !needsApt && !needsReview ? `
+      <p class="answer-next"><a href="#parcelSearch" class="js-search-again">Check another address</a><span aria-hidden="true"> · </span><a href="got-a-bill/">Got a bill? What to check</a></p>` : "";
     const deadline = exp.in_scope && scope.tc107_deadline_label
       ? `<p class="answer-deadline">Appeal deadline (Form TC107): <strong>${escapeHtml(scope.tc107_deadline_label)}</strong></p>` : "";
     const note = state === "out" ? `<p class="answer-note">${escapeHtml(scope.scope_reason || "")}</p>` : "";
     [els.reportCheckoutBtn, els.reportPreviewBtn].forEach(function (b) { if (b) b.classList.toggle("dup-hidden", !!canBuy); });
+    updateStickyBuy(canBuy ? `${fmtUsd(displayExposure.annual_surcharge_if_non_primary)}/yr if not a primary residence` : "");
     els.answerBlock.className = `answer-block answer-${state}`;
-    els.answerBlock.querySelector(".answer-body").innerHTML = `<p class="answer-status">${escapeHtml(headline)}</p>${note}${picker}${stats}${deadline}${cta}`;
+    els.answerBlock.querySelector(".answer-body").innerHTML = `<p class="answer-status">${escapeHtml(headline)}</p>${note}${picker}${stats}${deadline}${cta}${nextSteps}`;
     const aptSelect = document.getElementById("coopAptSelect");
     if (aptSelect) {
       aptSelect.addEventListener("change", function () {

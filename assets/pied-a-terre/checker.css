@@ -944,3 +944,22 @@ body .pat-app .hero-kicker{font-size:.78rem}
 .pat-app .apt-picker label{font-weight:600;font-size:.97rem}
 .pat-app .apt-picker select{min-height:44px;min-width:140px;padding:8px 12px;font:inherit;font-size:1rem;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:6px}
 .pat-app .apt-picker select:focus-visible{outline:3px solid #e29833;outline-offset:2px}
+
+/* 2026-11-30 One decision area in the answer box */
+.pat-app .answer-why{margin:12px 0 10px;font-size:.97rem;line-height:1.5}
+.pat-app .answer-offer{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start;margin-top:6px}
+.pat-app .answer-thumb{display:block;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff}
+.pat-app .answer-thumb img{display:block;width:100%;height:auto}
+.pat-app .answer-includes{margin:0 0 10px;padding-left:18px;font-size:.97rem;line-height:1.5}
+.pat-app .answer-includes li{margin:2px 0}
+.pat-app .answer-next{margin:12px 0 0;font-size:.97rem}
+.pat-app .answer-next a{display:inline-block;padding:8px 0;font-weight:600}
+.sticky-buy{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--white);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.sticky-buy[hidden]{display:none}
+.sticky-buy-text{font-size:.9rem;font-weight:600;line-height:1.3}
+.sticky-buy .btn-primary{flex:none;min-height:44px;white-space:nowrap}
+@media(min-width:761px){.sticky-buy{display:none!important}}
+@media(max-width:520px){.pat-app .answer-offer{grid-template-columns:72px minmax(0,1fr);gap:12px}}
+.sticky-buy .btn-primary{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:6px;padding:0 16px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer}
+.sticky-buy .btn-primary:focus-visible{outline:3px solid #e29833;outline-offset:2px}
+@media(max-width:520px){.pat-app .answer-next span{display:none}.pat-app .answer-next a{display:block}}
