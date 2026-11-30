@@ -931,3 +931,11 @@
 
 .dup-hidden{display:none!important}
 .pat-app .answer-block:focus,.pat-app .answer-block:focus-visible{outline:none}
+/* 2026-11-29 Type scale: kicker .78rem · small .84rem · body .97rem · lead 1.06rem · h3 1.15rem · h2 1.45rem · h1 */
+body .pat-app .hero-card h1{font-size:clamp(1.85rem,3vw,2.4rem)}
+body .pat-app .card h2{font-size:1.45rem}
+body .pat-app .value-col h3,body .pat-app .b2b-item h3,body .pat-app .report-who h4{font-size:1.15rem}
+body .pat-app .hero-sub{font-size:1.06rem}
+body .pat-app .deadline-strip,body .pat-app .value-col p,body .pat-app .value-list li,body .pat-app .how-to-buy,body .pat-app .how-to-buy span,body .pat-app .how-to-buy strong,body .pat-app .report-who li,body .pat-app .report-who li strong,body .pat-app .b2b-item p,body .pat-app .muted-line,body .pat-app .alert-banner,body .pat-app .b2b-actions a{font-size:.97rem}
+body .pat-app .privacy-line,body .pat-app .report-who .report-limits,body .pat-app .meta-summary,body .pat-app .preset-label,body .pat-app .how-to-buy .how-to-buy-links,body .pat-app .sample-preview-card span,body .pat-app .status-pill{font-size:.84rem}
+body .pat-app .hero-kicker{font-size:.78rem}
