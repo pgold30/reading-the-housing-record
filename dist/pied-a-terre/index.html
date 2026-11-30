@@ -107,8 +107,8 @@
 
         <div id="paidReportBox" class="paid-report-box" hidden>
           <div class="paid-report-copy">
-            <strong>Unlock the full 2-page Public-Record Assessment Report ($79)</strong>
-            <p class="muted-line">Includes 4 server-locked sections not shown free on screen: DOF rental-income valuation &amp; assigned rental comps, a 12-unit building peer table, prior DOF protest code &amp; attorney group, and nearby ACRIS recorded sales with a printable TC107 checklist.</p>
+            <strong>What's in the $79 report</strong>
+            <p class="muted-line">Two pages that add what the free check leaves out: how DOF valued the building from rental income and which rentals it compared it with, other units in the building, any past value protest, recorded sales nearby, and a TC107 checklist to print.</p>
           </div>
           <div class="paid-report-actions">
             <button id="paidReportBuyBtn" type="button" class="btn-primary js-unlock-pdf">Get the full report ($79)</button>
@@ -138,12 +138,12 @@
 
       <div class="two-col-grid">
         <article class="card cliff-card">
-          <h3>Phase 1 surcharge and thresholds</h3>
+          <h3>Rates and lines</h3>
           <div id="cliffDetails"></div>
         </article>
 
         <article class="card assessment-card">
-          <h3>DOF Assessment &amp; Protest Record</h3>
+          <h3>The city's assessment</h3>
           <div id="assessmentDetails"></div>
         </article>
       </div>
@@ -151,7 +151,7 @@
       <article id="coopCalculatorCard" class="card coop-card" hidden>
         <div class="card-head-split">
           <div>
-            <h3>Co-op Unit Share Estimator</h3>
+            <h3>Estimate from your co-op shares</h3>
             <p class="muted-line">
               NYC DOF assesses cooperative buildings as a single parcel. Enter your apartment shares
               or ownership percentage to estimate unit exposure against the $1,000,000 co-op threshold.
@@ -182,7 +182,7 @@
       <div class="two-col-grid">
         <article class="card building-card">
           <details class="card-accordion" open>
-            <summary class="card-accordion-summary">Building &amp; Block Exposure</summary>
+            <summary class="card-accordion-summary">Your building</summary>
             <div class="card-accordion-body">
               <div class="card-head-split">
                 <span class="small-note">Compare neighboring units and block exposure.</span>
@@ -196,7 +196,7 @@
 
         <article class="card acris-card">
           <details class="card-accordion" open>
-            <summary class="card-accordion-summary">Linked ACRIS Deed &amp; Mortgage Sales</summary>
+            <summary class="card-accordion-summary">Recorded sales</summary>
             <div class="card-accordion-body">
               <div id="acrisSalesWrap"></div>
             </div>
@@ -206,7 +206,7 @@
 
       <article class="card caveats-card">
         <details class="card-accordion" open>
-          <summary class="card-accordion-summary">Statutory Scope &amp; Important Disclaimers</summary>
+          <summary class="card-accordion-summary">Rules and fine print</summary>
           <div class="card-accordion-body">
             <ul id="disclaimersList" class="caveat-list"></ul>
           </div>
@@ -308,7 +308,7 @@
     window.PIED_A_TERRE_API_BASE = "https://api.nychousingdata.com";
   </script>
   <script type="module" src="../assets/theme.js?v=20261116bat2"></script>
-  <script src="../assets/pied-a-terre/checker.js?v=20261130coop2"></script>
+  <script src="../assets/pied-a-terre/checker.js?v=20261130plain"></script>
   <script type="module" src="../assets/analytics.js"></script>
 </body>
 </html>

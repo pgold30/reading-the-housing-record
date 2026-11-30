@@ -614,7 +614,7 @@
       </div>
     `;
 
-    els.primaryKpiGrid.hidden = needsReview || needsApt;
+    els.primaryKpiGrid.hidden = true;
     els.cliffDetails.closest(".cliff-card").hidden = needsReview;
     renderCliffPanel(scope, displayExposure);
     renderAssessmentPanel(p, assess, scope);
@@ -652,18 +652,21 @@
     const cliff = exp.cliff;
     const next = exp.next_threshold_above;
     const rows = [
-      `<tr><th>Schedule Type</th><td>${escapeHtml(exp.schedule_type)}</td></tr>`,
-      `<tr><th>Entry Threshold</th><td>${fmtUsd(exp.entry_threshold)}</td></tr>`,
-      `<tr><th>Statutory Bracket</th><td>${escapeHtml(exp.band_label)}</td></tr>`,
+      `<tr><th>Property type</th><td>${exp.schedule_type === "house_1_to_3" ? "1–3 family house (Class 1)" : "Condo or co-op (Class 2)"}</td></tr>`,
+      `<tr><th>Surcharge line</th><td>${fmtUsd(exp.entry_threshold)}</td></tr>`,
+      `<tr><th>Rate band</th><td>${escapeHtml(exp.band_label)}</td></tr>`,
     ];
+    if (exp.phase1_two_year_total) {
+      rows.push(`<tr><th>Two-year total if not a primary residence (July 2026–June 2028)</th><td>${fmtUsd(exp.phase1_two_year_total)}</td></tr>`);
+    }
     if (cliff) {
       rows.push(
-        `<tr><th>Next Lower Bracket Boundary</th><td>${fmtUsd(cliff.next_lower_bracket_boundary)}</td></tr>`
+        `<tr><th>Lower edge of this rate band</th><td>${fmtUsd(cliff.next_lower_bracket_boundary)}</td></tr>`
       );
     }
     if (next) {
       rows.push(
-        `<tr><th>Headroom Before ${fmtPct(next.next_rate_pct)} Band</th><td>${fmtUsd(next.headroom_dollars)} (${fmtPct(next.headroom_pct)})</td></tr>`
+        `<tr><th>Room before the ${fmtPct(next.next_rate_pct)} band</th><td>${fmtUsd(next.headroom_dollars)} (${fmtPct(next.headroom_pct)})</td></tr>`
       );
     }
 
@@ -679,22 +682,22 @@
 
   function renderAssessmentPanel(p, assess, scope) {
     const unitRow = scope.is_coop_building
-      ? `<tr><th>Units / Co-op Apts</th><td>${p.units ?? "N/A"} / ${p.coop_apts ?? "N/A"}</td></tr>`
-      : `<tr><th>Residential Units</th><td>${p.units ?? "N/A"}</td></tr>`;
+      ? `<tr><th>Units / co-op apartments</th><td>${p.units ?? "N/A"} / ${p.coop_apts ?? "N/A"}</td></tr>`
+      : `<tr><th>Residential units</th><td>${p.units ?? "N/A"}</td></tr>`;
     const protestVal = assess.protest_details_gated
       ? `Yes — code &amp; attorney group in $${reportCfg.priceUsd} PDF`
       : `${escapeHtml(assess.protest_1 || "None")} / ${escapeHtml(assess.attorney_group1 || "None")}`;
     els.assessmentDetails.innerHTML = `
       <table class="kv-table">
-        <tr><th>Roll Year / Period</th><td>${escapeHtml(p.year)} / Period ${escapeHtml(p.period)} (Final)</td></tr>
-        <tr><th>Prior Year Market Value</th><td>${fmtUsd(assess.pymkttot)}</td></tr>
-        <tr><th>Final Actual Assessed Total</th><td>${fmtUsd(assess.finacttot)}</td></tr>
-        <tr><th>Final Taxable Total</th><td>${fmtUsd(assess.fintxbtot)}</td></tr>
-        <tr><th>Assessed / Market Ratio</th><td>${assess.assessed_to_market_ratio !== null ? fmtPct(assess.assessed_to_market_ratio * 100, 2) : "N/A"}</td></tr>
-        <tr><th>Year Built / Gross SqFt</th><td>${p.yrbuilt || "N/A"} / ${p.gross_sqft ? fmtNum(p.gross_sqft) : "N/A"} sqft</td></tr>
+        <tr><th>Assessment roll</th><td>${escapeHtml(p.year)} / Period ${escapeHtml(p.period)} (Final)</td></tr>
+        <tr><th>Last year's market value</th><td>${fmtUsd(assess.pymkttot)}</td></tr>
+        <tr><th>Assessed value</th><td>${fmtUsd(assess.finacttot)}</td></tr>
+        <tr><th>Taxable value</th><td>${fmtUsd(assess.fintxbtot)}</td></tr>
+        <tr><th>Assessed value as share of market value</th><td>${assess.assessed_to_market_ratio !== null ? fmtPct(assess.assessed_to_market_ratio * 100, 2) : "N/A"}</td></tr>
+        <tr><th>Year built / floor area</th><td>${p.yrbuilt || "N/A"} / ${p.gross_sqft ? fmtNum(p.gross_sqft) : "N/A"} sqft</td></tr>
         ${unitRow}
-        <tr><th>DOF Protest / Atty Group</th><td>${protestVal}</td></tr>
-        <tr><th>TC107 Filing Window</th><td>${escapeHtml(scope.tc107_deadline_label)}</td></tr>
+        <tr><th>Past value protest</th><td>${protestVal}</td></tr>
+        <tr><th>Form TC107 deadline</th><td>${escapeHtml(scope.tc107_deadline_label)}</td></tr>
       </table>
     `;
   }
@@ -720,17 +723,17 @@
     els.coopEstimateOutput.innerHTML = `
       <div class="stats-grid">
         <div class="kpi-box">
-          <div class="kpi-label">Allocated Unit Value</div>
+          <div class="kpi-label">Apartment value</div>
           <div class="kpi-value">${fmtUsd(estimate.estimated_unit_market_value)}</div>
-          <div class="kpi-note">${estimate.allocation_method === "dof_unit_value" ? `Apartment ${escapeHtml(estimate.aptno)} on DOF's July 24, 2026 roll` : `${fmtPct(estimate.ownership_pct, 3)} of ${fmtUsd(estimate.building_market_value)} (${escapeHtml(estimate.allocation_method)})`}</div>
+          <div class="kpi-note">${estimate.allocation_method === "dof_unit_value" ? `Apartment ${escapeHtml(estimate.aptno)} on DOF's July 24, 2026 roll` : `${fmtPct(estimate.ownership_pct, 3)} of ${fmtUsd(estimate.building_market_value)} (${({ equal_apartment_fallback: "equal shares", unit_shares: "your shares", share_pct: "your share" })[estimate.allocation_method] || "estimate"})`}</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-label">Allocated Rate</div>
+          <div class="kpi-label">Rate</div>
           <div class="kpi-value">${fmtPct(exp.statutory_rate_pct)}</div>
           <div class="kpi-note">${escapeHtml(exp.band_label)}</div>
         </div>
         <div class="kpi-box">
-          <div class="kpi-label">Illustrative Unit Tax / Yr</div>
+          <div class="kpi-label">Yearly charge if not a primary residence</div>
           <div class="kpi-value">${fmtUsd(exp.annual_surcharge_if_non_primary)}</div>
           <div class="kpi-note">${cliff ? `At or above the ${fmtUsd(exp.entry_threshold)} entry threshold` : `Below the ${fmtUsd(exp.entry_threshold)} entry threshold`}</div>
         </div>
@@ -748,8 +751,8 @@
     if (evidenceGated) {
       extraHtml = `
         <div class="locked-box">
-          <div><strong>Unit-by-unit peer table included in the $${reportCfg.priceUsd} assessment report:</strong> Unlock up to 12 comparable building units (unit numbers, DOF market values, statutory rates and threshold distances for RPTL § 581 review).</div>
-          <button type="button" class="btn-primary btn-sm js-unlock-pdf">Unlock Full Unit PDF ($${reportCfg.priceUsd})</button>
+          <div><strong>In the $${reportCfg.priceUsd} report:</strong> city values for up to 12 other units in the building, to compare with yours.</div>
+          <button type="button" class="btn-primary btn-sm js-unlock-pdf">Get the full report ($${reportCfg.priceUsd})</button>
         </div>
       `;
     } else if (apiFlags.bulkRequiresKey) {
@@ -758,11 +761,10 @@
 
     els.buildingContextSummary.innerHTML = `
       <table class="kv-table">
-        <tr><th>Grouping Key</th><td><code>${escapeHtml(ctx.grouping)}</code></td></tr>
-        <tr><th>Total Parcels in Group</th><td>${fmtNum(ctx.parcel_count)}</td></tr>
-        <tr><th>Above Threshold Parcels</th><td>${fmtNum(ctx.above_threshold_parcels ?? ctx.above_threshold_count)}</td></tr>
-        <tr><th>Parcels near a bracket boundary</th><td>${fmtNum(ctx.near_boundary_parcels)}</td></tr>
-        <tr><th>Aggregate Illustrative Annual Surcharge</th><td>${fmtUsd(ctx.total_illustrative_annual_surcharge)}</td></tr>
+        <tr><th>Properties in this building or block</th><td>${fmtNum(ctx.parcel_count)}</td></tr>
+        <tr><th>At or over the line</th><td>${fmtNum(ctx.above_threshold_parcels ?? ctx.above_threshold_count)}</td></tr>
+        <tr><th>Near a rate line</th><td>${fmtNum(ctx.near_boundary_parcels)}</td></tr>
+        <tr><th>Yearly surcharge if none is a primary residence</th><td>${fmtUsd(ctx.total_illustrative_annual_surcharge)}</td></tr>
       </table>
       ${extraHtml}
     `;
@@ -776,8 +778,8 @@
       els.acrisSalesWrap.innerHTML = `
         ${ratioNote}
         <div class="locked-box">
-          <div><strong>Itemized ACRIS sales &amp; peer comps included in the $${reportCfg.priceUsd} assessment report:</strong> Unlock deed dates, recorded prices, mortgage/CEMA flags, ACRIS document IDs, up to 8 building/ZIP comps, and the July 2028 Phase-2 preview.</div>
-          <button type="button" class="btn-primary btn-sm js-unlock-pdf">Unlock Full Unit PDF ($${reportCfg.priceUsd})</button>
+          <div><strong>In the $${reportCfg.priceUsd} report:</strong> each recorded sale with its date, price and deed number, up to 8 sales nearby, and what changes in July 2028.</div>
+          <button type="button" class="btn-primary btn-sm js-unlock-pdf">Get the full report ($${reportCfg.priceUsd})</button>
         </div>
       `;
       return;
@@ -817,7 +819,7 @@
       <div class="table-wrap">
         <table class="data-table">
           <thead>
-            <tr><th>Sale Date</th><th>Sale Price</th><th>Financing</th><th>ACRIS Deed</th></tr>
+            <tr><th>Sale Date</th><th>Sale Price</th><th>Financing</th><th>Deed record</th></tr>
           </thead>
           <tbody>${rows}</tbody>
         </table>
@@ -1024,7 +1026,7 @@
       els.blockUnitsTableWrap.innerHTML = `
         <table class="data-table">
           <thead>
-            <tr><th>Parcel / Unit</th><th>Class</th><th>DOF Market Val</th><th>Rate</th><th>Near bracket boundary</th></tr>
+            <tr><th>Unit</th><th>Class</th><th>City value</th><th>Rate</th><th>Near a rate line</th></tr>
           </thead>
           <tbody>${rows}</tbody>
         </table>
