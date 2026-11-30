@@ -939,3 +939,8 @@ body .pat-app .hero-sub{font-size:1.06rem}
 body .pat-app .deadline-strip,body .pat-app .value-col p,body .pat-app .value-list li,body .pat-app .how-to-buy,body .pat-app .how-to-buy span,body .pat-app .how-to-buy strong,body .pat-app .report-who li,body .pat-app .report-who li strong,body .pat-app .b2b-item p,body .pat-app .muted-line,body .pat-app .alert-banner,body .pat-app .b2b-actions a{font-size:.97rem}
 body .pat-app .privacy-line,body .pat-app .report-who .report-limits,body .pat-app .meta-summary,body .pat-app .preset-label,body .pat-app .how-to-buy .how-to-buy-links,body .pat-app .sample-preview-card span,body .pat-app .status-pill{font-size:.84rem}
 body .pat-app .hero-kicker{font-size:.78rem}
+/* 2026-11-30 Co-op apartment picker */
+.pat-app .apt-picker{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:10px 0 14px}
+.pat-app .apt-picker label{font-weight:600;font-size:.97rem}
+.pat-app .apt-picker select{min-height:44px;min-width:140px;padding:8px 12px;font:inherit;font-size:1rem;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:6px}
+.pat-app .apt-picker select:focus-visible{outline:3px solid #e29833;outline-offset:2px}

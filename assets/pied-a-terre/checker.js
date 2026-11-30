@@ -474,6 +474,9 @@
     els.bundleToggle.disabled = Boolean(bundleReview.companion);
     if (needsReview) renderBundleLots();
 
+    const coopUnits = scope.is_coop_building ? (data.coop_units || null) : null;
+    const dofUnit = Boolean(data.coop_default_estimate && data.coop_default_estimate.allocation_method === "dof_unit_value");
+    const needsApt = Boolean(coopUnits && !coopUnits.selected);
     const badges = [
       `<span class="badge badge-blue">${escapeHtml(propertyKind(scope, p))} · Tax Class ${escapeHtml(p.curtaxclass || "?")}</span>`,
     ];
@@ -481,6 +484,10 @@
       badges.push('<span class="badge badge-blue">Combined residence needs review</span>');
     } else if (!exp.in_scope) {
       badges.push(`<span class="badge badge-green">Outside the surcharge</span>`);
+    } else if (scope.is_coop_building && dofUnit) {
+      badges.push(`<span class="badge badge-blue">Apt ${escapeHtml(coopUnits.selected)} · DOF apartment value</span>`);
+    } else if (needsApt) {
+      badges.push('<span class="badge badge-blue">DOF lists apartment values</span>');
     } else if (scope.is_coop_building) {
       badges.push('<span class="badge badge-blue">Unit share estimate</span>');
     } else if (exp.above_entry_threshold) {
@@ -493,20 +500,24 @@
     }
 
     els.parcelBadges.innerHTML = badges.join("");
-    els.parcelAddressTitle.textContent = p.full_address;
+    els.parcelAddressTitle.textContent = dofUnit ? `${p.full_address}, Apt ${coopUnits.selected}` : p.full_address;
     els.parcelSubline.textContent = `${p.borough_name || ""} · ZIP ${p.zip_code || "N/A"} · Block ${p.block}, Lot ${p.lot} (BBL ${p.bbl})`;
 
     const displayExposure = scope.is_coop_building && data.coop_default_estimate
       ? data.coop_default_estimate.exposure
       : exp;
-    const reportApplies = !needsReview && Boolean(
-      displayExposure.above_entry_threshold || (scope.is_coop_building && exp.above_entry_threshold)
+    const reportApplies = !needsReview && !needsApt && Boolean(
+      displayExposure.above_entry_threshold || (scope.is_coop_building && !dofUnit && exp.above_entry_threshold)
     );
 
     if (els.verdictCallout) {
       els.verdictCallout.className = "verdict-box";
       const message = !scope.in_scope
         ? escapeHtml(scope.scope_reason)
+        : dofUnit
+          ? `DOF's July 24, 2026 roll lists apartment ${escapeHtml(coopUnits.selected)} at its own market value, used here.`
+          : needsApt
+            ? `DOF lists its own value for ${fmtNum(coopUnits.count)} apartments in this building. Pick yours above to see it.`
         : scope.is_coop_building
           ? "The roll records a building value. Any displayed unit amount assumes equal shares."
           : displayExposure.above_entry_threshold
@@ -518,7 +529,7 @@
       const boundary = inPhaseWindow
         ? ' For values up to $50,000 above the threshold, the first bills appear to phase the charge in, so the bill can be lower than the illustrative amount (<a href="https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-119-nov-2026/">NYC Comptroller, November 2026</a>).'
         : "";
-      const belowNote = !reportApplies && exp.in_scope
+      const belowNote = !reportApplies && exp.in_scope && !needsApt
         ? `<p>No $${reportCfg.priceUsd} unit report is needed because this parcel sits below the statutory threshold. For a building-wide summary, see <a href="./for-buildings/">For Buildings &amp; Boards</a>.</p>`
         : "";
       els.verdictCallout.innerHTML = `<p>${message}${boundary}${warning}</p>${belowNote}<p>Public-record data, not legal, tax or appraisal advice. This report does not suggest any value to claim or whether to appeal.</p>`;
@@ -569,7 +580,9 @@
       els.partnerInquiryBtn.hidden = true;
     }
 
-    const surchargeNote = scope.is_coop_building
+    const surchargeNote = dofUnit
+      ? `Apartment ${coopUnits.selected}, DOF value, if non-primary`
+      : scope.is_coop_building
       ? `Illustrative equal-split unit (${fmtNum(p.coop_apts || p.units || 1)} units) if non-primary`
       : `If covered and non-primary (${exp.band_label})`;
 
@@ -596,7 +609,7 @@
       </div>
     `;
 
-    els.primaryKpiGrid.hidden = needsReview;
+    els.primaryKpiGrid.hidden = needsReview || needsApt;
     els.cliffDetails.closest(".cliff-card").hidden = needsReview;
     renderCliffPanel(scope, displayExposure);
     renderAssessmentPanel(p, assess, scope);
@@ -615,10 +628,12 @@
 
     const nextUrl = new URL(window.location.href);
     nextUrl.searchParams.set("bbl", p.bbl);
+    if (coopUnits && coopUnits.selected) nextUrl.searchParams.set("apt", coopUnits.selected);
+    else nextUrl.searchParams.delete("apt");
     nextUrl.searchParams.delete("session_id");
     nextUrl.searchParams.delete("checkout");
     window.history.replaceState({}, "", nextUrl.toString());
-    renderAnswer({ p, scope, assess, exp, displayExposure, reportApplies, needsReview, coopEstimate: data.coop_default_estimate });
+    renderAnswer({ p, scope, assess, exp, displayExposure, reportApplies, needsReview, coopEstimate: data.coop_default_estimate, coopUnits, dofUnit, needsApt });
     if (newParcel && needsReview && bundleReview.companion) {
       lookUpBundleLot(bundleReview.companion);
     }
@@ -647,7 +662,8 @@
       );
     }
 
-    const callout = scope.is_coop_building
+    const dofApt = currentParcel && currentParcel.coop_default_estimate && currentParcel.coop_default_estimate.allocation_method === "dof_unit_value";
+    const callout = scope.is_coop_building && !dofApt
       ? '<div class="callout-box callout-info">The bracket shown uses an equal-share unit estimate. Enter actual unit shares below if available.</div>'
       : "";
     const unusual = exp.unusual_value_flag
@@ -701,7 +717,7 @@
         <div class="kpi-box">
           <div class="kpi-label">Allocated Unit Value</div>
           <div class="kpi-value">${fmtUsd(estimate.estimated_unit_market_value)}</div>
-          <div class="kpi-note">${fmtPct(estimate.ownership_pct, 3)} of ${fmtUsd(estimate.building_market_value)} (${escapeHtml(estimate.allocation_method)})</div>
+          <div class="kpi-note">${estimate.allocation_method === "dof_unit_value" ? `Apartment ${escapeHtml(estimate.aptno)} on DOF's July 24, 2026 roll` : `${fmtPct(estimate.ownership_pct, 3)} of ${fmtUsd(estimate.building_market_value)} (${escapeHtml(estimate.allocation_method)})`}</div>
         </div>
         <div class="kpi-box">
           <div class="kpi-label">Allocated Rate</div>
@@ -822,17 +838,24 @@
 
   function renderAnswer(ctx) {
     if (!els.answerBlock) return;
-    const { scope, assess, exp, displayExposure, reportApplies, needsReview, coopEstimate } = ctx;
+    const { p, scope, assess, exp, displayExposure, reportApplies, needsReview, coopEstimate, coopUnits, dofUnit, needsApt } = ctx;
     let state = "below";
     let headline = "Below the line: no surcharge on this value";
     if (needsReview) { state = "review"; headline = "Check first: this home may combine apartments"; }
     else if (!exp.in_scope) { state = "out"; headline = "Outside the surcharge"; }
+    else if (needsApt) { state = "review"; headline = "Co-op: pick your apartment"; }
+    else if (dofUnit) { state = displayExposure.above_entry_threshold ? "over" : "below"; headline = displayExposure.above_entry_threshold ? "Over the line" : "Below the line: no surcharge on this value"; }
     else if (scope.is_coop_building) { state = displayExposure.above_entry_threshold ? "over" : "below"; headline = "Co-op: estimate from your shares"; }
     else if (displayExposure.above_entry_threshold) { state = "over"; headline = "Over the line"; }
     const value = scope.is_coop_building && coopEstimate ? coopEstimate.estimated_unit_market_value : assess.finmkttot;
-    const valueLabel = scope.is_coop_building ? "Estimated unit value (equal shares)" : "City market value";
+    const valueLabel = dofUnit ? `Apt ${coopUnits.selected} market value (DOF)` : scope.is_coop_building ? "Estimated unit value (equal shares)" : "City market value";
+    const picker = coopUnits ? `
+      <div class="apt-picker">
+        <label for="coopAptSelect">${needsApt ? "DOF lists its own value for each apartment here. Your apartment:" : "Another apartment:"}</label>
+        <select id="coopAptSelect"><option value="">Choose…</option>${coopUnits.aptnos.map(function (a) { return `<option value="${escapeHtml(a)}"${a === coopUnits.selected ? " selected" : ""}>${escapeHtml(a)}</option>`; }).join("")}</select>
+      </div>` : "";
     const canBuy = reportApplies && els.reportCheckoutBtn && !els.reportCheckoutBtn.hidden;
-    const stats = exp.in_scope && !needsReview ? `
+    const stats = exp.in_scope && !needsReview && !needsApt ? `
       <dl class="answer-stats">
         <div><dt>${escapeHtml(valueLabel)}</dt><dd>${fmtUsd(value)}</dd></div>
         <div><dt>Surcharge rate</dt><dd>${fmtPct(displayExposure.statutory_rate_pct)}</dd></div>
@@ -849,16 +872,23 @@
     const note = state === "out" ? `<p class="answer-note">${escapeHtml(scope.scope_reason || "")}</p>` : "";
     [els.reportCheckoutBtn, els.reportPreviewBtn].forEach(function (b) { if (b) b.classList.toggle("dup-hidden", !!canBuy); });
     els.answerBlock.className = `answer-block answer-${state}`;
-    els.answerBlock.querySelector(".answer-body").innerHTML = `<p class="answer-status">${escapeHtml(headline)}</p>${note}${stats}${deadline}${cta}`;
+    els.answerBlock.querySelector(".answer-body").innerHTML = `<p class="answer-status">${escapeHtml(headline)}</p>${note}${picker}${stats}${deadline}${cta}`;
+    const aptSelect = document.getElementById("coopAptSelect");
+    if (aptSelect) {
+      aptSelect.addEventListener("change", function () {
+        if (aptSelect.value) loadParcel(p.bbl, aptSelect.value);
+      });
+    }
     const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     els.answerBlock.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     els.answerBlock.focus({ preventScroll: true });
   }
 
-  async function loadParcel(bbl) {
+  async function loadParcel(bbl, apt) {
     try {
       clearError();
-      const data = await apiGet(`/v1/parcel/${encodeURIComponent(bbl)}`);
+      const aptQuery = apt ? `?apt=${encodeURIComponent(apt)}` : "";
+      const data = await apiGet(`/v1/parcel/${encodeURIComponent(bbl)}${aptQuery}`);
       renderParcel(data);
     } catch (err) {
       showError(`Parcel lookup failed for ${bbl}: ${err.message}`);
@@ -1053,6 +1083,7 @@
       const data = await apiPost("/v1/checkout/report", {
         bbl: currentParcel.parcel.bbl,
         return_url: returnUrl,
+        coop_apt: (currentParcel.coop_units && currentParcel.coop_units.selected) || undefined,
       });
       if (data && data.checkout_url) {
         window.location.href = data.checkout_url;
@@ -1074,7 +1105,7 @@
         `/v1/report/verify-session?session_id=${encodeURIComponent(sessionId)}`
       );
       if (res && res.paid && res.bbl) {
-        await loadParcel(res.bbl);
+        await loadParcel(res.bbl, res.coop_apt || params.get("apt"));
         els.paymentBannerText.textContent = `Payment verified for BBL ${res.bbl}. Your Public-Record Assessment Report is ready.`;
         els.paymentDownloadBtn.href = `${apiBase}${res.download_url}`;
         els.paymentRecovery.hidden = !reportCfg.recoveryEnabled;
@@ -1100,7 +1131,7 @@
     if (checkoutSessionId) {
       verifyStripeSession(checkoutSessionId);
     } else if (initialBbl) {
-      loadParcel(initialBbl);
+      loadParcel(initialBbl, params.get("apt"));
     } else if (params.get("q")) {
       els.searchInput.value = params.get("q").slice(0, 120);
       els.searchInput.focus();
