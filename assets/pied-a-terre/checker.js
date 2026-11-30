@@ -348,6 +348,14 @@
     els.acList.innerHTML = items
       .map(function (item, idx) {
         const reviewRequired = possibleCompanionLots.has(item.bbl);
+        const coop = item.property_kind === "coop_building" || item.property_kind === "condop_coop_building";
+        const right = reviewRequired
+          ? '<div class="ac-sub">Possible combined residence</div>'
+          : coop
+            ? `<div><strong>${item.coop_apt ? `Apt ${escapeHtml(item.coop_apt)}` : "Co-op"}</strong></div>
+               <div class="ac-sub">${item.coop_apt ? "DOF apartment value" : "Pick or estimate your apartment"}</div>`
+            : `<div><strong>${fmtUsd(item.finmkttot)}</strong></div>
+               <div class="ac-sub">${fmtPct(item.statutory_rate_pct)}</div>`;
         return `
           <li class="autocomplete-item" role="option" data-index="${idx}" aria-selected="false">
             <div>
@@ -355,10 +363,7 @@
               <div class="ac-sub">${escapeHtml(item.borough_name)} · BBL ${escapeHtml(item.bbl)} · Class ${escapeHtml(item.bldg_class || "?")}</div>
             </div>
             <div class="ac-right">
-              ${reviewRequired
-                ? '<div class="ac-sub">Possible combined residence</div>'
-                : `<div><strong>${fmtUsd(item.finmkttot)}</strong></div>
-                   <div class="ac-sub">${fmtPct(item.statutory_rate_pct)}</div>`}
+              ${right}
             </div>
           </li>
         `;
@@ -382,9 +387,9 @@
   function selectMatch(item) {
     els.acList.hidden = true;
     els.searchInput.setAttribute("aria-expanded", "false");
-    els.searchInput.value = item.full_address;
+    els.searchInput.value = item.coop_apt ? `${item.full_address}, Apt ${item.coop_apt}` : item.full_address;
     els.clearBtn.hidden = false;
-    loadParcel(item.bbl);
+    loadParcel(item.bbl, item.coop_apt || undefined);
   }
 
   function updateAcHighlight() {
