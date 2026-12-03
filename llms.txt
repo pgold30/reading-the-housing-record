@@ -1,0 +1,39 @@
+# NYC Housing Data
+
+> Independent research and public-record tools on New York City housing, by Pablo Loschi. The site publishes working papers, a linked dataset of NYC sales, deeds and mortgages, a mortgage-recording-tax calculator, and a lookup for the city's pied-à-terre tax. Figures come from public records (ACRIS, NYC Department of Finance, PLUTO) and from the linked paper releases.
+
+Author: Pablo Loschi (ORCID 0009-0004-9455-4713). Contact details are on the press page. Original text and graphics are CC BY 4.0 unless a page says otherwise. Please cite the paper or dataset release, not only the web page.
+
+## Pied-à-terre tax
+- [Pied-à-terre tax checker](https://nychousingdata.com/pied-a-terre/): look up a condo, co-op or 1-3 family house on the published city roll. Shows the city's market value, the distance above the tax thresholds and the TC107 deadline. It does not give valuation advice or say what value to claim.
+- [What is the pied-à-terre tax](https://nychousingdata.com/pied-a-terre/what-is-the-pied-a-terre-tax/)
+- [Exemptions](https://nychousingdata.com/pied-a-terre/exemptions/)
+- [Co-op shares](https://nychousingdata.com/pied-a-terre/coop-shares/)
+- [Got a bill](https://nychousingdata.com/pied-a-terre/got-a-bill/)
+- [TC107 guide](https://nychousingdata.com/tc107-guide/)
+- [Tax list](https://nychousingdata.com/pied-a-terre/tax-list/)
+
+## Research papers
+- [Who Gets the House? Related-party transfers and the cash-mortgage price gap](https://nychousingdata.com/papers/who-gets-the-house/)
+- [The Shape of the Tax: round prices and bunching at the 2019 transfer-tax notches](https://nychousingdata.com/papers/the-shape-of-the-tax/)
+- [When a Deed Is Not a Market Sale](https://nychousingdata.com/papers/when-a-deed-is-not-a-market-sale/)
+- [When the Benchmark Moves with the Policy](https://nychousingdata.com/papers/when-the-benchmark-moves-with-the-policy/)
+- [Rental proxies on a million-dollar notch](https://nychousingdata.com/papers/rental-proxies-on-a-million-dollar-notch/)
+
+## Data and tools
+- [Data and release status](https://nychousingdata.com/data/)
+- [Explorer](https://nychousingdata.com/explore/)
+- [Neighborhood, ZIP and condo lookup](https://nychousingdata.com/lookup/)
+- [Mortgage recording tax and mansion tax calculator](https://nychousingdata.com/calculator/)
+- [Reproduce the results](https://nychousingdata.com/reproduce/)
+- [Record guide](https://nychousingdata.com/guide/)
+
+## Stories for general readers
+- [All stories](https://nychousingdata.com/stories/)
+- [Second-home tax cliff](https://nychousingdata.com/stories/second-home-tax-cliff/)
+- [Mortgage recording tax](https://nychousingdata.com/stories/mortgage-recording-tax/)
+- [Cash-buyer discount](https://nychousingdata.com/stories/cash-buyer-discount/)
+
+## Notes for quoting
+- Check the date on a page before quoting a number. Corrections are listed on [Updates](https://nychousingdata.com/updates/).
+- Some papers are preprints or under journal review. Do not describe them as published articles unless the page says so.
