@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark"><script id="nyhd-theme-init">(function(){try{var t=localStorage.getItem("nyhd-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
-  <meta name="description" content="Independent research and an open, post-ZTRAX public-record benchmark linking New York City housing sales, deeds, mortgages, and property tax bills.">
+  <meta name="description" content="Look up your NYC property’s city value, check the pied-à-terre surcharge, and explore independent housing research and open sales, deed and mortgage data.">
   <title>NYC Housing Data | New York housing records, explained</title>
   <link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
   <link rel="canonical" href="https://nychousingdata.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NYC Housing Data">
   <meta property="og:title" content="NYC Housing Data | New York housing records, explained">
-  <meta property="og:description" content="Independent research and an open, post-ZTRAX public-record benchmark linking New York City housing sales, deeds, mortgages, and property tax bills.">
+  <meta property="og:description" content="Look up your NYC property’s city value, check the pied-à-terre surcharge, and explore independent housing research and open sales, deed and mortgage data.">
   <meta property="og:url" content="https://nychousingdata.com/">
   <meta property="og:image" content="https://nychousingdata.com/assets/stories/mortgage-recording-comparison.png">
   <meta property="og:image:alt" content="Illustrative gross borrower charge on the same $900,000 condo: $0 without a purchase mortgage, $13,860 on a $720,000 mortgage before adjustments">
@@ -28,23 +28,23 @@
   <main id="main">
     <nav class="hub-subnav" aria-label="Pied-à-terre tax"><div class="wrap hub-subnav-inner">
       <span class="hub-kicker">Pied-à-terre tax</span>
-      <span style="font-size:.86rem;font-weight:600;margin-right:6px">First bills due January 1 · challenge the value by March 1, 2027</span>
       <a href="pied-a-terre/" style="display:inline-block;padding:5px 12px;border-radius:999px;background:#d49a62;color:#142a3a;font-weight:700;text-decoration:none;font-size:.84rem;white-space:nowrap">Check an address →</a>
+      <a href="pied-a-terre/got-a-bill/">Bills due January 4</a>
+      <a href="march-1-deadline/#corrected-notice">December 1 corrected notices</a>
       <a href="pied-a-terre/buildings/">Buildings over the $1M line</a>
       <a href="pied-a-terre/tax-list/">Tax list</a>
-      <a href="pied-a-terre/what-is-the-pied-a-terre-tax/">What the tax is</a>
     </div></nav>
 
     <section class="hero"><div class="wrap home-intro">
       <div>
         <p class="eyebrow">NYC Housing Data · Independent research</p>
         <h1>New York’s housing records, explained</h1>
-        <p class="lead">Public property files mix market trades with tax notches, statutory deed formulas, and billing-lot keys. These studies and open tables link New York City sales to deeds, mortgages, and property tax bills to show what the records measure and what they miss.</p>
+        <p class="lead">Look up a property’s city value, see how New York’s housing taxes work, and explore the research and public records behind the numbers.</p>
         <p class="hero-metrics"><span>729,047 sales (2016–2025)</span> · <span>4 NYC studies + 1 simulation note</span> · <span>Open post-ZTRAX NYC benchmark</span> · <span>CC BY 4.0 on Zenodo</span></p>
-        <form class="home-search" action="pied-a-terre/" method="get" role="search">
-          <label for="homeSearch">Is your condo, co-op or house over the pied-à-terre tax line? Check it free.</label>
+        <form id="homeCheckerForm" class="home-search" action="pied-a-terre/#searchForm" method="get" role="search">
+          <label for="homeSearch">Check your city value and pied-à-terre surcharge threshold for free</label>
           <div class="home-search-row">
-            <input id="homeSearch" name="q" type="search" placeholder="Address and apt, ZIP or BBL" autocomplete="off" enterkeyhint="search" required>
+            <input id="homeSearch" type="search" placeholder="Street address, apt or 10-digit BBL" autocomplete="off" enterkeyhint="search" maxlength="120">
             <button type="submit">Check</button>
           </div>
         </form>
@@ -91,7 +91,7 @@
           <div class="home-story-lead-copy">
             <p class="eyebrow">New story · Real estate &amp; taxes</p>
             <h3><a href="stories/first-second-home-tax-bills/">NYC’s first second-home tax bills are out. Two $5 million condos show who pays.</a></h3>
-            <p>Checking 200 public November 14 property tax statements for $4–$6 million condos shows 39 of 100 units at or above the city’s $1 million valuation cutoff billed a median $48,609, and 0 of 100 billed below it.</p>
+            <p>In a sample of condos sold for $4–$6 million, 39 of 100 at or above $1 million in city value were billed. The median charge was $48,609 among those billed. Below the cutoff, 0 of 100 were billed.</p>
             <div class="home-story-lead-foot">
               <a class="home-story-cta" href="stories/first-second-home-tax-bills/">Read the story →</a>
               <a class="home-story-cta" href="pied-a-terre/">Check your building’s city value</a>
@@ -99,7 +99,7 @@
             </div>
           </div>
           <a class="home-story-lead-media" href="stories/first-second-home-tax-bills/" tabindex="-1" aria-hidden="true">
-            <img src="papers/rental-proxies-on-a-million-dollar-notch/fig1_cutoff_and_comps.png" alt="" loading="lazy" width="1200" height="580">
+            <img src="assets/stories/first-surcharge-bills.png" alt="" loading="lazy" width="1200" height="630">
           </a>
         </article>
         <div class="home-story-trio">
@@ -253,6 +253,15 @@
     </div></div></section>
   </main>
   <footer class="site-footer"><div class="wrap footer-inner footer-one-line"><p>Research by <a href="./#about">Pablo Loschi</a> · <a href="https://orcid.org/0009-0004-9455-4713">ORCID</a> · <a href="./">Overview</a> · <a href="./calculator/">Calculator</a> · <a href="./data/">Data</a> · <a href="./reproduce/">Reproduce</a> · <a href="./guide/">Record guide</a> · <a href="./press/">Press</a> · <a href="./privacy/">Privacy</a> · <a href="./terms/">Terms</a> · <a href="./refunds/">Refunds</a> · <a href="./updates/">Updates</a> · <a href="#main">Top ↑</a></p></div></footer>
+  <script>
+    document.getElementById("homeCheckerForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const destination = new URL(this.action);
+      const query = document.getElementById("homeSearch").value.trim();
+      if (query) destination.hash = new URLSearchParams({ q: query }).toString();
+      window.location.assign(destination);
+    });
+  </script>
   <script type="module" src="./assets/theme.js?v=20261116bat2"></script><script type="module" src="./assets/analytics.js"></script>
 </body>
 </html>

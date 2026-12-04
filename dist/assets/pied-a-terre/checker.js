@@ -2,6 +2,10 @@
   "use strict";
 
   const params = new URLSearchParams(window.location.search);
+  const hashQuery = window.location.hash.startsWith("#q=")
+    ? new URLSearchParams(window.location.hash.slice(1)).get("q")
+    : null;
+  const initialQuery = hashQuery || params.get("q");
   const apiBase = (
     window.PIED_A_TERRE_API_BASE ||
     ""
@@ -1169,9 +1173,11 @@
     }
   }
 
-  if (params.has("session_id")) {
+  if (params.has("session_id") || params.has("q") || hashQuery !== null) {
     const cleanUrl = new URL(window.location.href);
     cleanUrl.searchParams.delete("session_id");
+    cleanUrl.searchParams.delete("q");
+    if (hashQuery !== null) cleanUrl.hash = "";
     window.history.replaceState({}, "", cleanUrl);
   }
 
@@ -1183,8 +1189,8 @@
       verifyStripeSession(checkoutSessionId);
     } else if (initialBbl) {
       loadParcel(initialBbl, params.get("apt"));
-    } else if (params.get("q")) {
-      els.searchInput.value = params.get("q").slice(0, 120);
+    } else if (initialQuery) {
+      els.searchInput.value = initialQuery.slice(0, 120);
       els.searchInput.focus();
       if (els.searchForm && typeof els.searchForm.requestSubmit === "function") {
         els.searchForm.requestSubmit();

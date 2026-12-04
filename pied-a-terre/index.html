@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark"><script id="nyhd-theme-init">(function(){try{var t=localStorage.getItem("nyhd-theme")||localStorage.getItem("nch_theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <title>NYC Pied-à-Terre Tax Checker &amp; Lookup (FY2027) | NYC Housing Data</title>
-  <meta name="description" content="Free NYC pied-à-terre tax checker: look up any condo, co-op or 1-3 family house on the FY2027 roll for its city market value, bracket and TC107 deadline.">
+  <meta name="description" content="Look up a NYC address for free. See the FY2027 city market value, the pied-à-terre tax threshold and an illustrative charge. Find exemption and TC107 deadlines.">
   <link rel="canonical" href="https://nychousingdata.com/pied-a-terre/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NYC Housing Data">
@@ -45,11 +45,10 @@
     <section class="hero-card">
       <div class="hero-kicker">Pied-à-terre tax · FY2027 city values</div>
       <h1>NYC pied-à-terre tax checker</h1>
-      <p class="hero-sub">Is your condo, co-op or house over the line? Check it free: the city&#x27;s value, the surcharge rate and the yearly charge.</p>
-      <p class="deadline-strip"><strong>First bills due Jan 1, 2027</strong><span aria-hidden="true"> · </span>Appeal with Form TC107 by <strong>March 1</strong> (condos, co-ops) or <strong>March 15</strong> (houses)<span aria-hidden="true"> · </span><a href="got-a-bill/">Got a bill? What to check</a></p>
+      <p class="hero-sub">Look up a condo, co-op or house to see its city market value and whether it reaches the surcharge threshold. The check is free.</p>
 
       <form id="searchForm" class="search-shell" role="search" autocomplete="off">
-        <label class="sr-only" for="parcelSearch">Search by address, BBL or ZIP</label>
+        <label class="sr-only" for="parcelSearch">Search by street address, apartment or tax lot number</label>
         <div class="search-input-row">
           <input
             id="parcelSearch"
@@ -66,6 +65,8 @@
         </div>
         <ul id="autocompleteList" class="autocomplete-list" role="listbox" hidden></ul>
       </form>
+
+      <p class="deadline-strip"><a href="got-a-bill/">Bills due Jan 4, 2027</a><span aria-hidden="true"> · </span><a href="../march-1-deadline/#corrected-notice">December 1 corrected notices</a><span aria-hidden="true"> · </span><a href="../tc107-guide/">TC107 valuation appeals and deadlines</a></p>
 
       <div class="search-meta-row">
         <span id="statusBadge" class="status-pill">Connecting to NYC Valuation API...</span>
@@ -309,7 +310,7 @@
     window.PIED_A_TERRE_API_BASE = "https://api.nychousingdata.com";
   </script>
   <script type="module" src="../assets/theme.js?v=20261116bat2"></script>
-  <script src="../assets/pied-a-terre/checker.js?v=20261130near"></script>
+  <script src="../assets/pied-a-terre/checker.js?v=20261204handoff"></script>
   <script type="module" src="../assets/analytics.js"></script>
 </body>
 </html>
