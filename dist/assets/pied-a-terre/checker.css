@@ -867,20 +867,40 @@
 .pat-app .answer-block:focus-visible { outline: 3px solid #e29833; outline-offset: 3px; }
 .pat-app #parcelSearch { min-height: 46px; }
 
-.pat-app .deadline-strip {
-  display: inline-block;
-  margin: 0 0 14px;
-  padding: 6px 12px;
+.pat-app .checker-help {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin: 8px 0 12px;
+  padding: 0 12px;
   border-radius: 6px;
   background: var(--blue-soft);
   color: var(--ink);
-  font-size: 0.88rem;
-  line-height: 1.45;
+  font-size: 0.92rem;
 }
 
-.pat-app .preset-wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.pat-app .preset-wrap .preset-row { margin-top: 0; }
-.pat-app .preset-label { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+.pat-app .checker-help a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 650;
+}
+
+.pat-app .checker-examples {
+  margin-top: 10px;
+}
+
+.pat-app .checker-examples summary {
+  min-height: 44px;
+  padding: 10px 0;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.pat-app .checker-examples .preset-row {
+  margin-top: 4px;
+}
+
 .pat-app .privacy-line { font-size: 0.8rem; }
 
 .pat-app #citywideStatsGrid { display: block; }
@@ -926,7 +946,6 @@
   .pat-app .preset-pill { min-height: 44px; padding: 8px 14px; }
   .pat-app .clear-btn { min-height: 46px; }
   .pat-app .search-submit { padding-inline: 16px; }
-  .pat-app .deadline-strip { display: block; }
 }
 
 .dup-hidden{display:none!important}

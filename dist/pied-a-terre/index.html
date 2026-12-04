@@ -19,33 +19,17 @@
   <link rel="stylesheet" href="../assets/site.css?v=20261125ux5">
   <link rel="stylesheet" href="../assets/stories.css?v=20261125ux5">
   <link rel="stylesheet" href="../assets/tools.css?v=20261129ux">
-  <link rel="stylesheet" href="../assets/pied-a-terre/checker.css?v=20261130cmp">
+  <link rel="stylesheet" href="../assets/pied-a-terre/checker.css?v=20261204billhelp">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"NYC Pied-a-Terre Surcharge & Live Unit Checker","url":"https://nychousingdata.com/pied-a-terre/","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"Live parcel-level NYC FY2026-27 Department of Finance Final Roll lookup covering 968,294 properties for enacted Phase 1 pied-a-terre surcharge brackets and threshold status.","creator":{"@type":"Person","name":"Pablo Loschi","sameAs":"https://orcid.org/0009-0004-9455-4713"},"isBasedOn":"https://doi.org/10.5281/zenodo.24605004"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header"><div class="header-inner"><a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><img src="../assets/logo.svg" width="43" height="43" alt=""></span><span class="brand-name">NYC Housing Data</span></a><nav class="site-nav" aria-label="Main navigation"><a href="../explore/">Explore</a><a href="../stories/">Stories</a><a href="../#papers">Research</a><a href="../data/">Data</a><a href="../press/">Press</a><a href="../#about">About</a><a class="nav-cta" href="../pied-a-terre/" style="background:#d49a62;color:#142a3a;border-radius:999px;padding:5px 13px;text-decoration:none;font-weight:700;white-space:nowrap">Pied-à-terre tax</a></nav><button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Summon night mode (Gotham signal)" title="Summon night mode (Gotham signal)"><svg class="bat-signal-icon" viewBox="0 0 28 24" width="23" height="20" aria-hidden="true"><polygon class="signal-beam" points="4.2,18.2 12.2,4.5 23.6,13.6 6.2,21.0" fill="currentColor"/><rect x="2.4" y="17.5" width="4.4" height="4.4" rx="1" fill="currentColor"/><path d="M1.8 22h5.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><ellipse class="signal-disc" cx="18.2" cy="9.2" rx="7.6" ry="6.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path class="signal-bat" d="M12.6 8.9 Q14.2 7.5 15.6 8.2 Q16.3 8.4 16.9 6.2 L17.6 7.3 L18.2 7.3 L18.8 7.3 L19.5 6.2 Q20.1 8.4 20.8 8.2 Q22.2 7.5 23.8 8.9 Q22.8 9.9 22.1 10.7 Q21.2 10.0 20.4 10.2 Q19.2 10.8 18.2 12.1 Q17.2 10.8 16.0 10.2 Q15.2 10.0 14.3 10.7 Q13.6 9.9 12.6 8.9 Z" fill="currentColor"/></svg></button></div></header>
 
-  <nav class="hub-subnav" aria-label="Pied-à-Terre Hub">
-    <div class="wrap hub-subnav-inner">
-      <span class="hub-kicker">Pied-à-Terre Hub</span>
-      <a href="./" aria-current="page">Tax checker</a>
-      <a href="./got-a-bill/">Got a bill?</a>
-      <a href="exemptions/">Exemptions</a>
-      <a href="../tc107-guide/">Appeal (TC107)</a>
-      <a href="../march-1-deadline/">Deadlines</a>
-      <a href="buildings/">Buildings</a>
-      <a href="coop-shares/">Co-op shares</a>
-      <a href="houses/">Houses ($5M+)</a>
-      <a href="tax-list/">Tax list</a>
-    </div>
-  </nav>
-
   <main id="main" class="pat-app">
     <section class="hero-card">
-      <div class="hero-kicker">Pied-à-terre tax · FY2027 city values</div>
       <h1>NYC pied-à-terre tax checker</h1>
-      <p class="hero-sub">Look up a condo, co-op or house to see its city market value and whether it reaches the surcharge threshold. The check is free.</p>
+      <p class="hero-sub">See your property’s city value and whether it reaches the tax cutoff. Search for free.</p>
 
       <form id="searchForm" class="search-shell" role="search" autocomplete="off">
         <label class="sr-only" for="parcelSearch">Search by street address, apartment or tax lot number</label>
@@ -55,7 +39,7 @@
             type="search"
             autocomplete="off"
             spellcheck="false"
-            placeholder="Address, apt or BBL"
+            placeholder="Address, apt or tax lot"
             aria-autocomplete="list"
             aria-controls="autocompleteList"
             aria-expanded="false"
@@ -66,18 +50,24 @@
         <ul id="autocompleteList" class="autocomplete-list" role="listbox" hidden></ul>
       </form>
 
-      <p class="deadline-strip"><a href="got-a-bill/">Bills due Jan 4, 2027</a><span aria-hidden="true"> · </span><a href="../march-1-deadline/#corrected-notice">December 1 corrected notices</a><span aria-hidden="true"> · </span><a href="../tc107-guide/">TC107 valuation appeals and deadlines</a></p>
+      <div id="errorBanner" class="alert-banner" role="alert" hidden></div>
+      <nav class="checker-help" aria-label="Bills and appeals">
+        <a href="got-a-bill/">Got a bill?</a>
+        <a href="../march-1-deadline/#corrected-notice">Corrected notices</a>
+        <a href="../tc107-guide/">How to appeal</a>
+      </nav>
 
       <div class="search-meta-row">
-        <span id="statusBadge" class="status-pill">Connecting to NYC Valuation API...</span>
-        <span class="meta-summary"><span id="citywideMeta"></span> · <a href="https://api.nychousingdata.com/v1/report/sample.pdf" target="_blank" rel="noopener">See a sample report</a></span>
+        <span id="statusBadge" class="status-pill">Loading city records…</span>
+        <span id="citywideMeta" class="meta-summary"></span>
       </div>
 
-      <div class="preset-wrap"><span class="preset-label">Try:</span><div id="examplePills" class="preset-row" aria-label="Sample lookups"></div></div>
-      <p class="privacy-line">Built from public NYC records; values match DOF's July 24, 2026 supplemental roll for every covered property · Lookups are anonymous: no searched addresses, names, emails or cards are stored · $79 checkout runs on Stripe · Value doesn't match your DOF notice? <a href="mailto:loschi.pablo@gmail.com?subject=Pied-%C3%A0-terre%20value%20check">Tell me</a> · Tax Law Article 30-C, §§ 1350–1356</p>
+      <details class="checker-examples">
+        <summary>Try a sample address</summary>
+        <div id="examplePills" class="preset-row" aria-label="Sample lookups"></div>
+      </details>
+      <p class="privacy-line">Values come from NYC’s July 24, 2026 surcharge roll. If your DOF notice shows a different value, <a href="mailto:loschi.pablo@gmail.com?subject=Pied-%C3%A0-terre%20value%20check">tell me</a>. <a href="../privacy/">Lookup privacy</a></p>
     </section>
-
-    <section id="errorBanner" class="alert-banner" hidden></section>
 
     <section id="paymentBanner" class="success-banner" hidden>
       <span id="paymentBannerText">Your Public-Record Assessment Report is ready.</span>
@@ -222,17 +212,16 @@
     <section id="valueStrip" class="card value-strip" aria-label="Free lookup vs optional $79 PDF">
       <div class="value-grid">
         <div class="value-col">
-          <div class="hero-kicker">Free On-Screen Check</div>
-          <h3>Look up any NYC parcel free</h3>
+          <h3>What you can check for free</h3>
           <p>See what the city's FY2027 roll says for any condo, co-op, or 1–3 family house before opening anything paid.</p>
           <ul class="value-list">
             <li><strong>Included free:</strong> DOF market value, Phase 1 rate, illustrative annual surcharge, whether the value is at or above the $1M/$5M line, and the co-op share calculator.</li>
-            <li><strong>Server-locked for the $79 PDF:</strong> DOF rental-income &amp; expense comparables, 12-unit peer table, prior protest code &amp; attorney group, and nearby ACRIS sales.</li>
+            <li>The optional $79 report adds the rentals the city used for comparison, recent nearby sales, past valuation challenges and a filing checklist.</li>
           </ul>
           <div class="how-to-buy">
             <strong>How to order ($79 unit PDF):</strong>
             <span>1. Search your apartment or BBL above. 2. When your result sits above the surcharge line, click <em>Get the full report ($79)</em> in the result. 3. Pay on Stripe and download immediately.</span>
-            <span class="how-to-buy-links"><a href="./?bbl=1011714520">See live Buy button example (1 West End Ave #20A) →</a> · <a href="for-buildings/">Board or manager? Building summary ($149 / $99) →</a></span>
+            <span class="how-to-buy-links"><a href="./?bbl=1011714520">Try a sample condo lookup</a> · <a href="for-buildings/">Board or manager? Building summary ($149 / $99) →</a></span>
           </div>
         </div>
         <div class="value-col">
@@ -255,7 +244,7 @@
             <ul>
               <li><strong>You were charged, but the home is a primary residence.</strong> The surcharge does not apply to a home used as the primary residence of the owner, the owner&#x27;s spouse, child, parent, sibling, grandparent or grandchild, or a tenant on an arm&#x27;s-length lease of at least one year. You can ask the Tax Commission to review DOF&#x27;s residency decision on Form TC107; if it agrees, the charge is removed. The report&#x27;s checklist sets out who qualifies, the deadlines and how to file.</li>
               <li><strong>You think the city&#x27;s value is too high.</strong> For condos and co-ops the value behind the charge comes from comparable rental buildings, not from what you paid. If a TC107 value appeal lowers it, the charge falls with it, and a value below $1 million (condos and co-ops) or $5 million (houses) means no surcharge for that year. The report shows the rental income and comparable buildings DOF used and nearby recorded sales, so you can judge whether you have a case before you file.</li>
-              <li><strong>Your value is just over the line.</strong> At exactly $1 million the statutory charge is $40,000; one dollar below, it is zero. The rate also steps up at $3 million and $5 million. When a value sits close to one of these lines, even a modest correction changes the bill. (Article 30-C itself contains no phase-in text, but 5 of 5 sampled November 14 bills between $1.00 million and $1.05 million scaled linearly across that $50,000 window, consistent with the NYC Comptroller&#x27;s preliminary review. Check your actual DOF Statement of Account and see the <a href="../stories/first-second-home-tax-bills/">first-bills breakdown</a>.)</li>
+              <li><strong>Your value is just over the line.</strong> At exactly $1 million the statutory charge is $40,000; one dollar below, it is zero. The rate also steps up at $3 million and $5 million. When a value sits close to one of these lines, even a modest correction changes the bill. The city raised some of the November bills in December. <a href="../stories/first-second-home-tax-bills/#december-billing-corrections">See what changed in five tax accounts</a>.</li>
             </ul>
             <p class="report-limits">Deadlines: March 1, 2027 for condos and co-ops, March 15, 2027 for houses. The report gives you the public record; it does not tell you what value to claim or guarantee an outcome, and the Tax Commission decides. If the home is not a primary residence and the value is right, the surcharge applies.</p>
         </div>
