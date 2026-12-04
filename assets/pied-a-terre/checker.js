@@ -897,7 +897,7 @@
       </dl>` : "";
     const billUrl = `https://a836-edms.nyc.gov/dctm-rest/repositories/dofedmspts/StatementSearch?bbl=${encodeURIComponent(p.bbl)}&stmtDate=20261114&stmtType=SOA`;
     const bill = exp.in_scope && !needsReview && /^\d{10}$/.test(String(p.bbl || "")) ? `
-      <p class="answer-bill">Compare with ${scope.is_coop_building ? "the building's" : "your"} official bill: <a href="${billUrl}" target="_blank" rel="noopener">November 14, 2026 tax bill</a> (NYC Finance PDF)${scope.is_coop_building ? ". Co-ops are billed as one building, so the bill shows the whole building" : ""}. Later changes appear in the <a href="https://www.nyc.gov/nycproperty" target="_blank" rel="noopener">city's property tax account</a>.</p>` : "";
+      <p class="answer-bill">Compare with ${scope.is_coop_building ? "the building's" : "your"} official bill: <a href="${billUrl}" target="_blank" rel="noopener">November 14, 2026 tax bill</a> (NYC Finance PDF)${scope.is_coop_building ? ". Co-ops are billed as one building, so the bill shows the whole building" : ""}. Later changes appear in the <a href="https://www.nyc.gov/nycproperty" target="_blank" rel="noopener">city's property tax account</a>. <a href="got-a-bill/#corrected-bill">Was my bill corrected in December?</a></p>` : "";
     const nearBelow = stats && state === "below" && Number.isFinite(value) &&
       value >= 0.9 * displayExposure.entry_threshold && value < displayExposure.entry_threshold
       ? '<p class="answer-note">Values close to the line can change on appeal or in next year\'s roll.</p>' : "";
