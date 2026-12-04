@@ -869,6 +869,27 @@
     els.searchInput.select();
   });
 
+  function reminderLinks(isoDate, p) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate || ""));
+    if (!m) return "";
+    const day = m[1] + m[2] + m[3];
+    const next = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] + 1)).toISOString().slice(0, 10).replace(/-/g, "");
+    const title = "File NYC Form TC107 (pied-à-terre tax appeal)";
+    const details = "Deadline to file Form TC107 with the NYC Tax Commission. Guide and official form: https://nychousingdata.com/tc107-guide/";
+    const gcal = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(title) +
+      "&dates=" + day + "/" + next + "&details=" + encodeURIComponent(details);
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//NYC Housing Data//TC107//EN", "BEGIN:VEVENT",
+      "UID:tc107-" + day + "@nychousingdata.com", "DTSTAMP:20261205T000000Z", "DTSTART;VALUE=DATE:" + day, "DTEND;VALUE=DATE:" + next,
+      "SUMMARY:" + title, "DESCRIPTION:" + details,
+      "BEGIN:VALARM", "TRIGGER:-P14D", "ACTION:DISPLAY", "DESCRIPTION:" + title, "END:VALARM",
+      "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const icsHref = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+    const addr = p && p.full_address ? p.full_address : "my property";
+    const mail = "mailto:loschi.pablo@gmail.com?subject=" + encodeURIComponent("Remind me before the TC107 deadline") +
+      "&body=" + encodeURIComponent("Please email me two weeks before the TC107 appeal deadline for " + addr + ".");
+    return `<span class="answer-remind">Remind me: <a href="${gcal}" target="_blank" rel="noopener">Google Calendar</a><span aria-hidden="true"> · </span><a href="${icsHref}" download="tc107-deadline.ics">Apple or Outlook</a><span aria-hidden="true"> · </span><a href="${mail}">by email</a></span>`;
+  }
+
   function renderAnswer(ctx) {
     if (!els.answerBlock) return;
     const { p, scope, assess, exp, displayExposure, reportApplies, needsReview, coopEstimate, coopUnits, dofUnit, needsApt } = ctx;
@@ -926,7 +947,7 @@
     const nextSteps = !canBuy && !needsApt && !needsReview ? `
       <p class="answer-next"><a href="#parcelSearch" class="js-search-again">Check another address</a><span aria-hidden="true"> · </span><a href="got-a-bill/">Got a bill? What to check</a></p>` : "";
     const deadline = exp.in_scope && scope.tc107_deadline_label
-      ? `<p class="answer-deadline">Appeal deadline (Form TC107): <strong>${escapeHtml(scope.tc107_deadline_label)}</strong></p>` : "";
+      ? `<p class="answer-deadline">Appeal deadline (Form TC107): <strong>${escapeHtml(scope.tc107_deadline_label)}</strong>${reminderLinks(scope.tc107_deadline, p)}</p>` : "";
     const note = state === "out" ? `<p class="answer-note">${escapeHtml(scope.scope_reason || "")}</p>` : "";
     [els.reportCheckoutBtn, els.reportPreviewBtn].forEach(function (b) { if (b) b.classList.toggle("dup-hidden", !!canBuy); });
     updateStickyBuy(canBuy ? `${fmtUsd(displayExposure.annual_surcharge_if_non_primary)}/yr if not a primary residence` : "");
