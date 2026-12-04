@@ -54,6 +54,7 @@
       <h2>1. Check the number on the bill</h2>
       <p>Find the surcharge line on the statement and look up the property in the <a href="../../pied-a-terre/">free checker</a>. It shows the city's market value, the rate that applies to the whole value, and the yearly charge if the home is not a primary residence. The checker's values match DOF's July 24, 2026 supplemental roll for every covered property.</p>
       <p>Some first bills used a smaller charge in the first $50,000 above the $1 million or $5 million entry threshold. The <a href="https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-119-nov-2026/">Comptroller’s comparison</a> found that houses and condos were billed about $9 million less than the statutory calculation. The comparison excluded co-ops because their charges were available by building. The law contains no phase-in provision.</p>
+      <p>Lawsuits against the surcharge do not pause the bill. See <a href="../lawsuits/">where the court cases stand</a>.</p>
       <h3 id="corrected-bill">Was my bill corrected in December?</h3>
       <p>After the November statements went out, DOF added surcharge entries dated December 2 to some accounts. To check yours:</p>
       <ol>
@@ -139,7 +140,7 @@
           }
           if (entity === "yes" && kind && kind !== "other") p.push("Ownership through an entity does not by itself make a home anyone's primary residence. For an LLC, corporation or partnership, the people who together hold a majority interest count as owners; for a trust, its sole beneficiaries do.");
           if (over === "unsure" && kind && kind !== "other") p.push('Not sure about the value? <a href="' + up + 'pied-a-terre/">Look it up free</a> by address or BBL.');
-          if (kind && kind !== "other" && over !== "no") p.push('Before filing, the <a href="' + up + 'pied-a-terre/">$79 public-record report</a> puts the city\'s value, how DOF reached it, recorded sales and a TC107 checklist in one PDF. It does not suggest a value to claim.');
+          if (kind && kind !== "other" && over !== "no") p.push('Before filing, the <a href="' + up + 'pied-a-terre/">public-record report</a> puts the city\'s value, how DOF reached it, recorded sales and a TC107 checklist in one PDF. It does not suggest a value to claim.');
           out.innerHTML = "<h3>" + h + "</h3>" + p.map(function (t) { return "<p>" + t + "</p>"; }).join("");
           out.hidden = false;
           out.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -161,7 +162,7 @@
         <li>for an LLC, corporation, partnership or trust, the documents showing who holds the majority interest or who the sole beneficiaries are;</li>
         <li>for a value question, recorded sales and the city's own valuation of the building.</li>
       </ul>
-      <p>The <a href="../../pied-a-terre/">$79 public-record report</a> collects the city's records for one unit: its market value, how DOF valued the building, recorded sales nearby and a TC107 checklist. It does not suggest a value to claim or predict an outcome.</p>
+      <p>The <a href="../../pied-a-terre/">public-record report</a> collects the city's records for one unit: its market value, how DOF valued the building, recorded sales nearby and a TC107 checklist. It does not suggest a value to claim or predict an outcome.</p>
       <h2>Found a value that doesn't match?</h2>
       <p>If the checker shows a different market value from your DOF notice, email <a href="mailto:loschi.pablo@gmail.com?subject=Pied-%C3%A0-terre%20value%20check">loschi.pablo@gmail.com</a> with the address or BBL and I will check it against DOF's file.</p>
       <p class="stories-home-link"><a class="tool-button" href="../../pied-a-terre/">Check your property →</a> <a class="tool-button secondary" href="../../tc107-guide/">Form TC107 guide</a> <a class="tool-button secondary" href="../../pied-a-terre/exemptions/">Exemption rules</a></p>

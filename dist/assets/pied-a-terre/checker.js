@@ -131,6 +131,8 @@
     priceUsd: 39,
     url: "",
     label: "",
+    mode: "paid",
+    freeEnabled: false,
   };
   let apiFlags = {
     evidenceGated: true,
@@ -220,7 +222,9 @@
       data = { detail: text };
     }
     if (!res.ok) {
-      throw new Error(data.detail || `HTTP ${res.status}`);
+      const err = new Error(typeof data.detail === "string" ? data.detail : `HTTP ${res.status}`);
+      err.status = res.status;
+      throw err;
     }
     return data;
   }
@@ -247,6 +251,28 @@
     els.errorBanner.textContent = "";
   }
 
+  // REPORT_MODE=free_email on the API: the full report is free in exchange for an email.
+  function isFreeMode() {
+    return reportCfg.mode === "free_email" && reportCfg.freeEnabled;
+  }
+
+  function reportNoun() {
+    return isFreeMode() ? "free full report" : `$${reportCfg.priceUsd} report`;
+  }
+
+  function unlockLabel() {
+    return isFreeMode() ? "Get the free full report" : `Get the full report ($${reportCfg.priceUsd})`;
+  }
+
+  function applyFreeModeCopy() {
+    document.querySelectorAll("[data-free-text]").forEach(function (el) {
+      el.textContent = el.getAttribute("data-free-text");
+    });
+    document.querySelectorAll("[data-free-aria]").forEach(function (el) {
+      el.setAttribute("aria-label", el.getAttribute("data-free-aria"));
+    });
+  }
+
   async function initHealthAndSummary() {
     try {
       const health = await apiGet("/health");
@@ -271,7 +297,10 @@
         priceUsd: health.report_price_usd || 39,
         url: health.report_checkout_url || "",
         label: health.report_button_label || "Download Public-Record Assessment Report ($79)",
+        mode: health.report_mode === "free_email" ? "free_email" : "paid",
+        freeEnabled: Boolean(health.free_report_enabled),
       };
+      if (isFreeMode()) applyFreeModeCopy();
       apiFlags = {
         evidenceGated: health.evidence_gating_enabled !== false,
         bulkRequiresKey: health.bulk_requires_api_key !== false,
@@ -531,7 +560,7 @@
         ? ' For values up to $50,000 above the threshold, the first bills appear to phase the charge in, so the bill can be lower than the illustrative amount (<a href="https://comptroller.nyc.gov/newsroom/newsletter/new-york-by-the-numbers-monthly-economic-and-fiscal-outlook-no-119-nov-2026/">NYC Comptroller, November 2026</a>).'
         : "";
       const belowNote = !reportApplies && exp.in_scope && !needsApt
-        ? `<p>No $${reportCfg.priceUsd} unit report is needed because this parcel sits below the statutory threshold. For a building-wide summary, see <a href="./for-buildings/">For Buildings &amp; Boards</a>.</p>`
+        ? `<p>No ${isFreeMode() ? "unit" : `$${reportCfg.priceUsd} unit`} report is needed because this parcel sits below the statutory threshold. For a building-wide summary, see <a href="./for-buildings/">For Buildings &amp; Boards</a>.</p>`
         : "";
       els.verdictCallout.innerHTML = `<p>${message}${boundary}${warning}</p>${belowNote}<p>Public-record data, not legal, tax or appraisal advice. This report does not suggest any value to claim or whether to appeal.</p>`;
       if (needsReview) {
@@ -544,7 +573,7 @@
       const canBuy = reportApplies && (reportCfg.dynamic || reportCfg.enabled);
       els.paidReportBox.hidden = true;
       if (canBuy && els.paidReportBuyBtn) {
-        els.paidReportBuyBtn.textContent = `Get the full report ($${reportCfg.priceUsd})`;
+        els.paidReportBuyBtn.textContent = unlockLabel();
       }
     }
 
@@ -556,7 +585,9 @@
       els.reportPreviewBtn.hidden = true;
     }
 
-    if (reportApplies && reportCfg.dynamic) {
+    if (isFreeMode()) {
+      els.reportCheckoutBtn.hidden = true;
+    } else if (reportApplies && reportCfg.dynamic) {
       els.reportCheckoutBtn.href = "#";
       els.reportCheckoutBtn.removeAttribute("target");
       els.reportCheckoutBtn.removeAttribute("rel");
@@ -681,7 +712,7 @@
       ? `<tr><th>Units / co-op apartments</th><td>${p.units ?? "N/A"} / ${p.coop_apts ?? "N/A"}</td></tr>`
       : `<tr><th>Residential units</th><td>${p.units ?? "N/A"}</td></tr>`;
     const protestVal = assess.protest_details_gated
-      ? `Yes — code &amp; attorney group in $${reportCfg.priceUsd} PDF`
+      ? `Yes — code &amp; attorney group in the ${reportNoun()}`
       : `${escapeHtml(assess.protest_1 || "None")} / ${escapeHtml(assess.attorney_group1 || "None")}`;
     els.assessmentDetails.innerHTML = `
       <table class="kv-table">
@@ -747,8 +778,8 @@
     if (evidenceGated) {
       extraHtml = `
         <div class="locked-box">
-          <div><strong>In the $${reportCfg.priceUsd} report:</strong> city values for up to 12 other units in the building, to compare with yours.</div>
-          <button type="button" class="btn-primary btn-sm js-unlock-pdf">Get the full report ($${reportCfg.priceUsd})</button>
+          <div><strong>In the ${reportNoun()}:</strong> city values for up to 12 other units in the building, to compare with yours.</div>
+          <button type="button" class="btn-primary btn-sm js-unlock-pdf">${unlockLabel()}</button>
         </div>
       `;
     } else if (apiFlags.bulkRequiresKey) {
@@ -774,8 +805,8 @@
       els.acrisSalesWrap.innerHTML = `
         ${ratioNote}
         <div class="locked-box">
-          <div><strong>In the $${reportCfg.priceUsd} report:</strong> each recorded sale with its date, price and deed number, up to 8 sales nearby, and what changes in July 2028.</div>
-          <button type="button" class="btn-primary btn-sm js-unlock-pdf">Get the full report ($${reportCfg.priceUsd})</button>
+          <div><strong>In the ${reportNoun()}:</strong> each recorded sale with its date, price and deed number, up to 8 sales nearby, and what changes in July 2028.</div>
+          <button type="button" class="btn-primary btn-sm js-unlock-pdf">${unlockLabel()}</button>
         </div>
       `;
       return;
@@ -908,7 +939,8 @@
         <label for="coopAptSelect">${needsApt ? "DOF lists its own value for each apartment here. Your apartment:" : "Another apartment:"}</label>
         <select id="coopAptSelect"><option value="">Choose…</option>${coopUnits.aptnos.map(function (a) { return `<option value="${escapeHtml(a)}"${a === coopUnits.selected ? " selected" : ""}>${escapeHtml(a)}</option>`; }).join("")}</select>
       </div>` : "";
-    const canBuy = reportApplies && els.reportCheckoutBtn && !els.reportCheckoutBtn.hidden;
+    const freeOffer = isFreeMode() && reportApplies;
+    const canBuy = !freeOffer && reportApplies && els.reportCheckoutBtn && !els.reportCheckoutBtn.hidden;
     const stats = exp.in_scope && !needsReview && !needsApt ? `
       <dl class="answer-stats">
         <div><dt>${escapeHtml(valueLabel)}</dt><dd>${fmtUsd(value)}</dd></div>
@@ -923,11 +955,41 @@
       value >= 0.9 * displayExposure.entry_threshold && value < displayExposure.entry_threshold
       ? '<p class="answer-note">Values close to the line can change on appeal or in next year\'s roll.</p>' : "";
     const deadlineShort = String(scope.tc107_deadline_label || "").replace(/\s*\(.*\)$/, "");
+    const thumb = `
+        <a class="answer-thumb" href="${apiBase}/v1/report/sample.pdf" target="_blank" rel="noopener" aria-label="Open a sample report">
+          <img src="../assets/pied-a-terre/sample-unit-page1.png?v=20261204free" alt="" width="935" height="1210" loading="lazy">
+        </a>`;
+    const freeForm = freeOffer ? `
+      <form class="free-report-form" id="freeReportForm" novalidate>
+        <label class="free-report-label" for="freeReportEmail">The full report for this unit is free. Your email:</label>
+        <div class="free-report-row">
+          <input id="freeReportEmail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required placeholder="you@example.com">
+          <button type="submit" class="btn-primary">Get the free report</button>
+        </div>
+        <label class="free-report-consent"><input type="checkbox" name="consent"> Email me before the ${escapeHtml(deadlineShort || "appeal")} appeal deadline (you can unsubscribe any time)</label>
+        <p class="free-report-status" id="freeReportStatus" role="status" aria-live="polite"></p>
+        <p class="free-report-privacy">I use your email to give you this report. Only if you tick the box, I also email you before the deadline; that email may mention paid services from this site. <a href="../privacy/#report-emails">Privacy</a></p>
+      </form>
+      <p class="answer-why">If this is a primary residence, or the city's value looks too high, an appeal on Form TC107 by <strong>${escapeHtml(deadlineShort)}</strong> can remove or lower the charge. The full report gathers the public records for it, free. It does not suggest a value to claim or promise an outcome.</p>
+      <div class="answer-offer">
+        ${thumb}
+        <div class="answer-offer-body">
+          <ul class="answer-includes">
+            <li>How DOF valued the building and the rentals it compared it with</li>
+            <li>Recorded sales and other units' city values</li>
+            <li>A TC107 checklist to print</li>
+          </ul>
+          <div class="answer-cta"><a class="answer-sample" href="${apiBase}/v1/report/sample.pdf" target="_blank" rel="noopener">See a sample report</a></div>
+          <p class="answer-compare">Filing services charge $1,000 or more to handle a case for you. This report is free and gives you the public records to file Form TC107 yourself, or to hand to your accountant or lawyer.</p>
+          <p class="answer-proof">Checked against <a href="../stories/first-second-home-tax-bills/">200 public November 2026 tax bills</a>.</p>
+          <p class="answer-trust">Two-page PDF from public NYC records · No payment · Questions? <a href="mailto:loschi.pablo@gmail.com?subject=Pied-%C3%A0-terre%20report%20question">Email Pablo</a></p>
+        </div>
+      </div>` : "";
     const cta = canBuy ? `
       <p class="answer-why">If this is a primary residence, or the city's value looks too high, an appeal on Form TC107 by <strong>${escapeHtml(deadlineShort)}</strong> can remove or lower the charge. The report gathers the public records for it. It does not suggest a value to claim or promise an outcome.</p>
       <div class="answer-offer">
         <a class="answer-thumb" href="${apiBase}/v1/report/sample.pdf" target="_blank" rel="noopener" aria-label="Open a sample report">
-          <img src="../assets/pied-a-terre/sample-unit-page1.png?v=20261126n" alt="" width="935" height="1210" loading="lazy">
+          <img src="../assets/pied-a-terre/sample-unit-page1.png?v=20261204free" alt="" width="935" height="1210" loading="lazy">
         </a>
         <div class="answer-offer-body">
           <ul class="answer-includes">
@@ -944,15 +1006,17 @@
           <p class="answer-trust">Two-page PDF from public NYC records · Secure payment by Stripe · <a href="../refunds/">Refund policy</a> · Questions? <a href="mailto:loschi.pablo@gmail.com?subject=Pied-%C3%A0-terre%20report%20question">Email Pablo</a></p>
         </div>
       </div>` : "";
-    const nextSteps = !canBuy && !needsApt && !needsReview ? `
+    const nextSteps = !canBuy && !freeOffer && !needsApt && !needsReview ? `
       <p class="answer-next"><a href="#parcelSearch" class="js-search-again">Check another address</a><span aria-hidden="true"> · </span><a href="got-a-bill/">Got a bill? What to check</a></p>` : "";
     const deadline = exp.in_scope && scope.tc107_deadline_label
       ? `<p class="answer-deadline">Appeal deadline (Form TC107): <strong>${escapeHtml(scope.tc107_deadline_label)}</strong>${reminderLinks(scope.tc107_deadline, p)}</p>` : "";
     const note = state === "out" ? `<p class="answer-note">${escapeHtml(scope.scope_reason || "")}</p>` : "";
-    [els.reportCheckoutBtn, els.reportPreviewBtn].forEach(function (b) { if (b) b.classList.toggle("dup-hidden", !!canBuy); });
+    [els.reportCheckoutBtn, els.reportPreviewBtn].forEach(function (b) { if (b) b.classList.toggle("dup-hidden", !!(canBuy || freeOffer)); });
     updateStickyBuy(canBuy ? `${fmtUsd(displayExposure.annual_surcharge_if_non_primary)}/yr if not a primary residence` : "");
     els.answerBlock.className = `answer-block answer-${state}`;
-    els.answerBlock.querySelector(".answer-body").innerHTML = `<p class="answer-status">${escapeHtml(headline)}</p>${note}${picker}${stats}${nearBelow}${deadline}${bill}${cta}${nextSteps}`;
+    els.answerBlock.querySelector(".answer-body").innerHTML = `<p class="answer-status">${escapeHtml(headline)}</p>${note}${picker}${stats}${nearBelow}${deadline}${freeOffer ? freeForm + bill : bill + cta}${nextSteps}`;
+    const freeFormEl = document.getElementById("freeReportForm");
+    if (freeFormEl) freeFormEl.addEventListener("submit", submitFreeReport);
     const aptSelect = document.getElementById("coopAptSelect");
     if (aptSelect) {
       aptSelect.addEventListener("change", function () {
@@ -1137,7 +1201,71 @@
     }
   });
 
+  let freePending = false;
+  async function submitFreeReport(evt) {
+    evt.preventDefault();
+    const form = evt.currentTarget;
+    const statusEl = form.querySelector(".free-report-status");
+    const input = form.querySelector('input[name="email"]');
+    const button = form.querySelector('button[type="submit"]');
+    const email = input.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      statusEl.textContent = "Please enter a valid email address.";
+      input.focus();
+      return;
+    }
+    if (freePending || !currentParcel) return;
+    freePending = true;
+    button.disabled = true;
+    statusEl.textContent = "Preparing your report…";
+    try {
+      const data = await apiPost("/v1/report/free", {
+        bbl: currentParcel.parcel.bbl,
+        apt: (currentParcel.coop_units && currentParcel.coop_units.selected) || undefined,
+        email: email,
+        consent_deadline_emails: form.querySelector('input[name="consent"]').checked,
+        source_page: window.location.pathname,
+      });
+      const url = data && data.download_url;
+      const allowed = ["https://api.nychousingdata.com/v1/report/"];
+      if (/^https?:\/\//.test(apiBase)) allowed.push(`${apiBase}/v1/report/`);
+      if (typeof url !== "string" || !allowed.some(function (prefix) { return url.startsWith(prefix); })) {
+        throw new Error("the download link is missing");
+      }
+      statusEl.textContent = "";
+      const note = document.createElement("span");
+      note.className = "free-report-ready";
+      note.textContent = data.message || "Your report is ready.";
+      const link = document.createElement("a");
+      link.href = url;
+      link.className = "btn-primary free-report-download";
+      link.rel = "noopener";
+      link.textContent = "Download your report (PDF)";
+      statusEl.append(note, link);
+      form.querySelector(".free-report-row").hidden = true;
+      form.querySelector(".free-report-consent").hidden = true;
+      form.querySelector(".free-report-label").hidden = true;
+      link.focus({ preventScroll: true });
+    } catch (err) {
+      statusEl.textContent = err.status === 429 || err.status === 422
+        ? err.message
+        : `Could not prepare the report: ${err.message}. Please try again.`;
+    } finally {
+      freePending = false;
+      button.disabled = false;
+    }
+  }
+
   els.resultSection.addEventListener("click", function (evt) {
+    if (evt.target.closest(".js-unlock-pdf") && isFreeMode()) {
+      const field = document.getElementById("freeReportEmail");
+      if (field) {
+        const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        field.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+        field.focus({ preventScroll: true });
+      }
+      return;
+    }
     if (evt.target.closest(".js-unlock-pdf") && els.reportCheckoutBtn && !els.reportCheckoutBtn.hidden) {
       els.reportCheckoutBtn.click();
     }

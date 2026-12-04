@@ -992,3 +992,24 @@ body .pat-app .hero-kicker{font-size:.78rem}
 @media(max-width:520px){.pat-app .answer-next span{display:none}.pat-app .answer-next a{display:block}}
 .pat-app .answer-proof{margin:4px 0 2px;font-size:.84rem;font-weight:600}
 .pat-app .answer-compare{margin:10px 0 4px;font-size:.9rem;line-height:1.5;color:var(--muted)}
+/* Free full report in exchange for an email (API REPORT_MODE=free_email) */
+.pat-app .free-report-form{margin:4px 0 14px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:var(--radius);background:var(--surface)}
+.pat-app .free-report-label{display:block;margin:0 0 6px;font-size:.88rem;font-weight:650;color:var(--ink)}
+.pat-app .free-report-row{display:flex;gap:8px;align-items:stretch}
+.pat-app .free-report-row input{flex:1 1 auto;min-width:0;min-height:46px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font:inherit;font-size:1rem}
+.pat-app .free-report-row input:focus-visible{outline:3px solid #e29833;outline-offset:1px}
+.pat-app .free-report-row .btn-primary{flex:none;min-height:46px;padding-inline:18px;font-size:1rem;white-space:nowrap}
+.pat-app .free-report-consent{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:.88rem;line-height:1.4;color:var(--ink);cursor:pointer}
+.pat-app .free-report-consent input{flex:none;width:18px;height:18px;margin:1px 0 0}
+.pat-app .free-report-status{margin:8px 0 0;font-size:.9rem;color:var(--ink)}
+.pat-app .free-report-status:empty{display:none}
+.pat-app .free-report-ready{display:block;margin-bottom:8px}
+.pat-app .free-report-download{min-height:46px;font-size:1rem}
+.pat-app .free-report-privacy{margin:8px 0 0;font-size:.8rem;color:var(--muted)}
+.pat-app .free-report-form [hidden]{display:none!important}
+@media(max-width:560px){
+  .pat-app .free-report-row{flex-direction:column}
+  .pat-app .free-report-row .btn-primary,.pat-app .free-report-download{width:100%}
+}
+/* The site header is not sticky below 560px, so the result needs no header gap. */
+@media (max-width: 560px) { .pat-app .answer-block { scroll-margin-top: 12px; } }
