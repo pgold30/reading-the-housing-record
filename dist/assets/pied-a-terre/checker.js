@@ -891,9 +891,13 @@
     const stats = exp.in_scope && !needsReview && !needsApt ? `
       <dl class="answer-stats">
         <div><dt>${escapeHtml(valueLabel)}</dt><dd>${fmtUsd(value)}</dd></div>
+        <div><dt>Surcharge cutoff</dt><dd>${fmtUsd(displayExposure.entry_threshold)}</dd></div>
         <div><dt>Surcharge rate</dt><dd>${fmtPct(displayExposure.statutory_rate_pct)}</dd></div>
-        <div><dt>Charge per year if not a primary residence</dt><dd>${fmtUsd(displayExposure.annual_surcharge_if_non_primary)}</dd></div>
+        <div><dt>Estimated charge per year if not a primary residence</dt><dd>${fmtUsd(displayExposure.annual_surcharge_if_non_primary)}</dd></div>
       </dl>` : "";
+    const billUrl = `https://a836-edms.nyc.gov/dctm-rest/repositories/dofedmspts/StatementSearch?bbl=${encodeURIComponent(p.bbl)}&stmtDate=20261114&stmtType=SOA`;
+    const bill = exp.in_scope && !needsReview && /^\d{10}$/.test(String(p.bbl || "")) ? `
+      <p class="answer-bill">Compare with ${scope.is_coop_building ? "the building's" : "your"} official bill: <a href="${billUrl}" target="_blank" rel="noopener">November 14, 2026 tax bill</a> (NYC Finance PDF)${scope.is_coop_building ? ". Co-ops are billed as one building, so the bill shows the whole building" : ""}. Later changes appear in the <a href="https://www.nyc.gov/nycproperty" target="_blank" rel="noopener">city's property tax account</a>.</p>` : "";
     const nearBelow = stats && state === "below" && Number.isFinite(value) &&
       value >= 0.9 * displayExposure.entry_threshold && value < displayExposure.entry_threshold
       ? '<p class="answer-note">Values close to the line can change on appeal or in next year\'s roll.</p>' : "";
@@ -927,7 +931,7 @@
     [els.reportCheckoutBtn, els.reportPreviewBtn].forEach(function (b) { if (b) b.classList.toggle("dup-hidden", !!canBuy); });
     updateStickyBuy(canBuy ? `${fmtUsd(displayExposure.annual_surcharge_if_non_primary)}/yr if not a primary residence` : "");
     els.answerBlock.className = `answer-block answer-${state}`;
-    els.answerBlock.querySelector(".answer-body").innerHTML = `<p class="answer-status">${escapeHtml(headline)}</p>${note}${picker}${stats}${nearBelow}${deadline}${cta}${nextSteps}`;
+    els.answerBlock.querySelector(".answer-body").innerHTML = `<p class="answer-status">${escapeHtml(headline)}</p>${note}${picker}${stats}${nearBelow}${deadline}${bill}${cta}${nextSteps}`;
     const aptSelect = document.getElementById("coopAptSelect");
     if (aptSelect) {
       aptSelect.addEventListener("change", function () {
