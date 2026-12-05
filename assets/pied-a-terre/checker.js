@@ -948,9 +948,25 @@
         <div><dt>Surcharge rate</dt><dd>${fmtPct(displayExposure.statutory_rate_pct)}</dd></div>
         <div><dt>Estimated charge per year if not a primary residence</dt><dd>${fmtUsd(displayExposure.annual_surcharge_if_non_primary)}</dd></div>
       </dl>` : "";
-    const billUrl = `https://a836-edms.nyc.gov/dctm-rest/repositories/dofedmspts/StatementSearch?bbl=${encodeURIComponent(p.bbl)}&stmtDate=20261114&stmtType=SOA`;
-    const bill = exp.in_scope && !needsReview && /^\d{10}$/.test(String(p.bbl || "")) ? `
-      <p class="answer-bill">Compare with ${scope.is_coop_building ? "the building's" : "your"} official bill: <a href="${billUrl}" target="_blank" rel="noopener">November 14, 2026 tax bill</a> (NYC Finance PDF)${scope.is_coop_building ? ". Co-ops are billed as one building, so the bill shows the whole building" : ""}. Later changes appear in the <a href="https://www.nyc.gov/nycproperty" target="_blank" rel="noopener">city's property tax account</a>. <a href="got-a-bill/#corrected-bill">Was my bill corrected in December?</a></p>` : "";
+    const bbl = String(p.bbl || "");
+    const billLabel = scope.is_coop_building ? "Open the co-op building’s NYC tax bill" : "Open the official NYC tax bill";
+    const billNote = scope.is_coop_building
+      ? "The city bills the co-op. Ask your board or managing agent about your apartment’s charge."
+      : needsReview
+        ? "This bill is for the selected tax lot. Check which apartments the city counts together."
+        : "Open a statement to see the charges as of its date.";
+    const billParams = new URLSearchParams({
+      LMparent: "20", UseSearch: "no", jur: "65", mode: "soa_docs", pin: bbl, taxyr: "2027"
+    });
+    const billUrl = new URL("https://a836-pts-access.nyc.gov/care/datalets/datalet.aspx");
+    billUrl.search = billParams;
+    const historyUrl = new URL(billUrl);
+    historyUrl.searchParams.set("mode", "acc_hist_summ");
+    const bill = /^[1-5]\d{9}$/.test(bbl) ? `
+      <div class="answer-bill">
+        <a href="${escapeHtml(billUrl)}" target="_blank" rel="noopener">${billLabel}</a>
+        <p>${billNote} <a class="answer-history" href="${escapeHtml(historyUrl.href)}" target="_blank" rel="noopener">Check for later charges</a>.</p>
+      </div>` : "";
     const nearBelow = stats && state === "below" && Number.isFinite(value) &&
       value >= 0.9 * displayExposure.entry_threshold && value < displayExposure.entry_threshold
       ? '<p class="answer-note">Values close to the line can change on appeal or in next year\'s roll.</p>' : "";
@@ -1014,7 +1030,7 @@
     [els.reportCheckoutBtn, els.reportPreviewBtn].forEach(function (b) { if (b) b.classList.toggle("dup-hidden", !!(canBuy || freeOffer)); });
     updateStickyBuy(canBuy ? `${fmtUsd(displayExposure.annual_surcharge_if_non_primary)}/yr if not a primary residence` : "");
     els.answerBlock.className = `answer-block answer-${state}`;
-    els.answerBlock.querySelector(".answer-body").innerHTML = `<p class="answer-status">${escapeHtml(headline)}</p>${note}${picker}${stats}${nearBelow}${deadline}${freeOffer ? freeForm + bill : bill + cta}${nextSteps}`;
+    els.answerBlock.querySelector(".answer-body").innerHTML = `<p class="answer-status">${escapeHtml(headline)}</p>${note}${picker}${stats}${bill}${nearBelow}${deadline}${freeOffer ? freeForm : cta}${nextSteps}`;
     const freeFormEl = document.getElementById("freeReportForm");
     if (freeFormEl) freeFormEl.addEventListener("submit", submitFreeReport);
     const aptSelect = document.getElementById("coopAptSelect");
