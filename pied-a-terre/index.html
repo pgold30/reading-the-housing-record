@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="../assets/site.css?v=20261205grid">
   <link rel="stylesheet" href="../assets/stories.css?v=20261125ux5">
   <link rel="stylesheet" href="../assets/tools.css?v=20261129ux">
-  <link rel="stylesheet" href="../assets/pied-a-terre/checker.css?v=20261205grid2">
+  <link rel="stylesheet" href="../assets/pied-a-terre/checker.css?v=20261205terms2">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"NYC Pied-a-Terre Surcharge & Live Unit Checker","url":"https://nychousingdata.com/pied-a-terre/","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"Live parcel-level NYC FY2026-27 Department of Finance Final Roll lookup covering 968,294 properties for enacted Phase 1 pied-a-terre surcharge brackets and threshold status.","creator":{"@type":"Person","name":"Pablo Loschi","sameAs":"https://orcid.org/0009-0004-9455-4713"},"isBasedOn":"https://doi.org/10.5281/zenodo.24605004"}</script>
 </head>
 <body>
@@ -66,6 +66,14 @@
         <summary>Try a sample address</summary>
         <div id="examplePills" class="preset-row" aria-label="Sample lookups"></div>
       </details>
+      <details class="checker-examples checker-terms">
+        <summary>What DOF, BBL and TC107 mean</summary>
+        <dl class="terms-list">
+          <dt>DOF</dt><dd>NYC's Department of Finance. It sets each home's market value and sends the bills.</dd>
+          <dt>BBL</dt><dd>Borough, block and lot: the 10-digit number the city uses for a property. It is on your bill and notice.</dd>
+          <dt>TC107</dt><dd>The Tax Commission form for appealing the surcharge, either because the home is a primary residence or because the value is too high.</dd>
+        </dl>
+      </details>
       <p class="privacy-line">Values come from NYC’s July 24, 2026 surcharge roll. If your DOF notice shows a different value, <a href="mailto:loschi.pablo@gmail.com?subject=Pied-%C3%A0-terre%20value%20check">tell me</a>. <a href="../privacy/">Lookup privacy</a></p>
     </section>
 
@@ -99,7 +107,7 @@
         <div id="paidReportBox" class="paid-report-box" hidden>
           <div class="paid-report-copy">
             <strong data-free-text="What's in the free full report">What's in the $79 report</strong>
-            <p class="muted-line">Two pages that add what the free check leaves out: how DOF valued the building from rental income and which rentals it compared it with, other units in the building, any past value protest, recorded sales nearby, and a TC107 checklist to print.</p>
+            <p class="muted-line">Two pages: the rentals the city used to value the building, other units, any past value protest, nearby sales and a TC107 checklist to print.</p>
           </div>
           <div class="paid-report-actions">
             <button id="paidReportBuyBtn" type="button" class="btn-primary js-unlock-pdf">Get the full report ($79)</button>
@@ -144,27 +152,27 @@
           <div>
             <h3>Estimate from your co-op shares</h3>
             <p class="muted-line">
-              NYC DOF assesses cooperative buildings as a single parcel. Enter your apartment shares
-              or ownership percentage to estimate unit exposure against the $1,000,000 co-op threshold.
+              The city values a co-op building as one property. Enter your shares or your ownership
+              percentage to estimate your apartment's value against the $1 million line.
             </p>
           </div>
         </div>
         <form id="coopForm" class="coop-form">
           <div class="field">
-            <label for="unitSharesInput">Unit Shares</label>
+            <label for="unitSharesInput">Your shares</label>
             <input id="unitSharesInput" type="number" min="0.01" step="any" placeholder="e.g. 250">
           </div>
           <div class="field">
-            <label for="totalSharesInput">Total Building Shares</label>
+            <label for="totalSharesInput">Shares in the building</label>
             <input id="totalSharesInput" type="number" min="0.01" step="any" placeholder="e.g. 10000">
           </div>
           <div class="field-or">OR</div>
           <div class="field">
-            <label for="sharePctInput">Ownership %</label>
+            <label for="sharePctInput">Your ownership %</label>
             <input id="sharePctInput" type="number" min="0.0001" max="100" step="any" placeholder="e.g. 2.5">
           </div>
           <div class="field field-btn">
-            <button class="btn-primary" type="submit">Calculate Unit Exposure</button>
+            <button class="btn-primary" type="submit">Estimate my apartment</button>
           </div>
         </form>
         <div id="coopEstimateOutput" class="coop-output"></div>
@@ -176,8 +184,8 @@
             <summary class="card-accordion-summary">Your building</summary>
             <div class="card-accordion-body">
               <div class="card-head-split">
-                <span class="small-note">Compare neighboring units and block exposure.</span>
-                <button id="loadBlockUnitsBtn" class="btn-secondary btn-sm" type="button">Inspect Block Units</button>
+                <span class="small-note">Compare other units on the same tax block.</span>
+                <button id="loadBlockUnitsBtn" class="btn-secondary btn-sm" type="button">Show units on this block</button>
               </div>
               <div id="buildingContextSummary"></div>
               <div id="blockUnitsTableWrap" class="table-wrap" hidden></div>
@@ -213,10 +221,10 @@
       <div class="value-grid">
         <div class="value-col">
           <h3>What you can check for free</h3>
-          <p>See what the city's FY2027 roll says for any condo, co-op, or 1–3 family house before opening anything paid.</p>
+          
           <ul class="value-list">
-            <li><strong>Included free:</strong> DOF market value, Phase 1 rate, illustrative annual surcharge, whether the value is at or above the $1M/$5M line, and the co-op share calculator.</li>
-            <li data-free-text="The free full report adds the rentals the city used for comparison, recent nearby sales, past valuation challenges and a filing checklist.">The optional $79 report adds the rentals the city used for comparison, recent nearby sales, past valuation challenges and a filing checklist.</li>
+            <li><strong>On screen:</strong> the city's value for any condo, co-op or 1–3 family house, the line it is measured against ($1M, or $5M for houses), the rate and the yearly charge.</li>
+            <li data-free-text="The free full report adds the rentals the city compared, nearby sales, past appeals and a TC107 checklist.">The optional $79 report adds the rentals the city compared, nearby sales, past appeals and a TC107 checklist.</li>
           </ul>
           <div class="how-to-buy">
             <strong data-free-text="How to get the free full report:">How to order ($79 unit PDF):</strong>
@@ -246,11 +254,11 @@
         <div class="report-who">
             <h4>Who the report can help</h4>
             <ul>
-              <li><strong>You were charged, but the home is a primary residence.</strong> The surcharge does not apply to a home used as the primary residence of the owner, the owner&#x27;s spouse, child, parent, sibling, grandparent or grandchild, or a tenant on an arm&#x27;s-length lease of at least one year. You can ask the Tax Commission to review DOF&#x27;s residency decision on Form TC107; if it agrees, the charge is removed. The report&#x27;s checklist sets out who qualifies, the deadlines and how to file.</li>
-              <li><strong>You think the city&#x27;s value is too high.</strong> For condos and co-ops the value behind the charge comes from comparable rental buildings, not from what you paid. If a TC107 value appeal lowers it, the charge falls with it, and a value below $1 million (condos and co-ops) or $5 million (houses) means no surcharge for that year. The report shows the rental income and comparable buildings DOF used and nearby recorded sales, so you can judge whether you have a case before you file.</li>
-              <li><strong>Your value is just over the line.</strong> At exactly $1 million the statutory charge is $40,000; one dollar below, it is zero. The rate also steps up at $3 million and $5 million. When a value sits close to one of these lines, even a modest correction changes the bill. The city raised some of the November bills in December. <a href="../stories/first-second-home-tax-bills/#december-billing-corrections">See what changed in five tax accounts</a>.</li>
+              <li><strong>It is a primary residence.</strong> The surcharge does not apply to the main home of the owner, close family or a tenant on a lease of a year or more (<a href="exemptions/">who counts</a>). If the Tax Commission agrees on a TC107 appeal, the charge is removed.</li>
+              <li><strong>The value looks too high.</strong> The city values condos and co-ops from rental buildings, not from what you paid. If an appeal lowers the value, the charge falls with it.</li>
+              <li><strong>The value is near a line.</strong> The rate applies to the whole value, so $1 million owes $40,000 and one dollar less owes nothing.</li>
             </ul>
-            <p class="report-limits">Deadlines: March 1, 2027 for condos and co-ops, March 15, 2027 for houses. The report gives you the public record; it does not tell you what value to claim or guarantee an outcome, and the Tax Commission decides. If the home is not a primary residence and the value is right, the surcharge applies.</p>
+            <p class="report-limits">TC107 deadline: March 1, 2027 (houses March 15). The report shows the public record; it does not suggest a value to claim or promise an outcome.</p>
         </div>
       </div>
     </section>
@@ -259,52 +267,38 @@
       <div class="hero-kicker">Where to go next</div>
       <h2 id="next-heading">More on the pied-à-terre tax</h2>
       <div class="b2b-grid next-grid">
-        <a class="b2b-item" href="what-is-the-pied-a-terre-tax/" style="text-decoration:none;color:inherit"><h3>What the tax is →</h3><p>Who pays, the rates, who is exempt, the deadlines and what changes in 2028, in short answers.</p></a>
-        <a class="b2b-item" href="exemptions/" style="text-decoration:none;color:inherit"><h3>Exemptions, LLCs &amp; trusts →</h3><p>Primary-residence rules, qualifying relatives, 1-year leases, LLCs, trusts, and combined lots.</p></a>
-        <a class="b2b-item" href="../tc107-guide/" style="text-decoration:none;color:inherit"><h3>Challenging the value →</h3><p>How Form TC107 works, what it can and cannot do, and the March 1 and March 15 deadlines.</p></a>
-        <a class="b2b-item" href="lawsuits/" style="text-decoration:none;color:inherit"><h3>Is the tax legal? →</h3><p>The court cases, including the Ross and Wynn challenge and the Justice Department filing, with dates and sources.</p></a>
-        <a class="b2b-item" href="out-of-town-owners/" style="text-decoration:none;color:inherit"><h3>Owners outside New York →</h3><p>Living in New Jersey, Connecticut, Florida or abroad? What to check from out of town.</p></a>
-        <a class="b2b-item" href="tax-list/" style="text-decoration:none;color:inherit"><h3>Pied-à-terre tax list →</h3><p>What the city sent and billed, what is public, and how to see where a building sits.</p></a>
-        <a class="b2b-item" href="buildings/" style="text-decoration:none;color:inherit"><h3>Buildings over the $1M line →</h3><p>959 condo buildings and 530 co-ops by borough and neighborhood. See DOF counts or share-based estimates.</p></a>
-        <a class="b2b-item" href="houses/" style="text-decoration:none;color:inherit"><h3>Townhouses &amp; houses ($5M+) →</h3><p>How many one- to three-family homes are valued over $5 million, by borough and ZIP code.</p></a>
-        <a class="b2b-item" href="coop-shares/" style="text-decoration:none;color:inherit"><h3>Co-op share calculator →</h3><p>How the city values co-ops, and how your shares map to the $1M, $3M and $5M brackets.</p></a>
+        <a class="b2b-item" href="calculator/" style="text-decoration:none;color:inherit"><h3>Tax calculator →</h3></a>
+        <a class="b2b-item" href="what-is-the-pied-a-terre-tax/" style="text-decoration:none;color:inherit"><h3>What the tax is →</h3></a>
+        <a class="b2b-item" href="exemptions/" style="text-decoration:none;color:inherit"><h3>Exemptions, LLCs &amp; trusts →</h3></a>
+        <a class="b2b-item" href="../tc107-guide/" style="text-decoration:none;color:inherit"><h3>Challenging the value →</h3></a>
+        <a class="b2b-item" href="lawsuits/" style="text-decoration:none;color:inherit"><h3>Is the tax legal? →</h3></a>
+        <a class="b2b-item" href="out-of-town-owners/" style="text-decoration:none;color:inherit"><h3>Owners outside New York →</h3></a>
+        <a class="b2b-item" href="tax-list/" style="text-decoration:none;color:inherit"><h3>Pied-à-terre tax list →</h3></a>
+        <a class="b2b-item" href="buildings/" style="text-decoration:none;color:inherit"><h3>Buildings over the $1M line →</h3></a>
+        <a class="b2b-item" href="houses/" style="text-decoration:none;color:inherit"><h3>Townhouses &amp; houses ($5M+) →</h3></a>
+        <a class="b2b-item" href="coop-shares/" style="text-decoration:none;color:inherit"><h3>Co-op share calculator →</h3></a>
       </div>
     </section>
 
     <section id="for-firms" class="card b2b-card" aria-labelledby="for-firms-heading">
       <div class="hero-kicker">For managing agents, boards and firms</div>
       <h2 id="for-firms-heading">Building summaries and building-level data</h2>
-      <p class="hero-sub">When the bills arrive, owners ask their managing agent, board or accountant the same questions. These answer them for a whole building at once, from public city records.</p>
-      <div class="b2b-grid">
-        <div class="b2b-item">
-          <h3>Building summary</h3>
-          <p>One or two pages per building: units in each bracket and near each line, co-op share thresholds, recorded sales and the city's valuation, with a March 1 checklist. $149 a building, or $99 each for five or more.</p>
-          <p>Co-op summaries use DOF apartment values where the city publishes them.</p>
-        </div>
-        <div class="b2b-item">
-          <h3>Building-level data</h3>
-          <p>A table covering the 1,489 condo and co-op buildings in the directory, refreshed when the tentative roll comes out in January. $1,500 for the year.</p>
-        </div>
-        <div class="b2b-item">
-          <h3>API access</h3>
-          <p>Address and BBL lookups for intake or client tools, on a flat monthly fee. Write with what you need.</p>
-        </div>
-      </div>
+      <p class="hero-sub">One building on one or two pages: units in each bracket and near each line, recorded sales and the city's valuation, with a March 1 checklist. $149 a building, $99 each for five or more. Building-level data ($1,500 a year) and API access on request.</p>
       <div class="b2b-actions">
         <a class="btn-primary" href="for-buildings/">Order a building summary</a>
         <a class="btn-secondary" href="mailto:loschi.pablo@gmail.com?subject=Pied-%C3%A0-terre%20data%20or%20API">Ask about data or the API</a>
       </div>
-      <p class="muted-line" style="margin-top:12px">Public city records only: no owner names and no unit lists. No referral or per-case fees.</p>
+      <p class="muted-line" style="margin-top:12px">Public city records only. No owner names, no unit lists.</p>
     </section>
   </main>
 
-  <footer class="site-footer"><div class="wrap footer-inner footer-one-line"><p>Research by <a href="../#about">Pablo Loschi</a> · <a href="https://orcid.org/0009-0004-9455-4713">ORCID</a> · <a href="../">Overview</a> · <a href="./">Live Lookup</a> · <a href="../tc107-guide/">TC107 Guide</a> · <a href="../condo-rental-comps/">Rental Comps</a> · <a href="../march-1-deadline/">Appeal deadlines</a> · <a href="../data/">Data</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../refunds/">Refunds</a> · <a href="../updates/">Updates</a> · <a href="#main">Top ↑</a></p></div></footer>
+  <footer class="site-footer"><div class="wrap footer-inner footer-one-line"><p>Research by <a href="../#about">Pablo Loschi</a> · <a href="./">Live Lookup</a> · <a href="../tc107-guide/">TC107 Guide</a> · <a href="../march-1-deadline/">Appeal deadlines</a> · <a href="../data/">Data</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></p></div></footer>
 
   <script>
     window.PIED_A_TERRE_API_BASE = "https://api.nychousingdata.com";
   </script>
   <script type="module" src="../assets/theme.js?v=20261116bat2"></script>
-  <script src="../assets/pied-a-terre/checker.js?v=20261205bill"></script>
+  <script src="../assets/pied-a-terre/checker.js?v=20261205terms"></script>
   <script type="module" src="../assets/analytics.js"></script>
 </body>
 </html>

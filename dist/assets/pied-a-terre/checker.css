@@ -554,11 +554,12 @@
   .pat-app .b2b-grid { grid-template-columns: minmax(0, 1fr); }
 }
 /* Column count follows the card count so no card sits alone on the last row:
-   3 columns by default (6, 9 cards), 4 when the count is 4, 7, 8, 10 or 12. */
+   3 columns by default (6, 9 cards), 4 when the count is 4, 7, 8 or 12, 5 for 10. */
 .pat-app .next-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (min-width: 901px) {
   .pat-app .next-grid:has(> :last-child:nth-child(4n)),
   .pat-app .next-grid:has(> :last-child:nth-child(3n+1)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pat-app .next-grid:has(> :last-child:nth-child(10)) { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) and (min-width: 561px) {
   .pat-app .next-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1023,6 +1024,11 @@ body .pat-app .hero-kicker{font-size:.78rem}
 .pat-app .free-report-ready{display:block;margin-bottom:8px}
 .pat-app .free-report-download{min-height:46px;font-size:1rem}
 .pat-app .free-report-privacy{margin:8px 0 0;font-size:.8rem;color:var(--muted)}
+.pat-app .free-report-trust{margin:10px 0 0;padding-left:10px;border-left:3px solid var(--blue);font-size:.86rem;line-height:1.45}
+.pat-app .checker-terms .terms-list{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:8px 0 2px;font-size:.88rem;line-height:1.45}
+.pat-app .checker-terms dt{font-weight:700}
+.pat-app .checker-terms dd{margin:0}
+@media (max-width:560px){.pat-app .checker-terms .terms-list{grid-template-columns:1fr}.pat-app .checker-terms dd{margin-bottom:6px}}
 .pat-app .free-report-form [hidden]{display:none!important}
 @media(max-width:560px){
   .pat-app .free-report-row{flex-direction:column}

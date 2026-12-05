@@ -984,6 +984,7 @@
         </div>
         <label class="free-report-consent"><input type="checkbox" name="consent"> Email me before the ${escapeHtml(deadlineShort || "appeal")} appeal deadline (you can unsubscribe any time)</label>
         <p class="free-report-status" id="freeReportStatus" role="status" aria-live="polite"></p>
+        <p class="free-report-trust">Built from the city's own records by Pablo Loschi, an independent researcher (<a href="../papers/">published work</a>). No owner names, no phone number, no sales calls.</p>
         <p class="free-report-privacy">I use your email to give you this report. Only if you tick the box, I also email you before the deadline; that email may mention paid services from this site. <a href="../privacy/#report-emails">Privacy</a></p>
       </form>
       <p class="answer-why">If this is a primary residence, or the city's value looks too high, an appeal on Form TC107 by <strong>${escapeHtml(deadlineShort)}</strong> can remove or lower the charge. The full report gathers the public records for it, free. It does not suggest a value to claim or promise an outcome.</p>
