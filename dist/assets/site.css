@@ -99,7 +99,13 @@ p { line-height: 1.63; }
 .sidebar-block a { font-size: .92rem; font-weight: 680; overflow-wrap: anywhere; }
 .related { padding: 57px 0 72px; background: var(--pale); border-top: 1px solid var(--line); }
 .related h2 { margin-bottom: 22px; }
-.related-links { display: flex; gap: 14px; flex-wrap: wrap; }
+.related-links { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Column count follows the link count so no card sits alone on a row. */
+@media (min-width: 1001px) {
+  .related-links:has(> a:nth-child(3):last-child), .related-links:has(> a:last-child:nth-child(6)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .related-links:has(> a:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 561px) and (max-width: 1000px) { .related-links > a:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .related-links a { display: block; padding: 15px 18px; background: var(--white); border: 1px solid var(--line); border-radius: 4px; font-weight: 650; text-decoration: none; transition: border-color .15s, transform .15s; }
 .related-links a:hover { border-color: var(--blue); transform: translateY(-1px); }
 @media (max-width: 850px) {
