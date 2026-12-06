@@ -14,7 +14,7 @@ Author: Pablo Loschi (ORCID 0009-0004-9455-4713). Contact details are on the pre
 - [Tax list](https://nychousingdata.com/pied-a-terre/tax-list/)
 
 ## Research papers
-- [Who Gets the House? Related-party transfers and the cash-mortgage price gap](https://nychousingdata.com/papers/who-gets-the-house/)
+- [Related-Party Transfers and the Measured Cash Discount in New York City (formerly Who Gets the House?)](https://nychousingdata.com/papers/who-gets-the-house/)
 - [The Shape of the Tax: round prices and bunching at the 2019 transfer-tax notches](https://nychousingdata.com/papers/the-shape-of-the-tax/)
 - [When a Deed Is Not a Market Sale](https://nychousingdata.com/papers/when-a-deed-is-not-a-market-sale/)
 - [When the Benchmark Moves with the Policy](https://nychousingdata.com/papers/when-the-benchmark-moves-with-the-policy/)
