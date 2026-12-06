@@ -11,6 +11,7 @@ Author: Pablo Loschi (ORCID 0009-0004-9455-4713). Contact details are on the pre
 - [Co-op shares](https://nychousingdata.com/pied-a-terre/coop-shares/)
 - [Got a bill](https://nychousingdata.com/pied-a-terre/got-a-bill/)
 - [TC107 guide](https://nychousingdata.com/tc107-guide/)
+- [2027 Notice of Property Value guide](https://nychousingdata.com/notice-of-property-value/): what the mid-January city notice shows, which appeal form applies (TC101, TC108, TC109, TC106), and the March 1 and March 15 deadlines.
 - [Tax list](https://nychousingdata.com/pied-a-terre/tax-list/)
 
 ## Research papers

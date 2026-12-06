@@ -1024,9 +1024,9 @@
         </div>
       </div>` : "";
     const nextSteps = !canBuy && !freeOffer && !needsApt && !needsReview ? `
-      <p class="answer-next"><a href="#parcelSearch" class="js-search-again">Check another address</a><span aria-hidden="true"> · </span><a href="got-a-bill/">Got a bill? What to check</a></p>` : "";
+      <p class="answer-next"><a href="#parcelSearch" class="js-search-again">Check another address</a><span aria-hidden="true"> · </span><a href="got-a-bill/">Got a bill? What to check</a><span aria-hidden="true"> · </span><a href="../notice-of-property-value/">January Notice of Property Value</a></p>` : "";
     const deadline = exp.in_scope && scope.tc107_deadline_label
-      ? `<p class="answer-deadline">Appeal deadline (Form TC107): <strong>${escapeHtml(scope.tc107_deadline_label)}</strong>${reminderLinks(scope.tc107_deadline, p)}</p>` : "";
+      ? `<p class="answer-deadline">Appeal deadline (Form TC107): <strong>${escapeHtml(scope.tc107_deadline_label)}</strong>${reminderLinks(scope.tc107_deadline, p)}<span aria-hidden="true"> · </span><a href="../notice-of-property-value/">January Notice of Property Value guide</a></p>` : "";
     const note = state === "out" ? `<p class="answer-note">${escapeHtml(scope.scope_reason || "")}</p>` : "";
     [els.reportCheckoutBtn, els.reportPreviewBtn].forEach(function (b) { if (b) b.classList.toggle("dup-hidden", !!(canBuy || freeOffer)); });
     updateStickyBuy(canBuy ? `${fmtUsd(displayExposure.annual_surcharge_if_non_primary)}/yr if not a primary residence` : "");
