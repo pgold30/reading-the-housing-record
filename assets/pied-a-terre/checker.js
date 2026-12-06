@@ -273,6 +273,18 @@
     });
   }
 
+  function applyPaidModeCopy() {
+    const priceLabel = "$" + reportCfg.priceUsd;
+    document.querySelectorAll("[data-paid-text]").forEach(function (el) {
+      const txt = el.getAttribute("data-paid-text");
+      el.textContent = txt.replace(/\$79\b/g, priceLabel);
+    });
+    document.querySelectorAll("[data-paid-aria]").forEach(function (el) {
+      const aria = el.getAttribute("data-paid-aria");
+      el.setAttribute("aria-label", aria.replace(/\$79\b/g, priceLabel));
+    });
+  }
+
   async function initHealthAndSummary() {
     try {
       const health = await apiGet("/health");
@@ -300,7 +312,11 @@
         mode: health.report_mode === "free_email" ? "free_email" : "paid",
         freeEnabled: Boolean(health.free_report_enabled),
       };
-      if (isFreeMode()) applyFreeModeCopy();
+      if (isFreeMode()) {
+        applyFreeModeCopy();
+      } else {
+        applyPaidModeCopy();
+      }
       apiFlags = {
         evidenceGated: health.evidence_gating_enabled !== false,
         bulkRequiresKey: health.bulk_requires_api_key !== false,
