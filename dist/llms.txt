@@ -26,6 +26,7 @@ Author: Pablo Loschi (ORCID 0009-0004-9455-4713). Contact details are on the pre
 - [Explorer](https://nychousingdata.com/explore/)
 - [Neighborhood, ZIP and condo lookup](https://nychousingdata.com/lookup/)
 - [Mortgage recording tax and mansion tax calculator](https://nychousingdata.com/calculator/)
+- [NYC mansion tax rates 2026](https://nychousingdata.com/mansion-tax/)
 - [Reproduce the results](https://nychousingdata.com/reproduce/)
 - [Record guide](https://nychousingdata.com/guide/)
 
