@@ -133,6 +133,7 @@
     label: "",
     mode: "paid",
     freeEnabled: false,
+    turnstileSiteKey: "",
   };
   let apiFlags = {
     evidenceGated: true,
@@ -311,6 +312,7 @@
         label: health.report_button_label || "Download Public-Record Assessment Report ($79)",
         mode: health.report_mode === "free_email" ? "free_email" : "paid",
         freeEnabled: Boolean(health.free_report_enabled),
+        turnstileSiteKey: typeof health.turnstile_site_key === "string" ? health.turnstile_site_key : "",
       };
       if (isFreeMode()) {
         applyFreeModeCopy();
@@ -999,6 +1001,7 @@
           <button type="submit" class="btn-primary">Get the free report</button>
         </div>
         <label class="free-report-consent"><input type="checkbox" name="consent"> Email me before the ${escapeHtml(deadlineShort || "appeal")} appeal deadline (you can unsubscribe any time)</label>
+        ${reportCfg.turnstileSiteKey ? '<div class="free-report-turnstile" id="freeReportTurnstile"></div>' : ""}
         <p class="free-report-status" id="freeReportStatus" role="status" aria-live="polite"></p>
         <p class="free-report-trust">Built from the city's own records by Pablo Loschi, an independent researcher (<a href="../papers/">published work</a>). No owner names, no phone number, no sales calls.</p>
         <p class="free-report-privacy">I use your email to give you this report. Only if you tick the box, I also email you before the deadline; that email may mention paid services from this site. <a href="../privacy/#report-emails">Privacy</a></p>
@@ -1049,7 +1052,10 @@
     els.answerBlock.className = `answer-block answer-${state}`;
     els.answerBlock.querySelector(".answer-body").innerHTML = `<p class="answer-status">${escapeHtml(headline)}</p>${note}${picker}${stats}${bill}${nearBelow}${deadline}${freeOffer ? freeForm : cta}${nextSteps}`;
     const freeFormEl = document.getElementById("freeReportForm");
-    if (freeFormEl) freeFormEl.addEventListener("submit", submitFreeReport);
+    if (freeFormEl) {
+      freeFormEl.addEventListener("submit", submitFreeReport);
+      mountTurnstile();
+    }
     const aptSelect = document.getElementById("coopAptSelect");
     if (aptSelect) {
       aptSelect.addEventListener("change", function () {
@@ -1234,6 +1240,36 @@
     }
   });
 
+  // Cloudflare Turnstile: only loaded when the API reports a site key, and only when the free form is shown.
+  let turnstileWidgetId = null;
+  let turnstileScriptPromise = null;
+  function loadTurnstileScript() {
+    if (window.turnstile) return Promise.resolve();
+    if (!turnstileScriptPromise) {
+      turnstileScriptPromise = new Promise(function (resolve, reject) {
+        const s = document.createElement("script");
+        s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+        s.async = true;
+        s.onload = resolve;
+        s.onerror = function () { turnstileScriptPromise = null; reject(new Error("check unavailable")); };
+        document.head.appendChild(s);
+      });
+    }
+    return turnstileScriptPromise;
+  }
+  function mountTurnstile() {
+    const box = document.getElementById("freeReportTurnstile");
+    turnstileWidgetId = null;
+    if (!box || !reportCfg.turnstileSiteKey) return;
+    loadTurnstileScript().then(function () {
+      if (!document.body.contains(box) || !window.turnstile) return;
+      turnstileWidgetId = window.turnstile.render(box, { sitekey: reportCfg.turnstileSiteKey, theme: "auto" });
+    }).catch(function () {
+      const st = document.getElementById("freeReportStatus");
+      if (st) st.textContent = "The person check could not load. Please reload the page and try again.";
+    });
+  }
+
   let freePending = false;
   async function submitFreeReport(evt) {
     evt.preventDefault();
@@ -1248,6 +1284,14 @@
       return;
     }
     if (freePending || !currentParcel) return;
+    let turnstileToken;
+    if (reportCfg.turnstileSiteKey) {
+      turnstileToken = window.turnstile && turnstileWidgetId !== null ? window.turnstile.getResponse(turnstileWidgetId) : "";
+      if (!turnstileToken) {
+        statusEl.textContent = "Please complete the check above, then press the button again.";
+        return;
+      }
+    }
     freePending = true;
     button.disabled = true;
     statusEl.textContent = "Preparing your report…";
@@ -1258,6 +1302,7 @@
         email: email,
         consent_deadline_emails: form.querySelector('input[name="consent"]').checked,
         source_page: window.location.pathname,
+        turnstile_token: turnstileToken,
       });
       const url = data && data.download_url;
       const allowed = ["https://api.nychousingdata.com/v1/report/"];
@@ -1280,12 +1325,13 @@
       form.querySelector(".free-report-label").hidden = true;
       link.focus({ preventScroll: true });
     } catch (err) {
-      statusEl.textContent = err.status === 429 || err.status === 422
+      statusEl.textContent = err.status === 429 || err.status === 422 || err.status === 403
         ? err.message
         : `Could not prepare the report: ${err.message}. Please try again.`;
     } finally {
       freePending = false;
       button.disabled = false;
+      if (turnstileWidgetId !== null && window.turnstile) window.turnstile.reset(turnstileWidgetId);
     }
   }
 
