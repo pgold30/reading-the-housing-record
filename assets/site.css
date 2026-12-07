@@ -708,25 +708,25 @@ figure.chart:has(svg) { max-width: 100%; overflow-x: auto; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 5px 6px;
+  gap: 5px 5px;
   padding: 7px 0;
 }
 .hub-kicker {
-  font-size: .72rem;
+  font-size: .7rem;
   font-weight: 760;
-  letter-spacing: .1em;
+  letter-spacing: .07em;
   text-transform: uppercase;
   color: var(--muted);
-  margin-right: 4px;
+  margin-right: 2px;
 }
 .hub-subnav a {
   display: inline-block;
-  padding: 4px 8.5px;
+  padding: 4px 7.5px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--white);
   color: var(--ink);
-  font-size: .79rem;
+  font-size: .77rem;
   font-weight: 650;
   text-decoration: none;
   white-space: nowrap;
