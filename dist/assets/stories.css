@@ -379,3 +379,7 @@
   font-weight: 400;
   color: var(--muted);
 }
+
+.key-points ul { margin: 6px 0 0; padding-left: 1.2em; }
+.key-points li { margin: 0 0 10px; line-height: 1.45; }
+.key-points li:last-child { margin-bottom: 0; }
