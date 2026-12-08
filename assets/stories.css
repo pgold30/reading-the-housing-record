@@ -359,3 +359,23 @@
     filter: brightness(.92) contrast(1.04);
   }
 }
+
+/* 2026-12-08 Pull line for one repeatable phrase per story */
+.story-text p.story-pull {
+  margin: 28px 0;
+  padding: 4px 0 4px 20px;
+  border-left: 4px solid var(--blue);
+  font-family: var(--serif, Georgia, serif);
+  font-size: 1.55rem;
+  font-weight: 650;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.story-text p.story-pull span {
+  display: block;
+  margin-top: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--muted);
+}
