@@ -70,7 +70,16 @@
           const observer = new IntersectionObserver(([entry]) => {
             if (entry.intersectionRatio < 0.6) return;
             observer.disconnect();
-            if (!clip.currentTime && clip.paused) clip.play().catch(() => {});
+            if (clip.currentTime || !clip.paused) return;
+            const replayOnce = () => {
+              const box = clip.getBoundingClientRect();
+              const visible = Math.min(innerHeight, box.bottom) - Math.max(0, box.top);
+              if (!document.hidden && visible >= box.height * 0.6 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                clip.play().catch(() => {});
+              }
+            };
+            clip.addEventListener('ended', replayOnce, { once: true });
+            clip.play().catch(() => clip.removeEventListener('ended', replayOnce));
           }, { threshold: 0.6 });
           observer.observe(clip);
         })();
