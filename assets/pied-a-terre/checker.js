@@ -290,7 +290,7 @@
     try {
       const health = await apiGet("/health");
       if (health.db_ready) {
-        els.statusBadge.textContent = "Live · NYC FY2027 final roll";
+        els.statusBadge.textContent = "Search available";
         els.statusBadge.title = `${fmtNum(health.parcel_count)} properties (${health.dataset_version})`;
         els.statusBadge.className = "status-pill ok";
       } else {
@@ -343,7 +343,7 @@
     } catch (err) {
       els.statusBadge.textContent = "Lookup temporarily unavailable";
       els.statusBadge.className = "status-pill err";
-      showError("The lookup service is not responding right now. Please try again in a minute.");
+      showError("Try again in a minute. You can still browse the guides below.");
       return;
     }
 
@@ -351,9 +351,9 @@
       const summary = await apiGet("/v1/stats/cliff-summary");
       const city = summary.citywide || {};
       if (city.parcel_count > 0) {
-        els.citywideMeta.textContent = `${fmtNum(city.above_threshold_count)} homes are over the line this year`;
+        els.citywideMeta.textContent = `${fmtNum(city.above_threshold_count)} homes reach the city’s value cutoff`;
         els.citywideStatsGrid.innerHTML = `
-          <p class="stats-line"><strong>${fmtNum(city.above_threshold_count)}</strong> condos, co-ops and houses are over the surcharge line on the FY2027 city roll, out of <strong>${fmtNum(city.in_scope_count)}</strong> covered homes in New York City.</p>
+          <p class="stats-line"><strong>${fmtNum(city.above_threshold_count)}</strong> condos, co-ops and houses reach the value cutoff on the 2026–27 city list, out of <strong>${fmtNum(city.in_scope_count)}</strong> covered homes in New York City.</p>
         `;
         els.citywidePanel.hidden = false;
       }
@@ -386,7 +386,17 @@
     }
   }
 
+  let suggestionVersion = 0;
+  let parcelVersion = 0;
+
+  function dismissSuggestions() {
+    clearTimeout(debounceTimer);
+    suggestionVersion++;
+    renderAutocomplete([]);
+  }
+
   function renderAutocomplete(items) {
+    els.searchInput.removeAttribute("aria-activedescendant");
     acMatches = items;
     activeAcIndex = -1;
     if (!items.length) {
@@ -408,7 +418,7 @@
             : `<div><strong>${fmtUsd(item.finmkttot)}</strong></div>
                <div class="ac-sub">${fmtPct(item.statutory_rate_pct)}</div>`;
         return `
-          <li class="autocomplete-item" role="option" data-index="${idx}" aria-selected="false">
+          <li class="autocomplete-item" role="option" id="parcel-option-${idx}" data-index="${idx}" aria-selected="false">
             <div>
               <div class="ac-main">${escapeHtml(item.full_address)}</div>
               <div class="ac-sub">${escapeHtml(item.borough_name)} · BBL ${escapeHtml(item.bbl)} · Class ${escapeHtml(item.bldg_class || "?")}</div>
@@ -436,8 +446,7 @@
   }
 
   function selectMatch(item) {
-    els.acList.hidden = true;
-    els.searchInput.setAttribute("aria-expanded", "false");
+    dismissSuggestions();
     els.searchInput.value = item.coop_apt ? `${item.full_address}, Apt ${item.coop_apt}` : item.full_address;
     els.clearBtn.hidden = false;
     loadParcel(item.bbl, item.coop_apt || undefined);
@@ -448,26 +457,33 @@
     rows.forEach(function (row, idx) {
       row.setAttribute("aria-selected", idx === activeAcIndex ? "true" : "false");
       if (idx === activeAcIndex) {
+        els.searchInput.setAttribute("aria-activedescendant", row.id);
         row.scrollIntoView({ block: "nearest" });
       }
     });
   }
 
   async function runAutocomplete(query) {
+    const version = ++suggestionVersion;
     const trimmed = query.trim();
     if (trimmed.length < 2) {
       renderAutocomplete([]);
-      return;
+      return true;
     }
     if (/^150\s+columbus(?:\s+(?:avenue|ave\.?))?\s*,?\s+(?:#\s*|(?:apt\.?|unit)\s+)?5ab$/i.test(trimmed)) {
       renderAutocomplete([{bbl: "1011381009", full_address: "150 Columbus Avenue #5AB", borough_name: "Manhattan", bldg_class: "R4"}]);
-      return;
+      return true;
     }
     try {
       const data = await apiGet(`/v1/autocomplete?q=${encodeURIComponent(trimmed)}&limit=10`);
+      if (version !== suggestionVersion) return false;
       renderAutocomplete(data.results || []);
+      return true;
     } catch (_err) {
+      if (version !== suggestionVersion) return false;
       renderAutocomplete([]);
+      showError("Search is unavailable right now. Please try again in a minute.");
+      return false;
     }
   }
 
@@ -1068,13 +1084,16 @@
   }
 
   async function loadParcel(bbl, apt) {
+    dismissSuggestions();
+    const version = ++parcelVersion;
+    els.resultSection.hidden = true;
     try {
       clearError();
       const aptQuery = apt ? `?apt=${encodeURIComponent(apt)}` : "";
       const data = await apiGet(`/v1/parcel/${encodeURIComponent(bbl)}${aptQuery}`);
-      renderParcel(data);
+      if (version === parcelVersion) renderParcel(data);
     } catch (err) {
-      showError(`Parcel lookup failed for ${bbl}: ${err.message}`);
+      if (version === parcelVersion) showError("Couldn’t load this property. Check the address or lot number and try again.");
     }
   }
 
@@ -1090,20 +1109,22 @@
 
   els.searchInput.addEventListener("input", function () {
     els.clearBtn.hidden = !els.searchInput.value.trim();
-    clearTimeout(debounceTimer);
+    dismissSuggestions();
+    clearError();
+    parcelVersion++;
+    els.resultSection.hidden = true;
     debounceTimer = setTimeout(function () {
       runAutocomplete(els.searchInput.value);
     }, 140);
   });
 
   els.searchInput.addEventListener("keydown", function (evt) {
-    if (els.acList.hidden || !acMatches.length) {
-      if (evt.key === "Enter" && els.searchInput.value.trim()) {
-        evt.preventDefault();
-        runAutocomplete(els.searchInput.value);
-      }
+    if (evt.key === "Escape") {
+      evt.preventDefault();
+      dismissSuggestions();
       return;
     }
+    if (els.acList.hidden || !acMatches.length) return;
     if (evt.key === "ArrowDown") {
       evt.preventDefault();
       activeAcIndex = (activeAcIndex + 1) % acMatches.length;
@@ -1118,34 +1139,35 @@
       if (chosen) {
         selectMatch(chosen);
       }
-    } else if (evt.key === "Escape") {
-      els.acList.hidden = true;
+
     }
   });
 
   if (els.searchForm) {
     els.searchForm.addEventListener("submit", async function (evt) {
       evt.preventDefault();
+      clearTimeout(debounceTimer);
+      clearError();
       const q = els.searchInput.value.trim();
       if (!q) { els.searchInput.focus(); return; }
       if (/^[1-5]\d{9}$/.test(q)) { els.acList.hidden = true; loadParcel(q); return; }
       if (!els.acList.hidden && acMatches.length) { selectMatch(acMatches[activeAcIndex >= 0 ? activeAcIndex : 0]); return; }
-      await runAutocomplete(q);
+      if (!await runAutocomplete(q)) return;
       if (acMatches.length === 1) selectMatch(acMatches[0]);
-      else if (!acMatches.length) showError("No match found. Try the street number and name, add the apartment, or use the 10-digit BBL from your DOF notice.");
+      else if (!acMatches.length) showError("No match found. Try the street number and name, add the apartment, or use the 10-digit tax lot number on your city notice.");
     });
   }
 
   els.clearBtn.addEventListener("click", function () {
     els.searchInput.value = "";
-    els.clearBtn.hidden = true;
-    renderAutocomplete([]);
+    els.searchInput.dispatchEvent(new Event("input"));
+    dismissSuggestions();
     els.searchInput.focus();
   });
 
   document.addEventListener("click", function (evt) {
     if (!evt.target.closest(".search-shell")) {
-      els.acList.hidden = true;
+      dismissSuggestions();
     }
   });
 

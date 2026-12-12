@@ -1036,3 +1036,37 @@ body .pat-app .hero-kicker{font-size:.78rem}
 }
 /* The site header is not sticky below 560px, so the result needs no header gap. */
 @media (max-width: 560px) { .pat-app .answer-block { scroll-margin-top: 12px; } }
+
+.pat-app .hero-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr);
+  gap: 18px 32px;
+  padding: clamp(16px, 2.1vw, 32px);
+}
+.checker-search { min-width: 0; }
+.pat-app .checker-search .hero-sub { font-size: 1rem; margin-block: 12px 18px; }
+.checker-tips { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.checker-tips details[open] { flex-basis: 100%; }
+.pat-app .checker-tips details { margin: 0; }
+.checker-guide { background: var(--pale); padding: 20px; border-radius: 6px; }
+.pat-app .checker-guide h2, .pat-app .guide-directory h2 { font-size: 1.55rem; margin: 0 0 10px; }
+.checker-guide p { font-size: .95rem; line-height: 1.45; margin: 0; }
+.checker-guide dl { margin: 12px 0; }
+.checker-guide dl div { display: flex; justify-content: space-between; gap: 6px; padding: 9px 0; border-top: 1px solid var(--line); }
+.checker-guide dd { font-weight: 700; margin: 0; white-space: nowrap; }
+.pat-app .checker-help { grid-column: 1/-1; display: grid; grid-template-columns: repeat(4,1fr); margin: 0; padding: 0; background: none; gap: 8px; }
+.pat-app .checker-help a { border: 1px solid var(--line); border-radius: 5px; justify-content: center; text-align: center; padding: 8px; text-decoration: none; line-height: 1.3; }
+.pat-app .checker-help a:hover { background: var(--pale); }
+.guide-columns { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px 32px; }
+.pat-app .guide-columns h3 { margin: 6px 0; font-size: 1rem; }
+.guide-columns a { display: block; padding: 10px 0; border-top: 1px solid var(--line); font-size: .95rem; line-height: 1.45; }
+@media (max-width: 850px) {
+  .pat-app .hero-card, .guide-columns { grid-template-columns: minmax(0,1fr); }
+  .pat-app .checker-help { grid-template-columns: 1fr 1fr; grid-row: 2; }
+  .checker-guide { padding: 14px; }
+  .checker-guide dl { font-size: .91rem; }
+  .pat-app .checker-tips summary { padding-block: 9px; }
+  .pat-app .search-input-row { flex-wrap: wrap; }
+  .pat-app #parcelSearch { flex: 1 1 125px; min-width: 0; padding-inline: 9px; }
+  .pat-app .search-submit { padding-inline: 12px; }
+}

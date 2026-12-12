@@ -18,9 +18,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/site.css?v=20261207fix2">
   <link rel="stylesheet" href="./assets/stories.css?v=20261207fix">
-  <link rel="stylesheet" href="./assets/tools.css?v=20261129ux">
+  <link rel="stylesheet" href="./assets/tools.css?v=20261212nav">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://nychousingdata.com/#website", "name": "NYC Housing Data", "alternateName": "Reading the Housing Record", "url": "https://nychousingdata.com/", "description": "Independent research and open public-record benchmark on New York City housing transactions.", "publisher": {"@id": "https://nychousingdata.com/#author"}}, {"@type": "Person", "@id": "https://nychousingdata.com/#author", "name": "Pablo Loschi", "url": "https://nychousingdata.com/#about", "sameAs": ["https://orcid.org/0009-0004-9455-4713", "https://scholar.google.com/citations?user=bdzZzDoAAAAJ&hl=en", "https://github.com/pgold30"]}, {"@type": "VideoObject", "@id": "https://nychousingdata.com/#research-film", "name": "Reading New York’s housing records", "description": "Six-minute visual overview of four empirical studies on New York City housing records: foreclosure deed rules, related-party cash discounts, transfer-tax notches, and second-home tax thresholds.", "thumbnailUrl": "https://nychousingdata.com/assets/media/reading-nyc-housing-records-dec-2026-poster.jpg", "contentUrl": "https://nychousingdata.com/assets/media/reading-nyc-housing-records-dec-2026-stream.mp4", "embedUrl": "https://nychousingdata.com/#research-film", "uploadDate": "2026-12-06T18:03:37-03:00", "duration": "PT5M58S", "inLanguage": "en", "creator": {"@id": "https://nychousingdata.com/#author"}, "isPartOf": {"@id": "https://nychousingdata.com/#website"}}]}</script>
-  <link rel="stylesheet" href="assets/research-explorer.css?v=20261116bat2">
+  <link rel="stylesheet" href="assets/research-explorer.css?v=20261212nav">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -28,12 +28,12 @@
   <main id="main">
     <section class="hero"><div class="wrap home-intro">
       <div>
-        <p class="eyebrow">NYC Housing Data · Independent research</p>
+        <p class="eyebrow">Independent research</p>
         <h1>New York’s housing records, explained</h1>
         <form id="homeCheckerForm" class="home-search" action="pied-a-terre/#searchForm" method="get" role="search">
-          <label for="homeSearch">Check an address for the pied-à-terre tax</label>
+          <label for="homeSearch">Could the second-home tax apply to your property?</label>
           <div class="home-search-row">
-            <input id="homeSearch" type="search" placeholder="Street address or tax lot" autocomplete="off" enterkeyhint="search" maxlength="120">
+            <input id="homeSearch" type="search" placeholder="Address or tax lot" autocomplete="off" enterkeyhint="search" maxlength="120">
             <button type="submit">Check</button>
           </div>
           <p class="fine-print home-guides"><a href="pied-a-terre/got-a-bill/">Got a bill?</a> · <a href="notice-of-property-value/">January value notice</a> · <a href="stories/first-second-home-tax-bills/#december-billing-corrections">Why some bills went up</a></p>
@@ -43,26 +43,26 @@
           <a class="tool-button secondary" href="data/">Dataset &amp; code</a>
           <a class="tool-button secondary" href="guide/">Understand a property record</a>
         </div>
-        <p class="fine-print" style="margin-top:18px">Independent research and open data covering 729,047 New York City sales from 2016 to 2025.</p>
+        <p class="fine-print" style="margin-top:18px">Explore 729,047 New York City sales from 2016 to 2025.</p>
       </div>
     </div></section>
 
     <section class="home-tools-band" aria-label="Interactive public-data tools"><div class="wrap">
       <div class="home-paths">
-        <a href="pied-a-terre/">
-          <span class="home-tool-kicker">Pied-à-terre tax · FY2027 city values</span>
-          <strong>Is your apartment over the line?</strong>
-          <span>19,162 condos, co-ops and houses are over the surcharge line on the FY2027 roll. Look one up by address, or browse 1,489 condo and co-op building pages.</span>
+        <a href="pied-a-terre/buildings/">
+          <span class="home-tool-kicker">Second-home tax</span>
+          <strong>Find your building</strong>
+          <span>Browse condos and co-ops by borough and see how the city values each building.</span>
         </a>
         <a href="lookup/">
-          <span class="home-tool-kicker">Historical archive (2016–2025)</span>
-          <strong>ZIP, NTA &amp; Building Lookup</strong>
-          <span>Inspect 183 NYC ZIP codes, 197 neighborhoods, and 1,078 major condo buildings across 503,706 ACRIS-linked sales.</span>
+          <span class="home-tool-kicker">Sales from 2016 to 2025</span>
+          <strong>What sold near you?</strong>
+          <span>Look up sale prices by ZIP code, neighborhood or condo building.</span>
         </a>
         <a href="calculator/">
           <span class="home-tool-kicker">Closing costs</span>
-          <strong>Closing-tax calculator</strong>
-          <span>Compare New York’s buyer mansion tax and mortgage recording tax across prices, loan amounts, and CEMA refinancing structures.</span>
+          <strong>Estimate closing taxes</strong>
+          <span>See how the price and the amount you borrow affect two taxes due at closing.</span>
         </a>
       </div>
       <p class="fine-print home-guides">Pied-à-terre guides: <a href="tc107-guide/">How to appeal (Form TC107)</a> · <a href="march-1-deadline/">Deadlines</a> · <a href="pied-a-terre/exemptions/">Exemptions</a> · <a href="pied-a-terre/buildings/">Building directory</a> · <a href="pied-a-terre/tax-list/">Tax list</a></p>
@@ -72,9 +72,9 @@
       <div class="section-head">
         <div>
           <p class="eyebrow">Housing Stories</p>
-          <h2>Plain-language guides to the records</h2>
+          <h2>What the records show</h2>
         </div>
-        <p>Short walkthroughs for buyers, owners, journalists, and policy readers. <a href="stories/">Browse all 9 stories →</a></p>
+        <p>See how a sale price or a city valuation can change a tax bill. <a href="stories/">Browse all 9 stories →</a></p>
       </div>
       <div class="home-stories-showcase">
         <article class="home-story-lead">
@@ -95,7 +95,7 @@
         <div class="home-story-trio">
           <article class="story-card home-trio-card">
             <a class="story-card-image" href="stories/second-home-tax-cliff/" tabindex="-1" aria-hidden="true"><img src="assets/stories/second-home-surcharge.svg?v=20261107c" alt="" loading="lazy" width="900" height="520"></a>
-            <div class="story-card-copy"><p class="eyebrow">Buying &amp; taxes</p><h3><a href="stories/second-home-tax-cliff/">$999,999 owes nothing. $1,000,000 owes $40,000 a year.</a></h3><p>A condo the city values at $999,999 owes nothing; at $1 million it owes $40,000 a year.</p><p class="story-card-meta">Analysis · 11 min read</p></div>
+            <div class="story-card-copy"><p class="eyebrow">Buying &amp; taxes</p><h3><a href="stories/second-home-tax-cliff/">How one dollar can add $40,000 to a condo’s tax bill</a></h3><p>For a taxable second home, the difference between $999,999 and $1 million in city value can change the whole year’s bill.</p><p class="story-card-meta">Analysis · 11 min read</p></div>
           </article>
           <article class="story-card home-trio-card">
             <a class="story-card-image" href="stories/first-home-tax-fixes/" tabindex="-1" aria-hidden="true"><img src="assets/stories/mortgage-recording-comparison.svg" alt="" loading="lazy" width="900" height="600"></a>
@@ -242,7 +242,7 @@
       <div class="about-links"><a href="https://orcid.org/0009-0004-9455-4713">ORCID ↗</a><a href="https://scholar.google.com/citations?user=bdzZzDoAAAAJ&amp;hl=en">Google Scholar ↗</a><a href="https://www.holacasaclara.com/">HolaCasaClara ↗</a><a href="https://github.com/pgold30">GitHub ↗</a><a href="mailto:loschi.pablo@gmail.com">loschi.pablo@gmail.com</a></div>
     </div></div></section>
   </main>
-  <footer class="site-footer"><div class="wrap footer-inner footer-one-line"><p>Research by <a href="./#about">Pablo Loschi</a> · <a href="./calculator/">Calculator</a> · <a href="./data/">Data</a> · <a href="./reproduce/">Reproduce</a> · <a href="./guide/">Record guide</a> · <a href="./press/">Press</a> · <a href="./privacy/">Privacy</a> · <a href="./terms/">Terms</a></p></div></footer>
+  <footer class="site-footer"><div class="wrap footer-inner footer-one-line"><p>Research by <a href="./#about">Pablo Loschi</a> · <a href="./calculator/">Calculator</a> · <a href="./data/">Data</a> · <a href="./reproduce/">Reproduce</a> · <a href="./guide/">Record guide</a> · <a href="./press/">Press</a> · <a href="./privacy/">Privacy</a> · <a href="./terms/">Terms</a> · <a href="./refunds/">Refunds</a></p></div></footer>
   <script>
     document.getElementById("homeCheckerForm").addEventListener("submit", function (event) {
       event.preventDefault();
@@ -252,6 +252,6 @@
       window.location.assign(destination);
     });
   </script>
-  <script type="module" src="./assets/theme.js?v=20261116bat2"></script><script type="module" src="./assets/analytics.js"></script>
+  <script type="module" src="./assets/theme.js?v=20261212nav"></script><script type="module" src="./assets/analytics.js"></script>
 </body>
 </html>
