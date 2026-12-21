@@ -1,13 +1,49 @@
-#building-report {margin:0 auto 2rem;max-width:42rem;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:8px;padding:clamp(14px,3vw,30px);background:var(--white);text-align:left}
-#building-report label {display:block;font-weight:650;margin-bottom:.3rem}
-#building-report input,#building-report select {box-sizing:border-box;width:100%;min-width:0;min-height:48px;color:inherit;background:var(--paper);border:1px solid currentColor;border-radius:5px;font:inherit;font-size:1rem;padding:10px}
-#building-report select {margin-bottom:1rem;text-overflow:ellipsis}
-#building-report option {background:Canvas;color:CanvasText}
-#building-report :is(input,select,button):focus-visible {outline:3px solid var(--blue);outline-offset:3px}
-#building-report small {font-size:.92rem;display:block;margin:.4rem 0 1rem;line-height:1.45}
-#building-report button,#building-download {font:inherit;font-weight:650;cursor:pointer;width:100%;justify-content:center;min-height:48px}
-#building-report button:disabled {opacity:.65;cursor:wait}
-#building-report [hidden],#report-status:empty {display:none}
-#report-status {margin:12px 0;font-size:1rem}
-#building-check {margin:0 0 .65rem}
-@media (max-width:370px){#building-report {padding:10px}#building-check{width:280px;max-width:100%}}
+#building-report {
+  margin: 0 auto 2rem;
+  max-width: 42rem;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--hero-bg);
+  border-radius: 4px;
+  padding: clamp(16px, 3vw, 30px);
+  background: var(--white);
+  text-align: left;
+  box-shadow: none;
+}
+#building-report label { display: block; font-weight: 600; margin-bottom: .3rem; color: var(--ink); }
+#building-report input, #building-report select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  padding: 10px;
+}
+#building-report select { margin-bottom: 1rem; text-overflow: ellipsis; }
+#building-report option { background: #FFFFFF; color: #1D1C16; }
+#building-report :is(input, select, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#building-report small { font-size: .9rem; display: block; margin: .4rem 0 1rem; line-height: 1.45; color: var(--muted); }
+#building-report button, #building-download {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  cursor: pointer;
+  width: 100%;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: 2px;
+}
+#building-report button:disabled { opacity: .65; cursor: wait; }
+#building-report [hidden], #report-status:empty { display: none; }
+#report-status { margin: 12px 0; font-size: .96rem; }
+#building-check { margin: 0 0 .65rem; }
+@media (max-width: 370px) {
+  #building-report { padding: 12px; }
+  #building-check { width: 280px; max-width: 100%; }
+}
