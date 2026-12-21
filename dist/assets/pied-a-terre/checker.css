@@ -791,8 +791,8 @@
 .pat-app .locked-box { margin-top: 12px; padding: 13px 15px; border: 1px dashed var(--accent-dark); background: var(--paper); color: var(--ink); font-size: 0.87rem; line-height: 1.5; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 
 .pat-app .answer-block {
-  margin: -4px 0 14px;
-  padding: 18px 20px;
+  margin: -4px 0 12px;
+  padding: 14px 18px;
   border: 1px solid var(--line);
   border-left: 4px solid var(--deco-teal);
   background: var(--paper);
@@ -800,14 +800,14 @@
 }
 .pat-app .answer-block.answer-over { border-left-color: var(--red); }
 .pat-app .answer-block.answer-below, .pat-app .answer-block.answer-out { border-left-color: var(--green); }
-.pat-app .answer-block h2 { margin: 0 0 4px; font-size: 1.45rem; line-height: 1.2; }
-.pat-app .answer-status { margin: 0 0 10px; font-weight: 600; font-size: 1.02rem; color: var(--ink); }
+.pat-app .answer-block h2 { margin: 0 0 4px; font-size: 1.38rem; line-height: 1.2; }
+.pat-app .answer-status { margin: 0 0 8px; font-weight: 600; font-size: 0.98rem; color: var(--ink); }
 .pat-app .answer-over .answer-status { color: var(--red); }
-.pat-app .answer-note { margin: 0 0 10px; color: var(--muted); font-size: 0.9rem; }
-.pat-app .answer-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 10px; }
-.pat-app .answer-stats div { padding: 10px 12px; border: 1px solid var(--line); background: var(--white); }
-.pat-app .answer-stats dt { font-size: 0.76rem; color: var(--muted); font-weight: 600; line-height: 1.3; }
-.pat-app .answer-stats dd { margin: 4px 0 0; font-family: var(--font-mono); font-size: 1.35rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); }
+.pat-app .answer-note { margin: 0 0 8px; color: var(--muted); font-size: 0.88rem; }
+.pat-app .answer-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 8px; }
+.pat-app .answer-stats div { padding: 8px 12px; border: 1px solid var(--line); background: var(--white); }
+.pat-app .answer-stats dt { font-size: 0.74rem; color: var(--muted); font-weight: 600; line-height: 1.25; }
+.pat-app .answer-stats dd { margin: 2px 0 0; font-family: var(--font-mono); font-size: 1.28rem; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); }
 .pat-app .answer-remind { display: block; margin-top: 4px; font-size: 0.86rem; color: var(--muted); }
 .pat-app .answer-bill { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin: 0 0 12px; }
 .pat-app .answer-bill > a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
@@ -860,7 +860,9 @@
 .pat-app .card-accordion[open] > .card-accordion-body { margin-top: 0.75rem; }
 
 /* Free report email form */
-.pat-app .free-report-form { margin: 4px 0 14px; padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--white); }
+.pat-app .free-report-form { margin: 4px 0 12px; padding: 12px 14px; border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--white); }
+#freeReportTurnstile { margin-top: 10px; background: transparent; }
+#freeReportTurnstile:empty { display: none; }
 .pat-app .free-report-label { display: block; margin: 0 0 6px; font-size: .88rem; font-weight: 600; color: var(--ink); }
 .pat-app .free-report-row { display: flex; gap: 8px; align-items: stretch; }
 .pat-app .free-report-row input { flex: 1 1 auto; min-width: 0; min-height: 46px; padding: 8px 12px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; font-size: 1rem; }
@@ -1005,8 +1007,11 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
 }
-.pat-app .how-to-buy-links a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.pat-app .how-to-buy-links a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .pat-app .how-to-buy-links a:hover { color: var(--accent-dark); }
 
 .pat-report-right {

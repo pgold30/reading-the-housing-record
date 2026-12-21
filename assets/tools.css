@@ -117,6 +117,22 @@
   border: 1px solid var(--line);
   border-radius: 2px;
 }
+.filters select, .tax-select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 46px;
+  padding: 0 36px 0 12px;
+  line-height: 44px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background-color: var(--white);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%231D1C16' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px 8px;
+  cursor: pointer;
+}
 .calc-input { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .filter-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 16px 0 24px; }
 .filter-actions button { font-size: 12px; }
@@ -272,9 +288,9 @@
 }
 .press-editorial-card {
   display: grid;
-  grid-template-columns: 180px minmax(0, 1fr);
-  gap: 18px 20px;
-  align-items: start;
+  grid-template-columns: 235px minmax(0, 1fr);
+  gap: 20px 22px;
+  align-items: stretch;
   padding: 20px;
   background: var(--white);
   border: 1px solid var(--line);
@@ -287,7 +303,8 @@
 }
 .press-editorial-thumb {
   display: block;
-  aspect-ratio: 4 / 3;
+  height: 100%;
+  min-height: 175px;
   background: #E7E2D8;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -517,12 +534,13 @@ h1, h2, h3, p, li, dt, dd, a { overflow-wrap: break-word; }
 .section-head .eyebrow { max-width: none; margin-inline: auto; margin-bottom: 12px; color: var(--accent-dark); }
 .section-head h2 { width: 100%; text-wrap: balance; }
 .section-head > p { max-width: 72ch; margin: 14px auto 0; }
-.home-intro, .article-hero, .tool-hero, .story-head, .stories-masthead, .stories-section-title { text-align: center; }
-.home-intro h1, .article-hero h1, .tool-hero h1, .story-head h1 { max-width: 24ch; margin-inline: auto; text-wrap: balance; }
-.home-intro .lead, .article-subtitle, .tool-hero .lead, .story-deck, .stories-masthead > p:not(.eyebrow) { max-width: 68ch; margin-inline: auto; text-wrap: pretty; }
+.home-intro, .article-hero, .tool-hero, .stories-masthead, .stories-section-title { text-align: center; }
+.home-intro h1, .article-hero h1, .tool-hero h1 { max-width: 24ch; margin-inline: auto; text-wrap: balance; }
+.home-intro .lead, .article-subtitle, .tool-hero .lead, .stories-masthead > p:not(.eyebrow) { max-width: 68ch; margin-inline: auto; text-wrap: pretty; }
 .article-hero .paper-summary { max-width: 76ch; margin-inline: auto; }
 .article-hero .download-note { margin-inline: auto; }
-.home-intro .action-row, .article-actions, .article-meta, .story-byline, .stories-tools, .story-topics, .breadcrumbs { justify-content: center; }
+.home-intro .action-row, .article-actions, .article-meta, .stories-tools, .story-topics, .breadcrumbs { justify-content: center; }
+.story-head .breadcrumbs, .story-head .story-byline, .story-head .action-row { justify-content: flex-start; }
 .article-hero h1, .story-head h1 { font-size: clamp(2.2rem, 3.6vw, 3.4rem); }
 .data-cite { max-width: none; width: 100%; font-size: .8rem; line-height: 1.6; }
 main [id] { scroll-margin-top: 100px; }
@@ -614,7 +632,7 @@ button:disabled { cursor: not-allowed; opacity: .65; }
 .story-shelf .story-card h3 { font-family: var(--font-serif); font-size: clamp(1.18rem, 1.4vw, 1.36rem); }
 .story-shelf .story-card { display: flex; flex-direction: column; }
 .story-shelf .story-card-image { width: 100%; }
-.stories-masthead .story-topics a { display: inline-flex; align-items: center; min-height: 36px; }
+.stories-masthead .story-topics a { display: inline-flex; align-items: center; min-height: 44px; }
 .site-nav, .hub-subnav-inner { --nyhd-menu: enabled; }
 
 @media (min-width: 1000px) {
@@ -626,7 +644,7 @@ button:disabled { cursor: not-allowed; opacity: .65; }
 @media (max-width: 640px) {
   .story-shelf .story-grid { grid-template-columns: 1fr; }
   .press-editorial-card { grid-template-columns: 1fr; gap: 14px; padding: 16px; }
-  .press-editorial-thumb { max-width: 100%; }
+  .press-editorial-thumb { max-width: 100%; height: auto; aspect-ratio: 4 / 3; }
 }
 @media (max-width: 950px) {
   .header-inner { flex-wrap: wrap; }

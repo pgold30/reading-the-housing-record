@@ -15,7 +15,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  min-height: 36px;
+  min-height: 44px;
 }
 .stories-masthead .story-topics a:hover { border-color: var(--ink); color: var(--accent-dark); }
 
@@ -72,10 +72,11 @@
 .reporter-grid p { font-size: .95rem; }
 
 /* Dark architectural story hero */
-.story-head { padding-block: 42px 34px; background: var(--hero-bg); color: var(--hero-ink); border-bottom: 1px solid rgba(245, 240, 230, 0.14); }
-.story-head h1 { max-width: 1050px; font-size: clamp(2.1rem, 4vw, 3.4rem); margin-bottom: 16px; color: var(--hero-ink); }
-.story-deck { font-size: clamp(1.02rem, 1.65vw, 1.18rem); max-width: 850px; color: var(--hero-muted); margin-bottom: 0; }
-.story-byline { display: flex; flex-wrap: wrap; gap: 12px 22px; font-size: .85rem; color: var(--hero-muted); }
+.story-head { padding-block: 42px 34px; background: var(--hero-bg); color: var(--hero-ink); border-bottom: 1px solid rgba(245, 240, 230, 0.14); text-align: left; }
+.story-head .breadcrumbs { justify-content: flex-start; }
+.story-head h1 { max-width: 1050px; margin-inline: 0; font-size: clamp(2.1rem, 4vw, 3.4rem); margin-bottom: 16px; color: var(--hero-ink); }
+.story-deck { font-size: clamp(1.02rem, 1.65vw, 1.18rem); max-width: 850px; margin-inline: 0; color: var(--hero-muted); margin-bottom: 0; }
+.story-byline { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px 22px; font-size: .85rem; color: var(--hero-muted); }
 
 .story-text { width: calc(100% - 2 * var(--page-gutter)); max-width: 920px; margin: 32px auto 48px; }
 .story-text > p { font-family: var(--font-sans); font-size: 1.04rem; line-height: 1.72; color: var(--ink); }
@@ -186,6 +187,7 @@
   background: transparent;
   padding-bottom: 0;
 }
+.story-text .story-figure img { max-height: 78vh; width: auto; max-width: 100%; margin-inline: auto; }
 .story-text .story-figure figcaption { padding: 14px 0 8px; font-size: .94rem; line-height: 1.6; }
 .story-text .story-data { padding-inline: 0; }
 

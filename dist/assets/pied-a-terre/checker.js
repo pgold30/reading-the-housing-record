@@ -1247,7 +1247,7 @@
     if (!box || !reportCfg.turnstileSiteKey) return;
     loadTurnstileScript().then(function () {
       if (!document.body.contains(box) || !window.turnstile) return;
-      turnstileWidgetId = window.turnstile.render(box, { sitekey: reportCfg.turnstileSiteKey, theme: "auto" });
+      turnstileWidgetId = window.turnstile.render(box, { sitekey: reportCfg.turnstileSiteKey, theme: "light" });
     }).catch(function () {
       const st = document.getElementById("freeReportStatus");
       if (st) st.textContent = "The person check could not load. Please reload the page and try again.";
