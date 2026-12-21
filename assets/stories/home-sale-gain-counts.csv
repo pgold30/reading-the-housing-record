@@ -1,0 +1,26 @@
+group,more_than_250k_ahead,resales_matched,share
+All house and condo resales,191,1563,12.2%
+House resales,122,608,20.1%
+Condo resales,69,955,7.2%
+Brooklyn,97,513,18.9%
+Queens,59,538,11.0%
+Bronx,14,114,12.3%
+Manhattan,21,398,5.3%
+Brooklyn houses,51,152,33.6%
+Brooklyn condos,46,361,12.7%
+Queens houses,57,369,15.4%
+Queens condos,2,169,1.2%
+Bronx houses,14,85,16.5%
+Bronx condos,0,29,0.0%
+Manhattan condos,21,396,5.3%
+Manhattan houses,0,2,0.0%
+Held 2 to 4 years,34,374,9.1%
+Held 4 to 6 years,48,441,10.9%
+Held 6 to 8 years,65,552,11.8%
+Held 8 to 10 years,44,196,22.4%
+"Sold for under $500,000",0,112,0.0%
+"Sold for $500,000 to $750,000",19,369,5.1%
+"Sold for $750,000 to $1 million",27,413,6.5%
+"Sold for $1 million to $1.5 million",52,317,16.4%
+"Sold for $1.5 million to $2 million",39,172,22.7%
+"Sold for $2 million or more",54,180,30.0%

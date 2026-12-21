@@ -31,6 +31,7 @@ Author: Pablo Loschi (ORCID 0009-0004-9455-4713). Contact details are on the pre
 
 ## Stories for general readers
 - [All stories](https://nychousingdata.com/stories/)
+- [Capital gains tax on a NYC home sale](https://nychousingdata.com/stories/nyc-home-sale-capital-gains-tax/): the $250,000 and $500,000 exclusions, a worked $1 million sale, resale counts by borough, and two bills in Congress.
 - [Second-home tax cliff](https://nychousingdata.com/stories/second-home-tax-cliff/)
 - [Mortgage recording tax](https://nychousingdata.com/stories/mortgage-recording-tax/)
 - [Cash-buyer discount](https://nychousingdata.com/stories/cash-buyer-discount/)

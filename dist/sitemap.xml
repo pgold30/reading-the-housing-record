@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nychousingdata.com/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://nychousingdata.com/mansion-tax/</loc>
@@ -126,7 +126,11 @@
   </url>
   <url>
     <loc>https://nychousingdata.com/stories/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://nychousingdata.com/stories/nyc-home-sale-capital-gains-tax/</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://nychousingdata.com/stories/cash-buyer-discount/</loc>

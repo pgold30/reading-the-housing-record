@@ -639,11 +639,12 @@
 
     els.primaryKpiGrid.hidden = true;
     els.cliffDetails.closest(".cliff-card").hidden = needsReview;
-    renderCliffPanel(scope, displayExposure);
+    if (needsApt) els.primaryKpiGrid.innerHTML = "";
+    renderCliffPanel(scope, displayExposure, needsApt);
     renderAssessmentPanel(p, assess, scope);
-    renderCoopPanel(p, scope, data.coop_default_estimate);
+    renderCoopPanel(p, scope, needsApt ? null : data.coop_default_estimate);
     if (needsReview) els.coopCalculatorCard.hidden = true;
-    renderBuildingContext(p, data.building_context, Boolean(data.evidence_gated));
+    renderBuildingContext(p, data.building_context, Boolean(data.evidence_gated), scope.is_coop_building);
     renderAcrisSales(data.acris_sales);
     renderDisclaimers(data.disclaimers);
     const collapseMobile = Boolean(window.matchMedia && window.matchMedia("(max-width: 760px)").matches);
@@ -667,9 +668,19 @@
     }
   }
 
-  function renderCliffPanel(scope, exp) {
+  function renderCliffPanel(scope, exp, needsApt) {
     if (!exp.in_scope) {
       els.cliffDetails.innerHTML = `<div class="callout-box callout-info">${escapeHtml(scope.scope_reason)}</div>`;
+      return;
+    }
+    if (needsApt) {
+      // DOF lists each apartment's own value here, so a building average would mislead.
+      els.cliffDetails.innerHTML = `
+        <table class="kv-table">
+          <tr><th>Property type</th><td>Co-op (Class 2)</td></tr>
+          <tr><th>Surcharge line</th><td>${fmtUsd(exp.entry_threshold)} per apartment</td></tr>
+        </table>
+        <div class="callout-box callout-info">Pick your apartment above to see its city value, rate and any charge. Apartments in the same co-op can fall on different sides of the line.</div>`;
       return;
     }
     const cliff = exp.cliff;
@@ -737,6 +748,8 @@
     els.sharePctInput.value = "";
     if (defaultEstimate) {
       renderCoopEstimateOutput(defaultEstimate);
+    } else {
+      els.coopEstimateOutput.innerHTML = "";
     }
   }
 
@@ -764,7 +777,7 @@
     `;
   }
 
-  function renderBuildingContext(p, ctx, evidenceGated) {
+  function renderBuildingContext(p, ctx, evidenceGated, isCoop) {
     els.blockUnitsTableWrap.hidden = true;
     els.blockUnitsTableWrap.innerHTML = "";
     const hideBulk = Boolean(evidenceGated || apiFlags.bulkRequiresKey);
@@ -786,8 +799,8 @@
       <table class="kv-table">
         <tr><th>Properties in this building or block</th><td>${fmtNum(ctx.parcel_count)}</td></tr>
         <tr><th>At or over the line</th><td>${fmtNum(ctx.above_threshold_parcels ?? ctx.above_threshold_count)}</td></tr>
-        <tr><th>Near a rate line</th><td>${fmtNum(ctx.near_boundary_parcels)}</td></tr>
-        <tr><th>Yearly surcharge if none is a primary residence</th><td>${fmtUsd(ctx.total_illustrative_annual_surcharge)}</td></tr>
+        <tr><th>Near a rate line</th><td>${fmtNum(ctx.near_boundary_parcels ?? ctx.near_boundary_count)}</td></tr>
+        ${isCoop ? "" : `<tr><th>Yearly surcharge if none is a primary residence</th><td>${fmtUsd(ctx.total_illustrative_annual_surcharge)}</td></tr>`}
       </table>
       ${extraHtml}
     `;
