@@ -61,7 +61,6 @@
   }
 
   const els = {
-    themeToggle: document.getElementById("themeToggle"),
     searchInput: document.getElementById("parcelSearch"),
     clearBtn: document.getElementById("clearSearchBtn"),
     acList: document.getElementById("autocompleteList"),
@@ -172,43 +171,6 @@
       return "N/A";
     }
     return new Intl.NumberFormat("en-US").format(Number(value));
-  }
-
-  function initTheme() {
-    if (!els.themeToggle) {
-      return;
-    }
-    const KEY = "nyhd-theme";
-    const saved = localStorage.getItem(KEY) || localStorage.getItem("nch_theme");
-    const prefersDark =
-      window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const theme = saved === "dark" || saved === "light" ? saved : prefersDark ? "dark" : "light";
-    if (saved === "dark" || saved === "light") {
-      document.documentElement.setAttribute("data-theme", theme);
-    }
-    function syncBtn(isDark) {
-      els.themeToggle.setAttribute("aria-pressed", String(isDark));
-      els.themeToggle.setAttribute(
-        "aria-label",
-        isDark ? "Switch back to daylight mode" : "Summon night mode (Gotham signal)"
-      );
-      els.themeToggle.title = isDark ? "Lights on — daylight mode" : "Summon night mode (Gotham signal)";
-    }
-    syncBtn(theme === "dark");
-    els.themeToggle.addEventListener("click", function () {
-      const current = document.documentElement.getAttribute("data-theme") || theme;
-      const next = current === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      try {
-        localStorage.setItem(KEY, next);
-      } catch (_err) {}
-      syncBtn(next === "dark");
-      if (next === "dark") {
-        els.themeToggle.classList.remove("is-beaming");
-        void els.themeToggle.offsetWidth;
-        els.themeToggle.classList.add("is-beaming");
-      }
-    });
   }
 
   async function apiRequest(path, options) {
@@ -1435,7 +1397,6 @@
     window.history.replaceState({}, "", cleanUrl);
   }
 
-  initTheme();
   initHealthAndSummary().then(function () {
     const checkoutSessionId = params.get("session_id");
     const initialBbl = params.get("bbl");
