@@ -303,6 +303,7 @@ body .pat-app .hero-sub {
 
 /* Banners */
 .pat-app .alert-banner {
+  margin-top: 12px;
   background: var(--red-soft);
   color: var(--red);
   border: 1px solid var(--red);
