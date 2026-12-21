@@ -1,14 +1,14 @@
 /* Tools, Press, Explorer & shared shell — NYC Housing Data Editorial (light-only) */
 .brand-mark {
-  background: var(--hero-ink);
-  border: 1px solid rgba(245, 240, 230, 0.28);
-  border-radius: 2px;
-  padding: 3px;
-  width: 40px;
-  height: 40px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  width: 26px;
+  height: 26px;
 }
-.brand-mark img { display: block; width: 100%; height: 100%; border-radius: 1px; }
-.brand-name { font-family: var(--font-serif); font-size: 1.12rem; font-weight: 700; letter-spacing: -0.015em; }
+.brand-mark img { display: block; width: 100%; height: 100%; border-radius: 0; }
+.brand-name { font-family: var(--font-sans); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
 .brand-series { display: block; font-family: var(--font-sans); font-size: .7rem; font-weight: 500; letter-spacing: .04em; margin-top: 4px; color: var(--hero-muted); }
 
 .site-nav { flex-wrap: wrap; gap: 10px 22px; }
@@ -541,8 +541,8 @@ button:disabled { cursor: not-allowed; opacity: .65; }
 @media (max-width: 650px) {
   .header-inner { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding-block: 10px 8px; }
   .header-inner .brand { order: 1; margin-right: auto; }
-  .header-inner .brand-name { font-size: clamp(.95rem, 4vw, 1.1rem); }
-  .brand-mark, .brand-mark img { width: 34px; height: 34px; }
+  .header-inner .brand-name { font-size: 12px; }
+  .brand-mark, .brand-mark img { width: 26px; height: 26px; }
   .mobile-disclosure {
     display: inline-flex;
     align-items: center;
@@ -651,6 +651,6 @@ button:disabled { cursor: not-allowed; opacity: .65; }
 }
 @media (max-width: 360px) {
   .metric-grid, .filters { grid-template-columns: minmax(0, 1fr); }
-  .brand-name { font-size: 1rem; }
+  .brand-name { font-size: 11px; }
   .brand-series { font-size: .65rem; }
 }
