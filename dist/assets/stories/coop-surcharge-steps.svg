@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 390" width="1000" height="390" font-family="Helvetica Neue,Arial,sans-serif">
+<rect width="1000" height="390" fill="#fff"/>
+<rect x="20" y="30" width="280" height="190" rx="4" fill="#F7F5F0" stroke="#D8D3C7"/><text x="40" y="68" font-size="22" font-weight="700" fill="#1C1E1C">The city</text>
+<text x="40" y="98" font-size="18" fill="#3A3D3A">Adds the charge to the</text>
+<text x="40" y="123" font-size="18" fill="#3A3D3A">building’s tax bill. First</text>
+<text x="40" y="148" font-size="18" fill="#3A3D3A">due date: January 4, 2027.</text>
+<path d="M304 125H346" stroke="#1C1E1C" stroke-width="2"/><path d="M345 118v14l11-7z" fill="#1C1E1C"/><text x="328" y="112" text-anchor="middle" font-size="17" fill="#1C1E1C">bills</text>
+<rect x="360" y="30" width="280" height="190" rx="4" fill="#F7F5F0" stroke="#D8D3C7"/><text x="380" y="68" font-size="22" font-weight="700" fill="#1C1E1C">Your co-op</text>
+<text x="380" y="98" font-size="18" fill="#3A3D3A">Pays the city. Its mortgage</text>
+<text x="380" y="123" font-size="18" fill="#3A3D3A">may require the money</text>
+<text x="380" y="148" font-size="18" fill="#3A3D3A">sooner.</text>
+<path d="M644 125H686" stroke="#1C1E1C" stroke-width="2"/><path d="M685 118v14l11-7z" fill="#1C1E1C"/><text x="668" y="112" text-anchor="middle" font-size="17" fill="#1C1E1C">bills</text>
+<rect x="700" y="30" width="280" height="190" rx="4" fill="#F7F5F0" stroke="#D8D3C7"/><text x="720" y="68" font-size="22" font-weight="700" fill="#1C1E1C">You</text>
+<text x="720" y="98" font-size="18" fill="#3A3D3A">Repay the co-op for your</text>
+<text x="720" y="123" font-size="18" fill="#3A3D3A">apartment’s charge.</text>
+<path d="M20 265H980" stroke="#C5A059" stroke-width="2"/><text x="20" y="298" font-size="19" font-weight="700" fill="#1C1E1C">If money comes back</text>
+<text x="20" y="327" font-size="18" fill="#3A3D3A">If the charge is lowered or removed after it was paid, the refund goes to the co-op first. Your lease</text>
+<text x="20" y="352" font-size="18" fill="#3A3D3A">decides how it gets to you.</text></svg>
