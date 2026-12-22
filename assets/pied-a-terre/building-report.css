@@ -47,3 +47,9 @@
   #building-report { padding: 12px; }
   #building-check { width: 280px; max-width: 100%; }
 }
+#building-report .board-preview {margin:0 0 16px; padding-bottom:12px;border-bottom:1px solid var(--line)}
+#building-report .board-preview img {width:58px}
+#building-report #choices {max-height:15rem; overflow:auto; padding:0;list-style:none; margin:0; border:1px solid var(--line)}
+#building-report #choices li {padding:12px;line-height:1.45;cursor:pointer;margin:0}
+#building-report #choices :is([aria-selected=true],li:hover) {color:var(--paper);background:var(--hero-bg)}
+@media(max-width:370px){#building-report {padding-inline:8px;margin-inline:-6px}}

@@ -1,0 +1,68 @@
+/* Quick paths for an owner checking a notice. */
+.pat-app .deco-hero { padding: 22px 0 28px }
+.pat-app .deco-status-strip { padding-bottom: 10px; margin-bottom: 18px }
+.pat-app .deco-controls { gap:16px }
+.pat-app .pat-action-cards,.guide-quick,.unit-links {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:16px 0 0
+}
+.pat-app .pat-action-card,.guide-quick a,.unit-links a {
+  display:flex; align-items:center; justify-content:space-between; gap:6px; min-height:46px;
+  padding:10px 13px; font:600 .94rem/1.35 var(--font-sans); letter-spacing:normal;
+  text-transform:none; text-decoration:none; border:1px solid var(--line); border-radius:4px;
+  color:var(--ink); background:var(--white)
+}
+.pat-app .pat-action-card { color:#fff; background:#1b3c45; border-color:#547078 }
+.pat-app .pat-arrow { color:#f2bb5d }
+.guide-quick a::after,.unit-links a::after { content:'→'; flex:none }
+.unit-links a:first-child { background:var(--hero-bg);color:var(--paper) }
+.pat-app .pat-action-card:hover,.guide-quick a:hover,.unit-links a:hover { background:#f6d79d;color:#181910 }
+.pat-action-card:hover .pat-arrow {color:inherit}
+.guide-quick,.unit-links { margin:0 0 20px }
+.rate-more summary,.fold summary { font-weight:600; cursor:pointer; padding:13px 0; line-height:1.45 }
+.fold { border-top:1px solid var(--line); scroll-margin-top:135px }
+.fold[open] { padding-bottom:10px }
+.fold summary::marker,.contents summary::marker { color:var(--accent-dark) }
+.contents { border-bottom:1px solid var(--line);margin:0 0 20px }
+.contents nav a {display:block;padding:9px 0; line-height:1.45}
+.story-text :is(h2,h3,section)[id],#parcelSearch { scroll-margin-top:135px }
+.pat-app .pat-actions-band {padding:0}
+.pat-app .pat-citywide-bar {margin:0;padding:14px 0}
+.pat-app :is(.pat-guides-band,.pat-report-band,.pat-b2b-band) {padding:28px 0}
+.pat-app .pat-report-grid {grid-template-columns:1.6fr 1fr;align-items:center;gap:22px}
+.pat-app .report-preview,.board-preview { display:flex; align-items:center; gap:16px; font-weight:600; line-height:1.45 }
+.pat-app .report-preview img,.board-preview img {width:clamp(72px,10vw,138px);height:auto; border:1px solid var(--line);flex:none}
+.pat-app .report-limits {font-size:.92rem;line-height:1.5}
+#find-building {margin:0 0 20px;padding:16px;background:var(--white);border:1px solid var(--line);border-radius:5px}
+#find-building label {display:block;font:600 1.2rem/1.35 var(--font-sans);margin-bottom:10px}
+.dir-fields {display:grid;grid-template-columns:minmax(0,1fr) 10rem;gap:8px}
+.dir-fields :is(input,select),#dir-more {font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);min-width:0;width:100%;padding:9px;border:1px solid var(--muted);border-radius:3px;min-height:44px}
+#dir-more {cursor:pointer}
+#dir-status,.story-text p.dir-hint {margin:8px 0 0;color:var(--muted);font-size:.9rem}
+#dir-list {list-style:none;padding:0;margin:6px 0}
+#dir-list li {margin:0;border-top:1px solid var(--line)}
+#dir-list a {display:block;padding:11px 0;line-height:1.45}
+@media(max-width:850px){
+  .pat-app .pat-report-grid {grid-template-columns:minmax(0,1fr)}
+  .pat-app .deco-hero-grid,.pat-app .guide-columns {gap:16px}
+  .pat-app .deco-sandstone-card {gap:10px;padding:16px}
+}
+@media(max-width:640px){
+  .pat-app .deco-status-strip { gap:4px; margin-bottom:14px }
+  .pat-app .deco-status-date {font-size:.72rem}
+  .pat-app .deco-title-block {margin-bottom:16px}
+  .pat-app .deco-hero-sub {margin-top:6px;line-height:1.4}
+  .pat-app .pat-action-card,.guide-quick a,.unit-links a {padding:9px;font-size:.9rem}
+  .pat-app .deco-metric-row>div {display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .pat-app .deco-metric-value {font-size:1.08rem}
+  .dir-fields,.unit-links {grid-template-columns:1fr}
+  .story-text:has(#find-building) .story-table-wrap {max-height:55vh}
+  .story-text:has(#find-building) table {width:100%;min-width:0;table-layout:fixed}
+  .story-text:has(#find-building) table :is(th,td) {white-space:normal;overflow-wrap:anywhere;padding:10px 4px;font-size:.85rem;line-height:1.35;letter-spacing:0}
+  .story-text:has(#find-building) table th:first-child {width:38%}
+  .story-text:has(#find-building) table th:nth-child(2):nth-last-child(2) {width:26%}
+  .story-text:has(#find-building) table th:last-child:nth-child(4) {width:17%}
+}
+@media(max-width:370px){
+  .pat-app .pat-action-card .pat-arrow,.guide-quick a::after {display:none}
+  .story-text:has(#find-building) table th:first-child {width:34%}
+}

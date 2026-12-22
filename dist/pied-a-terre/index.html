@@ -31,7 +31,7 @@
       <div class="pat-inner">
         <div class="deco-status-strip">
           <div class="deco-status-left">
-            
+
             <span id="statusBadge" class="status-pill">Loading city records…</span>
             <span id="citywideMeta" class="meta-summary">2026–27 NYC DOF Roll · 923,030 homes indexed</span>
           </div>
@@ -44,13 +44,13 @@
               <div class="deco-accent-bar" aria-hidden="true"></div>
               <div>
                 <h1>NYC pied-à-terre tax checker</h1>
-                <p class="deco-hero-sub">Look up your home’s city value and see whether the 2026–27 second-home tax could apply.</p>
+                <p class="deco-hero-sub">Look up your home’s city value, check your bill and see if you’re exempt.</p>
               </div>
             </div>
 
             <div class="deco-controls">
               <div>
-                <span class="deco-step-label">Street address or tax lot number</span>
+                <span class="deco-step-label">Your address or 10-digit tax lot number</span>
                 <form id="searchForm" class="search-shell" role="search" autocomplete="off">
                   <label class="sr-only" for="parcelSearch">Search by street address, apartment or tax lot number</label>
                   <div class="search-input-row">
@@ -63,7 +63,7 @@
                         type="search"
                         autocomplete="off"
                         spellcheck="false"
-                        placeholder="Address or 10-digit BBL"
+                        placeholder="Enter an address or number"
                         aria-autocomplete="list"
                         aria-controls="autocompleteList"
                         aria-expanded="false"
@@ -75,10 +75,10 @@
                   <ul id="autocompleteList" class="autocomplete-list" role="listbox" hidden></ul>
                 </form>
                 <nav class="pat-action-cards" aria-label="Bills and appeals">
-          <a class="pat-action-card" href="got-a-bill/"><span>Read my bill</span><span class="pat-arrow" aria-hidden="true">→</span></a>
-          <a class="pat-action-card" href="../march-1-deadline/#corrected-notice"><span>Check a correction</span><span class="pat-arrow" aria-hidden="true">→</span></a>
-          <a class="pat-action-card" href="../tc107-guide/"><span>Appeal a charge</span><span class="pat-arrow" aria-hidden="true">→</span></a>
-          <a class="pat-action-card" href="../notice-of-property-value/"><span>January notice</span><span class="pat-arrow" aria-hidden="true">→</span></a>
+          <a class="pat-action-card" href="got-a-bill/"><span>Check my bill</span><span class="pat-arrow" aria-hidden="true">→</span></a>
+          <a class="pat-action-card" href="got-a-bill/#self-check"><span>Am I exempt?</span><span class="pat-arrow" aria-hidden="true">→</span></a>
+          <a class="pat-action-card" href="../tc107-guide/"><span>How to appeal</span><span class="pat-arrow" aria-hidden="true">→</span></a>
+          <a class="pat-action-card" href="got-a-bill/#corrected-bill"><span>Corrected bill</span><span class="pat-arrow" aria-hidden="true">→</span></a>
         </nav>
                 <div id="errorBanner" class="alert-banner" role="alert" hidden></div>
               </div>
@@ -90,7 +90,7 @@
 
               <div class="deco-footer-row">
                 <details class="checker-terms">
-                  <summary>What DOF, BBL &amp; TC107 mean</summary>
+                  <summary>What do DOF, BBL and TC107 mean?</summary>
                   <dl class="terms-list">
                     <dt>DOF</dt><dd>NYC’s Department of Finance. It sets each home’s market value and sends the bills.</dd>
                     <dt>BBL</dt><dd>Borough, block and lot: the 10-digit number the city uses for a property. It is on your bill and notice.</dd>
@@ -159,7 +159,7 @@
 
     <section class="pat-actions-band" aria-label="Citywide count">
       <div class="pat-inner">
-        
+
 
         <div id="citywidePanel" class="pat-citywide-bar">
           <div id="citywideStatsGrid">
@@ -332,6 +332,7 @@
           </div>
           <div>
             <h3>Follow a bill</h3>
+            <a href="../notice-of-property-value/">Read your January notice</a>
             <a href="../stories/first-second-home-tax-bills/">Why some bills went up</a>
             <a href="../march-1-deadline/">Check appeal deadlines</a>
             <a href="../tc107-guide/">How to file an appeal</a>
