@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="../../assets/stories.css?v=20261221stitch">
   <link rel="stylesheet" href="../../assets/tools.css?v=20261221stitch">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Overview", "item": "https://nychousingdata.com/"}, {"@type": "ListItem", "position": 2, "name": "Pied-à-terre checker", "item": "https://nychousingdata.com/pied-a-terre/"}, {"@type": "ListItem", "position": 3, "name": "For buildings", "item": "https://nychousingdata.com/pied-a-terre/for-buildings/"}]}</script>
-<link rel="stylesheet" href="../../assets/pied-a-terre/building-report.css?v=20261221stitch"></head>
+<link rel="stylesheet" href="../../assets/pied-a-terre/building-report.css?v=22b"></head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header"><div class="header-inner"><a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"><img src="../../assets/logo.svg" width="43" height="43" alt=""></span><span class="brand-name">NYC Housing Data</span></a><nav class="site-nav" aria-label="Main navigation"><a href="../../explore/">Explore</a><a href="../../stories/">Stories</a><a href="../../#papers">Research</a><a href="../../data/">Data</a><a href="../../press/">Press</a><a href="../../#about">About</a><a class="nav-cta" href="../../pied-a-terre/" style="background:#C5A059;color:#1C1E1C;border-radius:2px;padding:7px 14px;text-decoration:none;font-weight:600;text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;white-space:nowrap">Pied-à-terre tax</a></nav></div></header>
@@ -46,32 +46,33 @@
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Overview</a><span>/</span><a href="../../pied-a-terre/">Pied-à-terre checker</a><span>/</span><span>For buildings</span></nav>
       <p class="eyebrow">Pied-à-terre tax · For boards and managing agents</p>
       <h1>Free building report for co-ops and condos</h1>
-      <p class="story-deck">Check the city’s figures before your next board meeting. Choose a building and get the PDF by email.</p>
+      <p class="story-deck">Check the city’s figures before your next board meeting. Free by email. No payment or mailing list.</p>
     </div></section>
 
     <article class="story-text">
       <form id="building-report" method="post" autocomplete="off">
+        <a class="board-preview" href="samples/building-summary-sample-condo.pdf?v=free1"><img src="samples/sample-condo-page1.png" width="68" height="88" alt=""><span>Preview a sample condo report (PDF) →</span></a>
         <label for="street">Find your building</label>
-        <input id="street" name="street" type="search" placeholder="Street address or building name" maxlength="100">
-        <small id="choice-count">Search the building directory by address.</small>
-        <label for="property">Condo or co-op</label>
-        <select id="property" name="property" required><option value="">Select your building</option></select>
+        <input id="street" name="street" type="search" role="combobox" aria-controls="choices" aria-expanded="false" aria-autocomplete="list" aria-describedby="choice-count" required autocomplete="off" placeholder="Street address or building name" maxlength="180">
+        <ul id="choices" role="listbox" aria-label="Matching buildings" hidden></ul>
+        <small id="choice-count" role="status">Start typing and choose your building.</small>
+        <input id="property" name="property" type="hidden">
         <label for="board-email">Email for your PDF</label>
         <input type="email" name="email" id="board-email" autocomplete="email" required maxlength="254" placeholder="you@example.com" aria-describedby="email-note">
-        <small id="email-note">We use your email to deliver the report. No mailing list or payment. <a href="../../privacy/#report-emails">How we store requests</a></small>
+        <small id="email-note">We use your email to deliver the report. <a href="../../privacy/#report-emails">How we store requests</a></small>
         <div id="building-check"></div>
         <button class="tool-button" type="submit" disabled>Get my free building PDF</button>
         <p role="status" id="report-status">Loading the report service…</p>
         <a class="tool-button" id="building-download" hidden target="_blank" rel="noopener noreferrer">Open building PDF</a>
         <noscript>Enable JavaScript to request a PDF.</noscript>
       </form>
-      <script src="../../assets/pied-a-terre/building-report.js?v=1" defer></script>
+      <script src="../../assets/pied-a-terre/building-report.js?v=22b" defer></script>
       <p class="small-note">Can’t find an address? Browse the <a href="../buildings/">directory</a> or use the <a href="../">individual property checker</a>. Building PDFs cover properties in the directory.</p>
       <h2>What you can bring to the board</h2>
       <p>See how many apartments reach the city’s value cutoff, where the city lists those values. For co-ops with missing apartment values, the report explains how shares enter the calculation. The roll alone cannot tell you who received a bill.</p>
       <p>Where available, the PDF includes the city’s comparable rental buildings, estimated income and expenses, and the year of the comparison. Condo reports also summarize matched residential deed sales from 2023 through 2025.</p>
       <p>Share the checklist with your managing agent. The report leaves out owner names and individual apartment numbers. It provides public records, not an appraisal or advice on what to claim.</p>
-      <p><a href="samples/building-summary-sample-condo.pdf?v=free1">See a sample condo report (PDF)</a> · <a href="../../tc107-guide/">Read the TC107 guide</a></p>
+      <p><a href="../../tc107-guide/">Read the TC107 guide</a></p>
       <section class="story-sources" id="sources">
         <h2>Sources</h2>
         <p>Tax Law Article 30-C, §§ 1350–1356 (Laws of 2026, Chapter 59, Part HH); NYC Department of Finance FY2027 final assessment roll, whose market values match DOF's July 24, 2026 supplemental roll for all 923,030 covered properties; NYC Tax Commission TC107 instructions; notice and billing totals as reported by Bloomberg Tax; the November 4, 2026 Appellate Division ruling as reported by Fortune and Courthouse News. This page explains public rules and records. It is not legal or tax advice.</p>

@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="../../assets/stories.css?v=20261221stitch">
   <link rel="stylesheet" href="../../assets/tools.css?v=20261221stitch">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Overview", "item": "https://nychousingdata.com/"}, {"@type": "ListItem", "position": 2, "name": "Pied-à-terre checker", "item": "https://nychousingdata.com/pied-a-terre/"}, {"@type": "ListItem", "position": 3, "name": "Buildings", "item": "https://nychousingdata.com/pied-a-terre/buildings/"}]}</script>
-</head>
+<link rel="stylesheet" href="../../assets/pied-a-terre/guide.css?v=22a"></head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header"><div class="header-inner"><a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"><img src="../../assets/logo.svg" width="43" height="43" alt=""></span><span class="brand-name">NYC Housing Data</span></a><nav class="site-nav" aria-label="Main navigation"><a href="../../explore/">Explore</a><a href="../../stories/">Stories</a><a href="../../#papers">Research</a><a href="../../data/">Data</a><a href="../../press/">Press</a><a href="../../#about">About</a><a class="nav-cta" href="../../pied-a-terre/" style="background:#C5A059;color:#1C1E1C;border-radius:2px;padding:7px 14px;text-decoration:none;font-weight:600;text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;white-space:nowrap">Pied-à-terre tax</a></nav></div></header>
@@ -45,12 +45,19 @@
     <section class="story-head"><div class="wrap">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Overview</a><span>/</span><a href="../../pied-a-terre/">Pied-à-terre checker</a><span>/</span><span>Buildings</span></nav>
       <p class="eyebrow">Building index · FY2027 roll</p>
-      <h1>Buildings over the $1 million line</h1>
+      <h1>Buildings at the $1 million line or above</h1>
       <p class="story-deck">959 condominiums and 530 co-ops on the FY2027 roll.</p>
     </div></section>
 
     <article class="story-text">
-      <p>People search for a pied-à-terre tax list. These pages are not a list of owners who pay. They answer a building-level question: how many apartments in a building have a city market value at or above the $1 million line for the surcharge, and how the city reached that value. They do not show owners, apartment numbers or who pays.</p>
+      <div id="find-building" hidden>
+        <label for="directory-search">Find a building</label>
+        <div class="dir-fields"><input type="search" id="directory-search" placeholder="Street or building name" autocomplete="off"><select id="dir-type" aria-label="Building type"><option value="">All buildings</option><option value="condo">Condos</option><option value="coop">Co-ops</option></select></div>
+        <div role="status" id="dir-status">Search by address</div>
+        <ul id="dir-list" hidden></ul>
+        <button type="button" id="dir-more" hidden>Show more buildings</button>
+      </div>
+      <p>Find a building to see how many apartments reach $1 million in city value. The directory cannot tell you who owes the tax.</p>
       <h2>Browse by borough</h2>
       <ul>
         <li><a href="manhattan/">Manhattan</a>: 899 condos, 527 co-ops</li>
@@ -83,5 +90,5 @@
   <footer class="site-footer"><div class="wrap footer-inner footer-one-line"><p>Research by <a href="../../#about">Pablo Loschi</a> · <a href="../../pied-a-terre/">Live Lookup</a> · <a href="../../tc107-guide/">TC107 Guide</a> · <a href="../../march-1-deadline/">Appeal deadlines</a> · <a href="../../data/">Data</a> · <a href="../../privacy/">Privacy</a> · <a href="../../terms/">Terms</a> · <a href="../../refunds/">Refunds</a></p></div></footer>
   
   <script type="module" src="../../assets/analytics.js"></script>
-</body>
+<script src="../../assets/pied-a-terre/directory.js?v=22a" defer></script></body>
 </html>

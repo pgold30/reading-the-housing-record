@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="../../assets/stories.css?v=20261221stitch">
   <link rel="stylesheet" href="../../assets/tools.css?v=20261221stitch">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Overview", "item": "https://nychousingdata.com/"}, {"@type": "ListItem", "position": 2, "name": "Pied-à-terre checker", "item": "https://nychousingdata.com/pied-a-terre/"}, {"@type": "ListItem", "position": 3, "name": "Calculator", "item": "https://nychousingdata.com/pied-a-terre/calculator/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is the NYC pied-à-terre tax calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Take the city's FY2027 market value for the home and find its bracket. Condos and co-ops pay 4% of the whole value from $1 million to $3 million, 5.25% above $3 million up to $5 million, and 6.5% above $5 million. One- to three-family houses pay 0.8% from $5 million to $15 million, 1.05% above $15 million up to $25 million, and 1.3% above $25 million. The rate applies to the whole value, not only the part above the line."}}, {"@type": "Question", "name": "Which value does the calculator need?", "acceptedAnswer": {"@type": "Answer", "text": "The market value on the NYC Department of Finance FY2027 assessment roll, shown on your notice of property value and in the free lookup on this site. It is the city's figure, not the price you paid or a broker's estimate."}}, {"@type": "Question", "name": "Does everyone above $1 million pay?", "acceptedAnswer": {"@type": "Answer", "text": "No. The surcharge is not owed when the home is the primary residence of the owner or certain close family members, or is let to a tenant on an arm's-length lease of at least one year. The calculator shows what the charge would be if none of the exemptions applies."}}, {"@type": "Question", "name": "Why can a small change in value change the bill a lot?", "acceptedAnswer": {"@type": "Answer", "text": "Because the rate applies to the whole value once a threshold is crossed. A condo valued at $1,000,000 would owe $40,000 a year, while one valued at $999,999 owes nothing. The same jump happens at $3 million and $5 million, and at each house threshold."}}, {"@type": "Question", "name": "Do the rates change in 2028?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. From July 1, 2028, condos and co-ops are valued from comparable sales instead of as rentals, and they move to the houses' $5 million threshold and rates."}}]}]}</script>
-</head>
+<link rel="stylesheet" href="../../assets/pied-a-terre/guide.css?v=22a"></head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header"><div class="header-inner"><a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"><img src="../../assets/logo.svg" width="43" height="43" alt=""></span><span class="brand-name">NYC Housing Data</span></a><nav class="site-nav" aria-label="Main navigation"><a href="../../explore/">Explore</a><a href="../../stories/">Stories</a><a href="../../#papers">Research</a><a href="../../data/">Data</a><a href="../../press/">Press</a><a href="../../#about">About</a><a class="nav-cta" href="../../pied-a-terre/" style="background:#C5A059;color:#1C1E1C;border-radius:2px;padding:7px 14px;text-decoration:none;font-weight:600;text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;white-space:nowrap">Pied-à-terre tax</a></nav></div></header>
@@ -46,12 +46,12 @@
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Overview</a><span>/</span><a href="../../pied-a-terre/">Pied-à-terre checker</a><span>/</span><span>Calculator</span></nav>
       <p class="eyebrow">Pied-à-terre tax · Calculator</p>
       <h1>Pied-à-terre tax calculator</h1>
-      <p class="story-deck">The yearly surcharge for a condo, co-op or house, from the city's market value and the Phase 1 rates.</p>
+      <p class="story-deck">Estimate the annual charge before exemptions. These rates apply from July 2026 through June 2028.</p>
     </div></section>
 
     <article class="story-text">
       <style>.coop-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}.coop-form .field{display:flex;flex-direction:column;gap:4px;min-width:140px;flex:1 1 170px}.coop-form .field label{font-size:.8rem;font-weight:600;color:var(--muted)}.coop-form .field input,.coop-form .field select{padding:9px 10px;border:1px solid var(--line);border-radius:7px;background:var(--paper,#fff);color:var(--ink);font:inherit;font-size:.94rem}.coop-form .field-btn{flex:0 0 auto;min-width:0}</style>
-      <p>Enter the city's market value for the home and its type. The calculator applies the Phase 1 rates in NY Tax Law Article 30-C (§ 1353(a)) for July 1, 2026 to June 30, 2028. It runs in your browser and sends nothing anywhere.</p>
+      <p>Use the market value on your city notice. <a href="../">Find it by address</a>.</p>
       <div class="scope-box">
         <div class="coop-form" style="margin-top:4px">
           <div class="field">
@@ -62,7 +62,7 @@
             </select>
           </div>
           <div class="field">
-            <label for="ptValue">City market value, FY2027 ($)</label>
+            <label for="ptValue">City market value, 2026–27 ($)</label>
             <input id="ptValue" type="number" min="0" step="any" value="1500000" inputmode="numeric">
           </div>
           <div class="field field-btn">
@@ -73,32 +73,27 @@
         <p id="ptNote" class="small-note" style="margin:6px 0 0">This is the yearly charge before any exemption. Your bill from the Department of Finance shows the amount actually charged.</p>
       </div>
       <p>Don't know the value? <a href="../../pied-a-terre/">Look up the address</a> for free. For a co-op apartment without its own value on the roll, use the <a href="../../pied-a-terre/coop-shares/">co-op share calculator</a>.</p>
-      <h2>The rates</h2>
+      <details class="fold"><summary>See the rates by property type</summary><p>The calculation runs on your device using NY Tax Law Article 30-C, § 1353(a).</p>
       <ul>
         <li><strong>Condos and co-ops:</strong> from a city market value of $1 million. 4% of the whole value up to $3 million, 5.25% up to $5 million, 6.5% above.</li>
         <li><strong>One- to three-family houses:</strong> from $5 million. 0.8% up to $15 million, 1.05% up to $25 million, 1.3% above.</li>
         <li><strong>Period:</strong> Phase 1 runs from July 1, 2026 to June 30, 2028. From July 1, 2028, condos and co-ops are valued from comparable sales and move to the houses' $5 million threshold and rates.</li>
         <li><strong>First bills:</strong> some November bills charged less than the law sets for values up to $50,000 above the $1 million or $5 million threshold. The city <a href="https://nychousingdata.com/stories/first-second-home-tax-bills/#december-billing-corrections">began correcting those bills on December 2</a>, so check your account for a second surcharge entry. The law has no phase-in.</li>
       </ul>
-      <h2>Who does not pay</h2>
+      </details><h2>Who does not pay</h2>
       <p>The surcharge is not owed when the home is the primary residence of the owner, the owner's spouse, child, parent, sibling, grandparent or grandchild, or a tenant or subtenant on a bona fide arm's-length lease of at least one year. Residence is tested on the taxable status date before the fiscal year: January 5, 2026 for 2026–27. When an LLC, corporation or partnership owns the home, the people who together hold a majority interest count as owners; when a trust owns it, its sole beneficiaries do. Owning through an entity does not by itself make a home anyone's primary residence. Other exemptions and abatements do not reduce the surcharge (Tax Law § 1354(a)).</p>
       <p>The <a href="../../pied-a-terre/exemptions/">exemptions page</a> covers each case. If the city's value looks too high, Form TC107 asks the Tax Commission to review it. The Commission considers residency only if you also challenge the value, or after the Department of Finance has ruled on an exemption application you filed. A successful residency appeal removes the surcharge, and a lower value lowers it. Neither outcome is certain.</p>
       <aside class="reader-takeaway" aria-label="Deadline">
         <h2>Deadline to appeal the value or residency</h2>
-        <p>To contest the market value behind the surcharge, file Tax Commission Form TC107 by <strong>March 1, 2027</strong> for condos and co-ops, or <strong>March 15, 2027</strong> for houses. The Tax Commission will consider residency on the same form only if you also challenge the market value, or if you applied to DOF for an exemption and it has sent you a final decision. After that decision, the deadline for the residency part is the March date or 30 days after the date on that notice, whichever is later. The form cannot be used to protest the assessed value. See the <a href="../../tc107-guide/">TC107 guide</a> or the <a href="../../march-1-deadline/">deadline timeline</a>.</p>
+        <p>To contest the market value behind the surcharge, file Tax Commission Form TC107 by <strong>March 1, 2027</strong> for Tax Class 2 or <strong>March 15, 2027</strong> for Tax Class 1. Check the tax class on your notice. The Tax Commission will consider residency on the same form only if you also challenge the market value, or if you applied to DOF for an exemption and it has sent you a final decision. After that decision, the deadline for the residency part is the March date or 30 days after the date on that notice, whichever is later. The form cannot be used to protest the assessed value. See the <a href="../../tc107-guide/">TC107 guide</a> or the <a href="../../march-1-deadline/">deadline timeline</a>.</p>
       </aside>
 
       <h2>Questions</h2>
-      <h3>How is the NYC pied-à-terre tax calculated?</h3>
-      <p>Take the city&#x27;s FY2027 market value for the home and find its bracket. Condos and co-ops pay 4% of the whole value from $1 million to $3 million, 5.25% above $3 million up to $5 million, and 6.5% above $5 million. One- to three-family houses pay 0.8% from $5 million to $15 million, 1.05% above $15 million up to $25 million, and 1.3% above $25 million. The rate applies to the whole value, not only the part above the line.</p>
-      <h3>Which value does the calculator need?</h3>
-      <p>The market value on the NYC Department of Finance FY2027 assessment roll, shown on your notice of property value and in the free lookup on this site. It is the city&#x27;s figure, not the price you paid or a broker&#x27;s estimate.</p>
-      <h3>Does everyone above $1 million pay?</h3>
-      <p>No. The surcharge is not owed when the home is the primary residence of the owner or certain close family members, or is let to a tenant on an arm&#x27;s-length lease of at least one year. The calculator shows what the charge would be if none of the exemptions applies.</p>
-      <h3>Why can a small change in value change the bill a lot?</h3>
-      <p>Because the rate applies to the whole value once a threshold is crossed. A condo valued at $1,000,000 would owe $40,000 a year, while one valued at $999,999 owes nothing. The same jump happens at $3 million and $5 million, and at each house threshold.</p>
-      <h3>Do the rates change in 2028?</h3>
-      <p>Yes. From July 1, 2028, condos and co-ops are valued from comparable sales instead of as rentals, and they move to the houses&#x27; $5 million threshold and rates.</p>
+      <details class="fold"><summary>How is the NYC pied-à-terre tax calculated?</summary><p>Take the city&#x27;s FY2027 market value for the home and find its bracket. Condos and co-ops pay 4% of the whole value from $1 million to $3 million, 5.25% above $3 million up to $5 million, and 6.5% above $5 million. One- to three-family houses pay 0.8% from $5 million to $15 million, 1.05% above $15 million up to $25 million, and 1.3% above $25 million. The rate applies to the whole value, not only the part above the line.</p></details>
+      <details class="fold"><summary>Which value does the calculator need?</summary><p>The market value on the NYC Department of Finance FY2027 assessment roll, shown on your notice of property value and in the free lookup on this site. It is the city&#x27;s figure, not the price you paid or a broker&#x27;s estimate.</p></details>
+      <details class="fold"><summary>Does everyone above $1 million pay?</summary><p>No. The surcharge is not owed when the home is the primary residence of the owner or certain close family members, or is let to a tenant on an arm&#x27;s-length lease of at least one year. The calculator shows what the charge would be if none of the exemptions applies.</p></details>
+      <details class="fold"><summary>Why can a small change in value change the bill a lot?</summary><p>Because the rate applies to the whole value once a threshold is crossed. A condo valued at $1,000,000 would owe $40,000 a year, while one valued at $999,999 owes nothing. The same jump happens at $3 million and $5 million, and at each house threshold.</p></details>
+      <details class="fold"><summary>Do the rates change in 2028?</summary><p>Yes. From July 1, 2028, condos and co-ops are valued from comparable sales instead of as rentals, and they move to the houses&#x27; $5 million threshold and rates.</p></details>
       <p class="stories-home-link"><a class="tool-button" href="../../pied-a-terre/">Look up an address →</a> <a class="tool-button secondary" href="../../tc107-guide/">TC107 guide</a></p>
       <script>
       (function(){

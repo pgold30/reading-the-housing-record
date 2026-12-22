@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>Williamsburg &amp; Brownstone Brooklyn Pied-à-Terre Tax: 32 Buildings Over $1M</title>
-  <meta name="description" content="29 condos and 3 co-ops in Williamsburg &amp; Brownstone Brooklyn (Brooklyn) over NYC&#x27;s $1M FY2027 pied-à-terre tax line, with unit counts and March 1.">
+  <meta name="description" content="29 condos and 3 co-ops in Williamsburg &amp; Brownstone Brooklyn (Brooklyn) over NYC&#x27;s $1M FY2027 pied-à-terre tax line, with unit counts and appeal dates.">
   <link rel="canonical" href="https://nychousingdata.com/pied-a-terre/buildings/williamsburg-brownstone-brooklyn/">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="NYC Housing Data">
   <meta property="og:title" content="Williamsburg &amp; Brownstone Brooklyn Pied-à-Terre Tax: 32 Buildings Over $1M">
-  <meta property="og:description" content="29 condos and 3 co-ops in Williamsburg &amp; Brownstone Brooklyn (Brooklyn) over NYC&#x27;s $1M FY2027 pied-à-terre tax line, with unit counts and March 1.">
+  <meta property="og:description" content="29 condos and 3 co-ops in Williamsburg &amp; Brownstone Brooklyn (Brooklyn) over NYC&#x27;s $1M FY2027 pied-à-terre tax line, with unit counts and appeal dates.">
   <meta property="og:url" content="https://nychousingdata.com/pied-a-terre/buildings/williamsburg-brownstone-brooklyn/">
   <meta property="og:image" content="https://nychousingdata.com/papers/rental-proxies-on-a-million-dollar-notch/fig1_cutoff_and_comps.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="../../../assets/stories.css?v=20261221stitch">
   <link rel="stylesheet" href="../../../assets/tools.css?v=20261221stitch">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Overview", "item": "https://nychousingdata.com/"}, {"@type": "ListItem", "position": 2, "name": "Pied-à-terre checker", "item": "https://nychousingdata.com/pied-a-terre/"}, {"@type": "ListItem", "position": 3, "name": "Buildings", "item": "https://nychousingdata.com/pied-a-terre/buildings/"}, {"@type": "ListItem", "position": 4, "name": "Brooklyn", "item": "https://nychousingdata.com/pied-a-terre/buildings/brooklyn/"}, {"@type": "ListItem", "position": 5, "name": "Williamsburg & Brownstone Brooklyn", "item": "https://nychousingdata.com/pied-a-terre/buildings/williamsburg-brownstone-brooklyn/"}]}</script>
-</head>
+<link rel="stylesheet" href="../../../assets/pied-a-terre/guide.css?v=22a"></head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header"><div class="header-inner"><a class="brand" href="../../../"><span class="brand-mark" aria-hidden="true"><img src="../../../assets/logo.svg" width="43" height="43" alt=""></span><span class="brand-name">NYC Housing Data</span></a><nav class="site-nav" aria-label="Main navigation"><a href="../../../explore/">Explore</a><a href="../../../stories/">Stories</a><a href="../../../#papers">Research</a><a href="../../../data/">Data</a><a href="../../../press/">Press</a><a href="../../../#about">About</a><a class="nav-cta" href="../../../pied-a-terre/" style="background:#C5A059;color:#1C1E1C;border-radius:2px;padding:7px 14px;text-decoration:none;font-weight:600;text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;white-space:nowrap">Pied-à-terre tax</a></nav></div></header>
@@ -45,16 +45,23 @@
     <section class="story-head"><div class="wrap">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../../">Overview</a><span>/</span><a href="../../../pied-a-terre/">Pied-à-terre checker</a><span>/</span><a href="../../../pied-a-terre/buildings/">Buildings</a><span>/</span><a href="../../../pied-a-terre/buildings/brooklyn/">Brooklyn</a><span>/</span><span>Williamsburg &amp; Brownstone Brooklyn</span></nav>
       <p class="eyebrow">Neighborhood index · Brooklyn · FY2027 roll</p>
-      <h1>Williamsburg &amp; Brownstone Brooklyn buildings over the $1 million line</h1>
+      <h1>Williamsburg &amp; Brownstone Brooklyn buildings at the $1 million line or above</h1>
       <p class="story-deck">29 condos and 3 co-ops in Brooklyn on the FY2027 roll.</p>
     </div></section>
 
     <article class="story-text">
+      <div id="find-building" hidden>
+        <label for="directory-search">Find a building</label>
+        <div class="dir-fields"><input type="search" id="directory-search" placeholder="Street or building name" autocomplete="off"><select id="dir-type" aria-label="Building type"><option value="">All buildings</option><option value="condo">Condos</option><option value="coop">Co-ops</option></select></div>
+        <div role="status" id="dir-status">Search by address</div>
+        <ul id="dir-list" hidden></ul>
+        <button type="button" id="dir-more" hidden>Show more buildings</button>
+      </div>
       <p>The directory lists <strong>29 condominium buildings</strong> in Williamsburg &amp; Brownstone Brooklyn (Brooklyn) with 165 units valued at $1 million or more, and <strong>3 co-op buildings</strong>.</p>
       <div class="scope-box"><p><strong>Check one apartment:</strong> Use the <a href="../../">free NYC pied-à-terre tax checker</a> to look up an exact unit or BBL, or see a <a href="https://api.nychousingdata.com/v1/report/sample.pdf" target="_blank" rel="noopener">2-page sample assessment report (PDF)</a>.</p></div>
-      <h2>Condos over the $1 million line (29)</h2>
-      <p>Sorted by the number of residential condo units at or above $1 million on the FY2027 roll. Primary residences and apartments leased for at least one year are exempt.</p>
-      <div class="story-table-wrap"><table><thead><tr><th scope="col">Building</th><th scope="col">Units over $1M</th><th scope="col">Residential units</th><th scope="col">Share</th></tr></thead><tbody>
+      <h2>Condos at the $1 million line or above (29)</h2>
+      <p>Sorted by the number of residential condo units at or above $1 million on the FY2027 roll. A lease alone does not qualify. For the tenant exemption, the apartment must be the tenant’s or subtenant’s main home on January 5, 2026 under a genuine, arm’s-length lease of at least one year. <a href="../../exemptions/">See the residency rules</a>.</p>
+      <div class="story-table-wrap"><table><thead><tr><th scope="col">Building</th><th scope="col">Units at $1M+</th><th scope="col">Residential units</th><th scope="col">Share</th></tr></thead><tbody>
 <tr><td><a href="../../building/429-kent-avenue-brooklyn-condo-3794/">429 Kent Avenue</a></td><td>30</td><td>216</td><td>14%</td></tr>
 <tr><td><a href="../../building/323-bergen-street-brooklyn-condo-6144/">323 Bergen Street</a></td><td>13</td><td>105</td><td>12%</td></tr>
 <tr><td><a href="../../building/160-imlay-street-brooklyn-condo-4331/">160 Imlay Street</a></td><td>10</td><td>70</td><td>14%</td></tr>
@@ -104,5 +111,5 @@
   <footer class="site-footer"><div class="wrap footer-inner footer-one-line"><p>Research by <a href="../../../#about">Pablo Loschi</a> · <a href="../../../pied-a-terre/">Live Lookup</a> · <a href="../../../tc107-guide/">TC107 Guide</a> · <a href="../../../march-1-deadline/">Appeal deadlines</a> · <a href="../../../data/">Data</a> · <a href="../../../privacy/">Privacy</a> · <a href="../../../terms/">Terms</a> · <a href="../../../refunds/">Refunds</a></p></div></footer>
   
   <script type="module" src="../../../assets/analytics.js"></script>
-</body>
+<script src="../../../assets/pied-a-terre/directory.js?v=22a" defer></script></body>
 </html>
