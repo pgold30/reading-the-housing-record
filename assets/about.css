@@ -9,3 +9,4 @@
 #about .about-photo{margin:0 auto 15px;width:175px;height:175px}
 #about .about-grid>div:first-child{text-align:center}
 }
+#about .about-location {margin:10px 0 0;font-size:.92rem;font-weight:400}
