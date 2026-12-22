@@ -8,7 +8,7 @@
   if (!form) return;
 
   const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-  const pct = (v) => (v * 100).toFixed(2).replace(/\.00$/, '') + '%';
+  const pct = (v) => (v * 100).toFixed(3).replace(/0$/, '').replace(/\.00$/, '') + '%';
 
   const MANSION_TIERS = [
     { min: 25000000, rate: 0.039 },
@@ -48,6 +48,7 @@
     const property = propSelect.value;
     let loan = Math.max(0, Number(loanInput.value) || 0);
     if (loan > price && price > 0) loan = price;
+    const capped = price > 0 && Number(loanInput.value) > price;
     const down = Math.max(0, price - loan);
 
     const mRate = mansionRate(price);
@@ -63,6 +64,7 @@
         : loan <= 0
           ? 'No mortgage recorded ($0 mortgage recording tax).'
           : `${pct(mrt.rate)} gross borrower rate on ${usd.format(loan)} loan` +
+            (capped ? ' (the loan is limited to the purchase price here)' : '') +
             (down > 0 ? ` (${((mrt.tax / down) * 100).toFixed(1)}% of ${usd.format(down)} down payment).` : '.');
 
     document.querySelector('#out-mansion').textContent = usd.format(Math.round(mTax));
@@ -91,7 +93,7 @@
         `Mortgage cliff ($500,000): Because crossing $500,000 raises the rate from 1.80% to 1.925% on the entire loan, a ${usd.format(loan)} mortgage adds ${usd.format(diff)} in gross recording tax compared with $499,999 ($625 jump right at $500,000).`
       );
     }
-    for (const notch of [1000000, 2000000, 3000000, 5000000, 10000000]) {
+    for (const notch of [1000000, 2000000, 3000000, 5000000, 10000000, 15000000, 20000000, 25000000]) {
       if (price >= notch && price <= notch + 50000) {
         const belowTax = (notch - 1) * mansionRate(notch - 1);
         const jump = Math.round(notch * mansionRate(notch) - belowTax);

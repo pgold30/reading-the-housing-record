@@ -997,7 +997,7 @@
         <p class="free-report-trust">Built from the city's own records by Pablo Loschi, an independent researcher (<a href="../papers/">published work</a>). No owner names, no phone number, no sales calls.</p>
         <p class="free-report-privacy">I use your email to give you this report. Only if you tick the box, I also email you before the deadline; that email may mention paid services from this site. <a href="../privacy/#report-emails">Privacy</a></p>
       </form>
-      <p class="answer-why">If this is a primary residence, or the city's value looks too high, an appeal on Form TC107 by <strong>${escapeHtml(deadlineShort)}</strong> can remove or lower the charge. The full report gathers the public records for it, free. It does not suggest a value to claim or promise an outcome.</p>
+      <p class="answer-why">If the city's value looks too high, an appeal on Form TC107 by <strong>${escapeHtml(deadlineShort)}</strong> can lower or remove the charge. The Tax Commission considers primary residence only if you also challenge the value, or after a final decision from the Department of Finance. The full report gathers the public records for it, free. It does not suggest a value to claim or promise an outcome.</p>
       <div class="answer-offer">
         ${thumb}
         <div class="answer-offer-body">
@@ -1013,7 +1013,7 @@
         </div>
       </div>` : "";
     const cta = canBuy ? `
-      <p class="answer-why">If this is a primary residence, or the city's value looks too high, an appeal on Form TC107 by <strong>${escapeHtml(deadlineShort)}</strong> can remove or lower the charge. The report gathers the public records for it. It does not suggest a value to claim or promise an outcome.</p>
+      <p class="answer-why">If the city's value looks too high, an appeal on Form TC107 by <strong>${escapeHtml(deadlineShort)}</strong> can lower or remove the charge. The Tax Commission considers primary residence only if you also challenge the value, or after a final decision from the Department of Finance. The report gathers the public records for it. It does not suggest a value to claim or promise an outcome.</p>
       <div class="answer-offer">
         <a class="answer-thumb" href="${apiBase}/v1/report/sample.pdf" target="_blank" rel="noopener" aria-label="Open a sample report">
           <img src="../assets/pied-a-terre/sample-unit-page1.png?v=20261204free" alt="" width="935" height="1210" loading="lazy">
