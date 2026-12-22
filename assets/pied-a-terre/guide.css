@@ -66,3 +66,7 @@
   .pat-app .pat-action-card .pat-arrow,.guide-quick a::after {display:none}
   .story-text:has(#find-building) table th:first-child {width:34%}
 }
+
+.pat-app a.letter-link {display:inline-block;margin-top:12px;color:#ffe1a3;font-size:.95rem;text-underline-offset:3px}
+.pat-app .pat-report-left {gap:12px}
+.pat-app .pat-report-left p {margin:0}
