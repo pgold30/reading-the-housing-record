@@ -1,0 +1,11 @@
+#about{padding:32px 0}
+#about .about-photo{width:205px;height:205px;max-width:100%;margin-bottom:16px}
+#about h2{font:700 clamp(28px,2.4vw,36px)/1.1 var(--font-serif);margin:7px 0}
+#about .about-role{font-size:.91rem;line-height:1.75}
+#about .about-grid{grid-template-columns: minmax(270px,.68fr) 1.7fr;align-items:start}
+#about .about-grid>div+div>p{margin:0 0 16px;font-size:1.05rem;line-height:1.6;color:var(--ink)}
+@media(max-width:760px){
+#about .about-grid{grid-template-columns:1fr;gap:20px}
+#about .about-photo{margin:0 auto 15px;width:175px;height:175px}
+#about .about-grid>div:first-child{text-align:center}
+}
