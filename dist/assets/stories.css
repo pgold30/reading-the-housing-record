@@ -101,9 +101,21 @@
 .story-data td { font-family: var(--font-mono); font-size: .82rem; }
 .pat-guide .story-table-wrap th[scope="row"] { font-weight: 600; padding-right: 22px; }
 
-.story-sources { border-top: 2px solid var(--hero-bg); margin-top: 44px; padding-top: 8px; }
-.story-sources h2 { font-size: 1.48rem; margin-top: 22px; }
-.story-sources p { font-size: .9rem; color: var(--muted); overflow-wrap: anywhere; }
+/* Keep source notes readable and visually secondary to the article. */
+.story-sources { border-top: 1px solid var(--line); margin-top: 30px; padding-top: 16px; }
+main .story-sources#sources h2 { font-size: 1.22rem; margin: 0 0 10px; }
+.story-sources#sources :is(p, li) {
+  font-size: .875rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+.story-sources#sources ul { padding-left: 1.15rem; }
+.story-sources#sources li::marker { color: var(--accent-dark); }
+@media (max-width: 640px) {
+  .story-sources#sources :is(p, li) { font-size: .9rem; line-height: 1.55; margin-bottom: 9px; }
+}
 
 .story-next { margin-bottom: 58px; }
 .story-next-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
