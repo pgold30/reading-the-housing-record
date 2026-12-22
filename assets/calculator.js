@@ -63,9 +63,9 @@
         ? 'Co-op share loans are exempt from NYC mortgage recording tax ($0).'
         : loan <= 0
           ? 'No mortgage recorded ($0 mortgage recording tax).'
-          : `${pct(mrt.rate)} gross borrower rate on ${usd.format(loan)} loan` +
+          : `${pct(mrt.rate)} of a ${usd.format(loan)} loan` +
             (capped ? ' (the loan is limited to the purchase price here)' : '') +
-            (down > 0 ? ` (${((mrt.tax / down) * 100).toFixed(1)}% of ${usd.format(down)} down payment).` : '.');
+            (down > 0 ? ` (${((mrt.tax / down) * 100).toFixed(1)}% of the ${usd.format(down)} down payment).` : '.');
 
     document.querySelector('#out-mansion').textContent = usd.format(Math.round(mTax));
     document.querySelector('#out-mansion-note').textContent =
@@ -106,7 +106,7 @@
     const alertBox = document.querySelector('#calc-cliff-alert');
     if (alerts.length) {
       alertBox.hidden = false;
-      alertBox.innerHTML = '<strong>Threshold cliff alert:</strong> ' + alerts.join(' ');
+      alertBox.innerHTML = '<strong>Just over a tax line:</strong> ' + alerts.join(' ');
     } else {
       alertBox.hidden = true;
       alertBox.textContent = '';

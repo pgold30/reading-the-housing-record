@@ -54,7 +54,7 @@
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Overview</a><span aria-hidden="true">/</span><span>Data</span></nav>
       <p class="eyebrow">Dataset · Public records</p>
       <h1>NYC sales linked to deeds and mortgages</h1>
-      <p class="article-subtitle">An open, post-ZTRAX public-record benchmark for New York City: 2016–2025 residential sales linked to ACRIS deeds and recorded mortgages</p>
+      <p class="article-subtitle">New York City home sales from 2016 to 2025, matched to the deeds and mortgages in the city register (ACRIS)</p>
       <div class="article-meta"><span>By Pablo Loschi</span><span>Release 1.2.2 · Data tables unchanged from 1.2.0</span><span>CC BY 4.0</span><span class="status public">Public dataset</span></div>
       <div class="article-actions">
         <a href="https://zenodo.org/records/24274709">Get dataset and code</a>
@@ -71,20 +71,20 @@
         </section>
 
         <section class="content-section" id="post-ztrax">
-          <h2>An open, post-ZTRAX public-record benchmark for New York City</h2>
-          <p>Following Zillow’s September 2023 wind-down of direct ZTRAX servicing, empirical housing researchers have relied on closed commercial files for linked deed and mortgage indicators. This deposit is scoped specifically to New York City rather than national parcel coverage, and rests on three transparent properties:</p>
+          <h2>An open alternative to ZTRAX for New York City</h2>
+          <p>Zillow stopped servicing ZTRAX directly in September 2023, and most linked deed and mortgage files are now commercial. This dataset covers New York City only.</p>
           <div class="benchmark-pillars">
             <div class="benchmark-pillar">
-              <strong>Zero NDA or institutional gatekeeper</strong>
+              <strong>Free, with no agreement to sign</strong>
               <p>CC BY 4.0 CSV tables alongside standard-library Python code that rebuilds <code>sales</code> and <code>links</code> offline from archived public extracts and manifests.</p>
             </div>
             <div class="benchmark-pillar">
-              <strong>Current coverage through 2025</strong>
-              <p>Spans ten full annual cohorts (2016–2025), covering the post-2021 higher-rate housing market after the ZTRAX direct-servicing sunset.</p>
+              <strong>Ten years, through 2025</strong>
+              <p>Every year from 2016 to 2025, including the higher mortgage rates after 2021.</p>
             </div>
             <div class="benchmark-pillar">
-              <strong>Explicit unit-lot linkage (<code>1001–6999</code>)</strong>
-              <p>Documents the exact three-rule condominium recovery logic, borough and price-band coverage, and unlinked financing missingness instead of an opaque vendor flag.</p>
+              <strong>Documented condo matching</strong>
+              <p>Explains the three rules that match condo unit lots (<code>1001–6999</code>), with coverage by borough and price and where mortgage data is missing.</p>
             </div>
           </div>
         </section>

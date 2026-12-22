@@ -4,7 +4,7 @@ const DEFAULT_ID = 'zip-10013';
 
 const numFmt = new Intl.NumberFormat('en-US');
 const usdFmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-const pctText = (v) => (v === null || v === undefined ? 'Outside ACRIS / <10 flagged' : `${v.toFixed(1)}%`);
+const pctText = (v) => (v === null || v === undefined ? 'Not enough data' : `${v.toFixed(1)}%`);
 
 const MANSION_TIERS = [
   { min: 25000000, rate: 0.039 },
@@ -66,7 +66,7 @@ function kindLabel(kind) {
 
 function propLabel(key) {
   if (key === 'house') return '1–3 family houses';
-  if (key === 'condo') return 'Condominiums';
+  if (key === 'condo') return 'Condos';
   if (key === 'coop') return 'Co-operative apartments';
   return key;
 }
@@ -235,17 +235,17 @@ function renderCard(rec) {
     : 0;
   const diffSign = priceDiffPct >= 0 ? '+' : '';
   document.querySelector('#m-price-note').textContent =
-    `IQR ${usdFmt.format(rec.p25_price)}–${usdFmt.format(rec.p75_price)} · ${diffSign}${priceDiffPct.toFixed(0)}% vs. ${boroBench.name || 'NYC'} median (${usdFmt.format(boroBench.median_price)}).`;
+    `Half of sales were between ${usdFmt.format(rec.p25_price)} and ${usdFmt.format(rec.p75_price)}. ${diffSign}${priceDiffPct.toFixed(0)}% vs. ${boroBench.name || 'NYC'} median (${usdFmt.format(boroBench.median_price)}).`;
 
   // Tile 3: Unmatched mortgage ("cash") share (NEVER fake co-op or Staten Island as cash)
   const cashEl = document.querySelector('#m-cash');
   const cashNoteEl = document.querySelector('#m-cash-note');
   if (rec.unmatched_pct === null) {
-    cashEl.textContent = rec.borough === 5 ? 'Outside ACRIS' : 'Insufficient data';
+    cashEl.textContent = rec.borough === 5 ? 'Not available' : 'Insufficient data';
     cashNoteEl.textContent =
       rec.borough === 5
         ? 'Staten Island deeds are filed with the Richmond County Clerk outside ACRIS.'
-        : `${numFmt.format(rec.flagged_n)} ACRIS-flagged deeds (need >= 10 flagged house/condo sales; co-ops excluded).`;
+        : `${numFmt.format(rec.flagged_n)} deeds checked. At least 10 house or condo deeds are needed; co-ops are left out.`;
   } else {
     cashEl.textContent = `${rec.unmatched_pct.toFixed(1)}%`;
     let benchCmp = '';
@@ -254,9 +254,9 @@ function renderCard(rec) {
       benchCmp = ` (${pts >= 0 ? '+' : ''}${pts.toFixed(1)} pts vs. ${boroBench.name} ${boroBench.unmatched_pct.toFixed(1)}%)`;
     } else if (nycBench.unmatched_pct !== null) {
       const pts = rec.unmatched_pct - nycBench.unmatched_pct;
-      benchCmp = ` (${pts >= 0 ? '+' : ''}${pts.toFixed(1)} pts vs. NYC ACRIS ${nycBench.unmatched_pct.toFixed(1)}%)`;
+      benchCmp = ` (${pts >= 0 ? '+' : ''}${pts.toFixed(1)} pts vs. NYC ${nycBench.unmatched_pct.toFixed(1)}%)`;
     }
-    cashNoteEl.textContent = `${numFmt.format(rec.unmatched_n)} unmatched / ${numFmt.format(rec.flagged_n)} ACRIS-flagged house & condo sales${benchCmp}.`;
+    cashNoteEl.textContent = `${numFmt.format(rec.unmatched_n)} of ${numFmt.format(rec.flagged_n)} house and condo deeds had no matching mortgage${benchCmp}. That does not prove a cash purchase.`;
   }
 
   // Tile 4: Illustrative statutory buyer closing taxes at median
@@ -267,7 +267,7 @@ function renderCard(rec) {
       `Majority co-op: $0 NYC mortgage tax; mansion tax ${(taxEst.mRate * 100).toFixed(2).replace(/\.00$/, '')}% (${usdFmt.format(Math.round(taxEst.mTax))}) at median.`;
   } else {
     document.querySelector('#m-tax-note').textContent =
-      `At median (${propLabel(taxEst.dom)}): ${usdFmt.format(Math.round(taxEst.mrt))} MRT on 80% loan + ${usdFmt.format(Math.round(taxEst.mTax))} mansion tax.`;
+      `At median (${propLabel(taxEst.dom)}): ${usdFmt.format(Math.round(taxEst.mrt))} mortgage recording tax on an 80% loan + ${usdFmt.format(Math.round(taxEst.mTax))} mansion tax.`;
   }
 
   // Calculator deep link
@@ -285,8 +285,8 @@ function renderCard(rec) {
       propLabel(key),
       numFmt.format(seg.n),
       usdFmt.format(seg.med),
-      key === 'coop' ? 'n/a (UCC-1)' : numFmt.format(seg.fn),
-      key === 'coop' ? 'Outside ACRIS' : pctText(seg.cp),
+      key === 'coop' ? 'Not covered' : numFmt.format(seg.fn),
+      key === 'coop' ? 'Not covered' : pctText(seg.cp),
     ];
     cells.forEach((val) => {
       const td = document.createElement('td');
@@ -300,11 +300,11 @@ function renderCard(rec) {
   const ltvParts = [];
   if (rec.valid_ltv_n >= 10 && rec.median_ltv !== null) {
     ltvParts.push(
-      `Among ${numFmt.format(rec.valid_ltv_n)} matched loans in (5%, 105%] LTV: median LTV is ${rec.median_ltv.toFixed(1)}%, and ${rec.high_ltv_pct.toFixed(1)}% exceed 95% LTV.`
+      `Among ${numFmt.format(rec.valid_ltv_n)} matched loans between 5% and 105% of the price, the median loan was ${rec.median_ltv.toFixed(1)}% of the price, and ${rec.high_ltv_pct.toFixed(1)}% were above 95%.`
     );
   }
   if (rec.cema_n > 0) {
-    ltvParts.push(`${numFmt.format(rec.cema_n)} matched mortgages flagged with CEMA assignments in ACRIS.`);
+    ltvParts.push(`${numFmt.format(rec.cema_n)} matched mortgages took over an existing loan (a CEMA).`);
   }
   if (!ltvParts.length) {
     ltvParts.push('LTV and high-LTV (>95%) summary suppressed when fewer than 10 valid matched real-property loans appear.');
@@ -319,7 +319,7 @@ function renderCard(rec) {
   document.querySelector('#n-3m-val').textContent = `${rec.share_3m_plus.toFixed(1)}%`;
   document.querySelector('#bar-3m').style.width = `${Math.max(rec.share_3m_plus > 0 ? 2 : 0, rec.share_3m_plus)}%`;
   document.querySelector('#notch-benchmark-note').textContent =
-    `NYC overall (>= $10k sales): ${nycBench.share_1m_plus.toFixed(1)}% at or above $1M, ${nycBench.share_2m_plus.toFixed(1)}% at or above $2M, ${nycBench.share_3m_plus.toFixed(1)}% at or above $3M.`;
+    `Citywide: ${nycBench.share_1m_plus.toFixed(1)}% at or above $1M, ${nycBench.share_2m_plus.toFixed(1)}% at or above $2M, ${nycBench.share_3m_plus.toFixed(1)}% at or above $3M.`;
 
   // Dynamic scientific scope box
   const scopeBox = document.querySelector('#dynamic-scope');
@@ -331,12 +331,12 @@ function renderCard(rec) {
     );
   } else {
     caveats.push(
-      '"No-mortgage-match" counts linked ACRIS house and condo deeds with no matched purchase-window mortgage (`financed_base = 0`). It includes unrecorded financing, related-party transfers, and missed links; it does not prove all-cash payment.'
+      '"No mortgage found" counts house and condo deeds with no matching mortgage recorded around the purchase. It includes unrecorded loans, transfers between related parties and missed matches, so it does not prove an all-cash purchase.'
     );
   }
   if ((rec.mix.coop || 0) > 0) {
     caveats.push(
-      `This selection includes ${numFmt.format(rec.mix.coop)} co-operative sales. Co-op loans use personal-property UCC-1 filings and are excluded from the real-property mortgage share above (not counted as cash).`
+      `This selection includes ${numFmt.format(rec.mix.coop)} co-operative sales. Co-op loans are filed differently, so co-ops are left out of the mortgage share and are not counted as cash.`
     );
   }
   caveats.push(
@@ -360,7 +360,7 @@ function renderCard(rec) {
       numFmt.format(n),
       med === null ? '—' : usdFmt.format(med),
       numFmt.format(fn),
-      fn === 0 ? 'Outside ACRIS' : cp === null ? `<10 flagged (n=${fn})` : `${cp.toFixed(1)}%`,
+      fn === 0 ? 'No data' : cp === null ? `Too few (${fn})` : `${cp.toFixed(1)}%`,
     ];
     vals.forEach((v, idx) => {
       const td = document.createElement('td');
@@ -392,7 +392,7 @@ async function selectEntity(id, fromUser = false) {
     renderCard(rec);
     if (fromUser) queryInput.value = rec.name;
     hideResults();
-    statusEl.textContent = `Showing ${rec.name} (${numFmt.format(rec.n_sales)} sales >= $10,000 in 2016–2025).`;
+    statusEl.textContent = `Showing ${rec.name} (${numFmt.format(rec.n_sales)} sales of $10,000 or more, 2016–2025).`;
   } catch (err) {
     statusEl.textContent = `Could not load "${id}": ${err.message}`;
   }

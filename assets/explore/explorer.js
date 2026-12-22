@@ -7,7 +7,7 @@ const count = v => v === null ? 'Under review' : number.format(v);
 const percent = (a,b) => a === null ? 'Under review' : b ? (100*a/b).toFixed(1)+'%' : 'Not available';
 const empty = {n:0,eligible:0,unique:0,none:0,ambiguous:0,measured:0,mortgage:0,median:null};
 let dataset, lookup, selection, series;
-const charts = [['n','Recorded transactions','Recorded transactions'],['median','Median recorded price','US dollars'],['coverage','Unique deed coverage','Percent of eligible records']];
+const charts = [['n','Recorded sales','Recorded sales'],['median','Median price','US dollars'],['coverage','Share matched to a deed','Percent of eligible sales']];
 const key = r => dims.map(d=>r[d]).join('|');
 function value(row,metric){return metric==='coverage' ? (row.unique === null ? null : row.eligible ? 100*row.unique/row.eligible : null) : row[metric];}
 function format(v,metric){return v===null ? 'Not available' : metric==='median' ? dollars.format(v) : metric==='coverage' ? v.toFixed(1)+'%' : number.format(v);}
@@ -48,9 +48,9 @@ function render(){
   document.querySelector('#metric-price').textContent=r.median===null?'Not available':dollars.format(r.median);
   document.querySelector('#metric-coverage').textContent=percent(r.unique,r.eligible);
   document.querySelector('#metric-mortgage').textContent=percent(r.mortgage,r.measured);
-  document.querySelector('#coverage-denominator').textContent=r.unique===null?'Condominium deed links are being rechecked.':count(r.unique)+' unique links / '+number.format(r.eligible)+' eligible records';
-  document.querySelector('#mortgage-denominator').textContent=r.mortgage===null?'Condominium mortgage matches are being rechecked.':count(r.mortgage)+' matches / '+count(r.measured)+' records with a financing flag';
-  document.querySelector('#record-count-note').textContent=r.n===0?'No positive-price records in this selection.':r.n<20?'Small selection: fewer than 20 recorded transactions. Treat the median cautiously.':'Counts include nominal, related and other transfers; no market-sale screen is applied.';
+  document.querySelector('#coverage-denominator').textContent=r.unique===null?'Condominium deed links are being rechecked.':count(r.unique)+' of '+number.format(r.eligible)+' eligible sales';
+  document.querySelector('#mortgage-denominator').textContent=r.mortgage===null?'Condominium mortgage matches are being rechecked.':count(r.mortgage)+' of '+count(r.measured)+' sales checked';
+  document.querySelector('#record-count-note').textContent=r.n===0?'No positive-price records in this selection.':r.n<20?'Small selection: fewer than 20 recorded transactions. Treat the median cautiously.':'These include family transfers and other deals that may not be at market price.';
   const years=selection.year==='all'?dataset.meta.years.map(String):[selection.year];
   series=years.map(year=>({...empty,...selection,year,...lookup.get(key({...selection,year}))}));
   const cellLabels=['Year','Recorded transactions','Median price','Deed coverage','Eligible records','Mortgage matches','Financing flag records'];
