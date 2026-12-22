@@ -19,6 +19,21 @@
   <link rel="stylesheet" href="../../assets/stories.css?v=20261221stitch">
   <link rel="stylesheet" href="../../assets/tools.css?v=20261221stitch">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Overview", "item": "https://nychousingdata.com/"}, {"@type": "ListItem", "position": 2, "name": "Pied-à-terre checker", "item": "https://nychousingdata.com/pied-a-terre/"}, {"@type": "ListItem", "position": 3, "name": "Court cases", "item": "https://nychousingdata.com/pied-a-terre/lawsuits/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is the pied-à-terre tax still in effect?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. As of December 22, 2026 no court has struck it down. The first bills are due January 4, 2027, and the Department of Finance says to pay by the due date even if a challenge is pending."}}, {"@type": "Question", "name": "What did the Justice Department do?", "acceptedAnswer": {"@type": "Answer", "text": "It filed a statement of interest in Ross v. State of New York, the Suffolk County case brought by Wilbur Ross and Steve Wynn, arguing that the surcharge discriminates against interstate commerce. A statement of interest gives the federal government's view; it does not by itself stop the tax."}}, {"@type": "Question", "name": "What happened to the Staten Island case?", "acceptedAnswer": {"@type": "Answer", "text": "On November 4, 2026 the Appellate Division, Second Department, reversed the Staten Island ruling that had ordered the city to restart its notices, finding that the homeowners who sued lacked standing."}}]}]}</script>
+  <style>
+    .cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0 24px}
+    .cases a{border:1px solid var(--line);border-top:3px solid var(--accent-dark);background:var(--pale);color:var(--ink);padding:16px;text-decoration:none}
+    .cases a:hover,.cases a:focus-visible{background:var(--surface-high)}
+    .cases span,.events time{display:block;font:600 .8rem/1.5 var(--font-sans);color:var(--accent-dark)}
+    .cases strong{display:block;font:700 1.4rem/1.22 var(--font-serif);margin:5px 0;text-decoration:underline;text-underline-offset:4px}
+    .cases small{font:.93rem/1.5 var(--font-sans)}
+    .story-text .events{list-style:none;padding:0 0 0 20px;margin:20px 0 28px 6px;border-left:2px solid var(--line)}
+    .story-text .events li{position:relative;margin:0;padding:0 0 20px;line-height:1.55}
+    .events li:before{content:"";position:absolute;top:5px;left:-27px;width:12px;height:12px;border-radius:50%;background:var(--accent-dark)}
+    .events li:last-child{padding-bottom:0}
+    .events time{margin-bottom:3px}
+    .story-text [id]{scroll-margin-top:135px}
+    @media(max-width:720px){.cases{grid-template-columns:1fr;gap:8px}.cases a{padding:10px 14px}.cases strong{font-size:1.2rem}}
+  </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -45,52 +60,61 @@
     <section class="story-head"><div class="wrap">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Overview</a><span>/</span><a href="../../pied-a-terre/">Pied-à-terre checker</a><span>/</span><span>Court cases</span></nav>
       <p class="eyebrow">Pied-à-terre tax · Court cases · Updated December 22, 2026</p>
-      <h1>Is the pied-à-terre tax legal? Where the court cases stand</h1>
-      <p class="deck">The surcharge is in effect and the first bills are due January 4, 2027. Here is each challenge I know of and its latest step. I will add the ruling when it comes.</p>
+      <h1>Do the lawsuits put NYC’s pied-à-terre tax on hold?</h1>
+      <p class="deck"><strong>No. The first bills are due January 4, 2027.</strong> Two lawsuits challenge the tax itself. A third, over the notices the city sent, was dismissed.</p>
     </div></section>
     <article class="story-text">
-      <h2 id="now">Where things stand on December 22, 2026</h2>
-      <p><strong>No court has struck the tax down, and the bills are still due January 4, 2027.</strong> Two cases in Suffolk County ask whether the tax is constitutional. The judge heard both on December 1 and can rule at any time. The dockets I read on December 22 list no decision.</p>
-      <div class="story-table-wrap" style="max-height:none;margin-bottom:18px"><table><thead><tr><th scope="col">Case</th><th scope="col">What it is about</th><th scope="col">Status</th></tr></thead><tbody>
-        <tr><td><a href="#ross">Ross v. State of New York</a></td><td>Whether the tax is constitutional</td><td>Argued December 1, waiting for a ruling</td></tr>
-        <tr><td><a href="#suffolk-homeowners">Friedman v. State of New York</a></td><td>Whether the tax is constitutional</td><td>Argued December 1, waiting for a ruling. New letters filed December 21</td></tr>
-        <tr><td><a href="#obrien">O’Brien v. City of New York</a></td><td>How the city sent its notices</td><td>Dismissed on appeal November 4</td></tr>
-      </tbody></table></div>
-      <p>The Department of Finance's <a href="https://www.nyc.gov/site/finance/property/non-primary-residence-surcharge.page">billing FAQ</a> says to pay by the due date even if you have a Tax Commission challenge pending. If a court strikes the law down, that court and the city would have to settle what happens to payments already made. I do not know how, and I would not plan around it.</p>
+      <h2 id="now">What changes for you?</h2>
+      <p><strong>Waiting for a ruling?</strong> I checked the <a href="#sources">court records</a> on December 22, 2026. I found no order stopping collection. The <a href="https://www.nyc.gov/site/finance/property/non-primary-residence-surcharge.page">Finance Department</a> says interest runs on an unpaid balance even during an individual appeal.</p>
+      <p><strong>Already paid?</strong> No ruling in these cases says who would get money back if the law falls. If you win your own Tax Commission challenge and paid in full, you can <a href="https://www.nyc.gov/site/finance/property/non-primary-residence-surcharge.page">apply for a refund</a>. A co-op pays the city for the building, so shareholders can ask their manager how the building would handle a refund.</p>
+      <h2 id="cases">Three cases at a glance</h2>
+      <nav class="cases" aria-label="Jump to case details">
+        <a href="#ross"><span>Awaiting a ruling</span><strong>Ross v. State</strong><small>Does the tax discriminate against out-of-state owners?</small></a>
+        <a href="#suffolk-homeowners"><span>Awaiting a ruling</span><strong>Friedman v. State</strong><small>Homeowners also raise the question of how co-ops collect the charge.</small></a>
+        <a href="#obrien"><span>Dismissed on appeal</span><strong>O’Brien v. City</strong><small>The city can keep the notices it sent.</small></a>
+      </nav>
+      <h2 id="timeline">What happened in court</h2>
+      <ol class="events">
+        <li><time datetime="2026-12-21">Dec. 21, 2026 · Friedman</time>The homeowners sent the judge a Bloomberg article about co-ops trying to collect the tax. The City and State asked him to disregard it. <a href="#suffolk-homeowners">Read the three letters</a>. The exchange left the payment date in place.</li>
+        <li><time datetime="2026-12-02">Dec. 2, 2026 · Ross and Friedman</time>The <a href="#justice-department">U.S. Justice Department backed the owners</a>. The judge still decides whether the tax stands.</li>
+        <li><time datetime="2026-12-01">Dec. 1, 2026 · Ross and Friedman</time>Justice Frank Tinari heard both challenges in Suffolk County. The owners and the governments each asked him to decide the cases without a trial.</li>
+        <li><time datetime="2026-11-04">Nov. 4, 2026 · O’Brien</time>An <a href="https://www.nycourts.gov/reporter/current/3dseries/2026/2026_06442.shtml">appeals court dismissed the case</a>. The city no longer had to start over with new notices. The judges left the constitutional question open.</li>
+        <li><time datetime="2026-09-29">Sept. 29, 2026 · O’Brien</time>A Staten Island judge ordered the city to <a href="#obrien">send notices again</a>. That order was later reversed.</li>
+      </ol>
 
       <h2 id="undecided">What the judge has to decide</h2>
       <ul>
-        <li><strong>Is the tax constitutional?</strong> The owners, the State and the City have each asked Justice Frank Tinari to rule for them without a trial.</li>
+        <li><strong>Is the tax constitutional?</strong> The owners say the law unfairly favors New Yorkers. The City and State defend the law.</li>
         <li><strong>Should the cases move to Manhattan?</strong> The State and the City asked for that. The request is still open.</li>
         <li><strong>Does the Justice Department's brief count?</strong> It was filed on December 2, the day after the hearing. On December 3 the State and the City asked the judge to disregard it, <a href="https://www.rosenbergestis.com/media/blog/nyc-property-tax/nyc-pied-a-terre-tax-update-corrected-bills-a-reopened-exemption-window-and-a-fight-over-the-justice-departments-brief-december-9-2026">Rosenberg &amp; Estis reported</a>, partly because it came so late.</li>
       </ul>
 
       <h2 id="ross">1. Ross v. State of New York</h2>
-      <p>Wilbur Ross, the former U.S. Commerce Secretary, and the casino developer Steve Wynn, both Florida residents, sued the State on September 28, 2026 (Suffolk County, No. 628629/2026). The City asked to join the case and was let in on October 21. Their notices were reported at about $83,500 and $183,100 a year.</p>
+      <p>Wilbur Ross, the former U.S. Commerce Secretary, and the casino developer Steve Wynn, both Florida residents, sued the State on September 28, 2026 (Suffolk County, No. 628629/2026). The court allowed the City to join the case on October 21.</p>
       <p>They argue that the tax falls on people who live outside New York, which they say the U.S. Constitution does not allow, and that it breaks the state constitution's limit on real estate taxes. City Hall says the law is constitutional and that it will defend it.</p>
 
       <h2 id="suffolk-homeowners">2. Friedman v. State of New York</h2>
       <p>Homeowners from Long Island, upstate New York and Florida brought this second case (Suffolk County, No. 628919/2026). They argue that the law favors city residents over people who live elsewhere. It has the same judge and the same open requests as the Ross case.</p>
-      <p>The owners have since sent the judge two published articles. The first, on December 14, was a City Journal opinion piece. The State and the City asked the judge to ignore it, saying court rules allow only new court decisions at this stage. The owners sent another article on December 21, and the State and the City answered the same day. I have not read the December 21 letters. An article is not a court ruling.</p>
+      <p>The owners <a href="https://iapps.courts.state.ny.us/nyscef/ViewDocument?docIndex=Qw_PLUS_lcLhyczFIcCS10v5/iQ==">wrote on December 21</a> that reporting on collection problems at co-ops supported their argument about existing contracts. The <a href="https://iapps.courts.state.ny.us/nyscef/ViewDocument?docIndex=sOW51sTvuLWxS7PI7NkQEQ==">City</a> and <a href="https://iapps.courts.state.ny.us/nyscef/ViewDocument?docIndex=lqD1XoCVuvhntaHBcQow3g==">State</a> replied that the rules at this stage allow new court decisions, not newspaper articles. The letters are documents 166, 168 and 169 in the court file.</p>
 
       <h2 id="justice-department">What the Justice Department said</h2>
-      <p>On December 2 the U.S. Justice Department filed a statement of interest in both cases, arguing that the tax discriminates against interstate commerce. A statement like this gives the federal government's view. It does not make the Department a party, and it does not pause the tax.</p>
-      <p>The filing cites a figure that only 15.7% of the properties subject to the tax are owned by city residents. According to the City Journal piece, that number comes from a Finance Department lawyer who reviewed only about half of the properties billed. I have not seen the affidavit, so I would treat it as a partial count.</p>
+      <p>On December 2 the U.S. Justice Department filed a <a href="https://iapps.courts.state.ny.us/nyscef/ViewDocument?docIndex=4MBDDESwQ56ad5VljZFaoQ==">statement in Ross</a> and a similar filing in Friedman, arguing that the tax discriminates against interstate commerce. The Department gave its view without joining the lawsuits.</p>
+      <p>The filing cites a figure that only 15.7% of the properties subject to the tax are owned by city residents. According to a December 14 City Journal opinion piece, that number comes from a Finance Department lawyer who reviewed only about half of the properties billed. I have not seen the affidavit, so I would treat it as a partial count.</p>
 
       <h2 id="obrien">3. O'Brien v. City of New York: dismissed</h2>
-      <p>Staten Island homeowners challenged how the city sent its notices, not the tax itself (Richmond County, No. 85217/2026). On September 29 Justice Wayne M. Ozzi ordered the city to start the notices over. On November 4 the <a href="https://www.nycourts.gov/reporter/current/3dseries/2026/2026_06442.shtml">Appellate Division reversed that and dismissed the case</a> because the homeowners lacked standing: two had not said they received a notice, and those who had were later found exempt. The court did not decide whether the tax is constitutional. Rosenberg &amp; Estis says the time to ask for a further appeal appears to have run out with nothing filed.</p>
+      <p>Staten Island homeowners challenged how the city sent its notices, not the tax itself (Richmond County, No. 85217/2026). On September 29 Justice Wayne M. Ozzi ordered the city to start the notices over. On November 4 the <a href="https://www.nycourts.gov/reporter/current/3dseries/2026/2026_06442.shtml">Appellate Division reversed that and dismissed the case</a> because the homeowners failed to show how the notices harmed them. Of the people who sued, two had not said they received a notice, and those who had were later found exempt. The court did not decide whether the tax is constitutional. A <a href="https://iapps.courts.state.ny.us/nyscef/ViewDocument?docIndex=GIS3BrRYsorXfYDtIYuXng==">November 6 order</a> closed a separate request to pause the earlier judgment. The appeal was already over.</p>
 
-      <h2 id="what-to-do">What this means for an owner</h2>
-      <p>The cases do not change what the city records show about your home or the dates on your bill. Look up your <a href="../../pied-a-terre/">property's city value and the cutoff</a>, read <a href="../../pied-a-terre/got-a-bill/">what to check on a bill</a>, and see the <a href="../../pied-a-terre/exemptions/">exemptions</a>. If the home is a primary residence, or the value looks too high, the <a href="../../tc107-guide/">TC107 guide</a> explains the appeal. This page reports public court filings and news coverage. It is not legal advice.</p>
+      <h2 id="what-to-do">Check your own bill</h2>
+      <p>Look up your <a href="../../pied-a-terre/">property's city value and the cutoff</a>, read <a href="../../pied-a-terre/got-a-bill/">what to check on a bill</a>, and see the <a href="../../pied-a-terre/exemptions/">exemptions</a>. If the home is a primary residence, or the value looks too high, the <a href="../../tc107-guide/">TC107 guide</a> explains the appeal. This page reports public court filings and news coverage. It is not legal advice.</p>
       <p class="stories-home-link"><a class="tool-button" href="../../pied-a-terre/">Check an address →</a> <a class="tool-button secondary" href="../../pied-a-terre/got-a-bill/">Got a bill?</a> <a class="tool-button secondary" href="../../march-1-deadline/">Deadlines</a></p>
 
       <section class="story-sources" id="sources">
-        <h2>Sources</h2>
+        <h2>Sources and court records</h2>
         <ul>
           <li>Day Pitney, <a href="https://daypitney.com/pied-a-terre-tax-update-obrien-v-city-of-new-yorkappeal-pending-following-trial-court-ruling">“O’Brien v. City of New York: appeal pending following trial court ruling”</a> (October 2026): captions, index numbers, the September 29 ruling and the Ross claims.</li>
           <li>Withum, <a href="https://www.withum.com/resources/ross-v-state-of-new-york-new-constitutional-challenge-filed-against-new-yorks-pied-a-terre-surcharge/">“Ross v. State of New York: new constitutional challenge”</a>.</li>
           <li>New York State Law Reporting Bureau, <a href="https://www.nycourts.gov/reporter/current/3dseries/2026/2026_06442.shtml"><em>Matter of O’Brien v. City of New York</em>, 2026 NY Slip Op 06442</a> (November 4, 2026).</li>
-          <li>New York State Courts Electronic Filing (NYSCEF), public dockets for <em>Ross v. State of New York</em>, Suffolk County Supreme Court No. 628629/2026, and <em>Friedman v. State of New York</em>, No. 628919/2026, read on December 22, 2026. Search by index number at <a href="https://iapps.courts.state.ny.us/nyscef/CaseSearch">NYSCEF case search</a> (county: Suffolk).</li>
+          <li>New York State Courts Electronic Filing (NYSCEF), public dockets for <em>Ross v. State of New York</em>, Suffolk County Supreme Court No. 628629/2026, and <em>Friedman v. State of New York</em>, No. 628919/2026, read on December 22, 2026. If a document link asks for verification, use <a href="https://iapps.courts.state.ny.us/nyscef/CaseSearch">NYSCEF case search</a> and enter the case number. For O’Brien, use Richmond County 85217/2026 or appeal 2026-10762.</li>
           <li>Rosenberg &amp; Estis, <a href="https://www.rosenbergestis.com/media/blog/nyc-property-tax/nyc-pied-a-terre-tax-update-corrected-bills-a-reopened-exemption-window-and-a-fight-over-the-justice-departments-brief-december-9-2026">December 9</a> and <a href="https://www.rosenbergestis.com/media/blog/nyc-property-tax/pied-a-terre-tax-update-december-16-2026">December 16</a> updates: the requests about venue and the Justice Department brief, and the December 14 letters.</li>
           <li>Staten Island Advance via CPA Practice Advisor, <a href="https://www.cpapracticeadvisor.com/2026/12/02/nyc-pied-a-terre-tax-faces-new-court-challenge-on-long-island/195048/">“NYC pied-à-terre tax faces new court challenge on Long Island”</a> (December 2, 2026).</li>
           <li>Associated Press via News4JAX, <a href="https://www.news4jax.com/news/politics/2026/12/03/trump-administration-wades-into-legal-fight-over-nycs-pied-a-terre-tax/">Justice Department statement of interest</a> (December 3, 2026).</li>
