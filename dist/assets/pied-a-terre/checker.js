@@ -986,11 +986,12 @@
         </a>`;
     const freeForm = freeOffer ? `
       <form class="free-report-form" id="freeReportForm" novalidate>
-        <label class="free-report-label" for="freeReportEmail">The full report for this unit is free. Your email:</label>
+        <label class="free-report-label" for="freeReportEmail">Live values above are instant with no email needed. Want the free two-page PDF? Your email:</label>
         <div class="free-report-row">
           <input id="freeReportEmail" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" required placeholder="you@example.com">
           <button type="submit" class="btn-primary">Get the free report</button>
         </div>
+        <p class="free-report-sample"><a class="answer-sample" href="${apiBase}/v1/report/sample.pdf" target="_blank" rel="noopener">Preview sample 2-page PDF first</a></p>
         <label class="free-report-consent"><input type="checkbox" name="consent"> Email me before the ${escapeHtml(deadlineShort || "appeal")} appeal deadline (you can unsubscribe any time)</label>
         ${reportCfg.turnstileSiteKey ? '<div class="free-report-turnstile" id="freeReportTurnstile"></div>' : ""}
         <p class="free-report-status" id="freeReportStatus" role="status" aria-live="polite"></p>
@@ -1128,8 +1129,11 @@
       if (/^[1-5]\d{9}$/.test(q)) { els.acList.hidden = true; loadParcel(q); return; }
       if (!els.acList.hidden && acMatches.length) { selectMatch(acMatches[activeAcIndex >= 0 ? activeAcIndex : 0]); return; }
       if (!await runAutocomplete(q)) return;
-      if (acMatches.length === 1) selectMatch(acMatches[0]);
-      else if (!acMatches.length) showError("No match found. Try the street number and name, add the apartment, or use the 10-digit tax lot number on your city notice.");
+      if (acMatches.length >= 1) {
+        selectMatch(acMatches[0]);
+      } else {
+        showError("No match found. Try the street number and name, add the apartment, or use the 10-digit tax lot number on your city notice.");
+      }
     });
   }
 

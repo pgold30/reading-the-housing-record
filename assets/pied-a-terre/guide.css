@@ -26,7 +26,7 @@
 .contents nav a {display:block;padding:9px 0; line-height:1.45}
 .story-text :is(h2,h3,section)[id],#parcelSearch { scroll-margin-top:135px }
 .pat-app .pat-actions-band {padding:0}
-.pat-app .pat-citywide-bar {margin:0;padding:14px 0}
+.pat-app .pat-citywide-bar {margin:0;padding:14px 20px}
 .pat-app :is(.pat-guides-band,.pat-report-band,.pat-b2b-band) {padding:28px 0}
 .pat-app .pat-report-grid {grid-template-columns:1.6fr 1fr;align-items:center;gap:22px}
 .pat-app .report-preview,.board-preview { display:flex; align-items:center; gap:16px; font-weight:600; line-height:1.45 }

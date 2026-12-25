@@ -27,12 +27,36 @@
     more.hidden=shown>=matches.length;
     status.textContent=matches.length ? 'Showing '+shown+' of '+matches.length.toLocaleString('en-US')+' matches' : 'No matches here. Try a shorter street name or choose all buildings.';
   }
+  function filterTables(q, selectedType) {
+    const terms = q ? q.split(' ') : [];
+    const byPath = new Map(rows.map(r => [r.path, r]));
+    for (const t of tables) {
+      let visible = 0;
+      for (const tr of t.querySelectorAll('tbody tr')) {
+        const a = tr.querySelector('a');
+        const info = a ? byPath.get(a.pathname) : null;
+        const okType = !selectedType || (info && info.kind === selectedType);
+        const okText = !terms.length || (info && terms.every(term => info.key.includes(term)));
+        const showRow = okType && okText;
+        tr.hidden = !showRow;
+        if (showRow) visible++;
+      }
+      const box = t.parentElement;
+      const hint = box.previousElementSibling?.classList.contains('dir-hint') ? box.previousElementSibling : null;
+      const heading = (hint ? hint.previousElementSibling : box.previousElementSibling);
+      const hasMatches = visible > 0;
+      box.hidden = !hasMatches && Boolean(q || selectedType);
+      if (hint) hint.hidden = box.hidden || t.scrollHeight <= box.clientHeight;
+      if (heading && /^H[23]$/.test(heading.tagName)) heading.hidden = box.hidden;
+    }
+  }
   function filter() {
     const q=clean(input.value);
     list.replaceChildren(); shown=0; more.hidden=true;
+    filterTables(q, type.value);
     list.hidden=!q&&!type.value;
     if(list.hidden){status.textContent=rows.length.toLocaleString('en-US')+' buildings in this directory';return;}
-    const terms=q.split(' ');
+    const terms=q.split(' ').filter(Boolean);
     matches=rows.filter(r=>(!type.value||type.value===r.kind)&&terms.every(t=>r.key.includes(t)));
     show();
   }
