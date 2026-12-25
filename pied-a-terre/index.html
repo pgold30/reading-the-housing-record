@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="../assets/stories.css?v=20261221stitch4">
   <link rel="stylesheet" href="../assets/tools.css?v=20261221stitch4">
   <link rel="stylesheet" href="../assets/pied-a-terre/checker.css?v=20261221stitch4">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"NYC Pied-a-Terre Surcharge & Live Unit Checker","url":"https://nychousingdata.com/pied-a-terre/","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"Live parcel-level NYC FY2026-27 Department of Finance Final Roll lookup covering 968,294 properties for enacted Phase 1 pied-a-terre surcharge brackets and threshold status.","creator":{"@type":"Person","name":"Pablo Loschi","sameAs":"https://orcid.org/0009-0004-9455-4713"},"isBasedOn":"https://doi.org/10.5281/zenodo.24605004"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Overview","item":"https://nychousingdata.com/"},{"@type":"ListItem","position":2,"name":"Pied-à-terre checker","item":"https://nychousingdata.com/pied-a-terre/"}]},{"@type":"WebApplication","name":"NYC Pied-a-Terre Surcharge & Live Unit Checker","url":"https://nychousingdata.com/pied-a-terre/","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"Live parcel-level NYC FY2026-27 Department of Finance Final Roll lookup covering 923,030 covered residential homes for enacted Phase 1 pied-a-terre surcharge brackets and threshold status.","creator":{"@type":"Person","name":"Pablo Loschi","sameAs":"https://orcid.org/0009-0004-9455-4713"},"isBasedOn":"https://doi.org/10.5281/zenodo.24605004"}]}</script>
 <link rel="stylesheet" href="../assets/pied-a-terre/guide.css?v=20261225"></head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -219,7 +219,7 @@
                 <form id="bundleForm" class="bundle-form">
                   <label for="bundleLotInput">Another lot’s 10-digit BBL</label>
                   <div>
-                    <input id="bundleLotInput" type="text" inputmode="numeric" pattern="[1-5][0-9]{9}" maxlength="10" required>
+                    <input id="bundleLotInput" type="text" maxlength="16" pattern="[1-5](-?\d{1,5}-?\d{1,4}|\d{9})" placeholder="1011381010 or 1-01138-1010" required>
                     <button class="btn-secondary" type="submit">Look up lot</button>
                   </div>
                 </form>
@@ -280,8 +280,8 @@
                 <summary class="card-accordion-summary">Your building</summary>
                 <div class="card-accordion-body">
                   <div class="card-head-split">
-                    <span class="small-note">Compare other units on the same tax block.</span>
-                    <button id="loadBlockUnitsBtn" class="btn-secondary btn-sm" type="button">Show units on this block</button>
+                    <span class="small-note">Compare other units in the same condo building.</span>
+                    <button id="loadBlockUnitsBtn" class="btn-secondary btn-sm" type="button">Show units in this building</button>
                   </div>
                   <div id="buildingContextSummary"></div>
                   <div id="blockUnitsTableWrap" class="table-wrap" hidden></div>
@@ -324,6 +324,7 @@
             <a href="calculator/">Estimate the annual charge</a>
             <a href="exemptions/">Who qualifies for an exemption?</a>
             <a href="out-of-town-owners/">If you live outside New York</a>
+            <a href="../mansion-tax/">NYC mansion tax rates</a>
           </div>
           <div>
             <h3>Find a property</h3>
@@ -338,6 +339,8 @@
             <a href="../stories/first-second-home-tax-bills/">Why some bills went up</a>
             <a href="../march-1-deadline/">Check appeal deadlines</a>
             <a href="../tc107-guide/">How to file an appeal</a>
+            <a href="tc101-vs-tc107/">TC101 vs. TC107 forms</a>
+            <a href="../stories/coop-pied-a-terre-tax-appeal/">Co-op appeal billing guide</a>
             <a href="lawsuits/">What’s happening in court?</a>
           </div>
         </div>
@@ -380,7 +383,7 @@
           </div>
           <div class="b2b-actions">
             <a class="btn-primary" href="for-buildings/">Get a free building PDF</a>
-            <a class="btn-secondary" href="mailto:loschi.pablo@gmail.com?subject=Pied-%C3%A0-terre%20data%20or%20API">Ask about data or the API</a>
+            <a class="btn-secondary" href="for-firms/">Data &amp; API for firms</a>
           </div>
         </div>
       </div>
@@ -392,7 +395,7 @@
   <script>
     window.PIED_A_TERRE_API_BASE = "https://api.nychousingdata.com";
   </script>
-  <script src="../assets/pied-a-terre/checker.js?v=20261225"></script>
+  <script src="../assets/pied-a-terre/checker.js?v=20261225b"></script>
   <script type="module" src="../assets/analytics.js?v=20261221stitch4"></script>
 </body>
 </html>

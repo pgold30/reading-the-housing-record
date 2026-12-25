@@ -112,6 +112,9 @@
 
   let checkoutPending = false;
   let currentParcel = null;
+  let lastAnswerCtx = null;
+  let lastCoopEstimate = null;
+  let lastCoopShareMeta = null;
   let bundleReview = null;
   // Listings warranting review. The paired roll entries do not establish joint assessment.
   const possibleCompanionLots = new Map([
@@ -449,18 +452,53 @@
     }
   }
 
-  function renderBundleLots() {
-    els.bundleLots.innerHTML = Array.from(bundleReview.lots.values(), function (lot) {
-      const basis = lot.parcel.bbl === bundleReview.bbl ? "Selected lot" : "Additional lot";
-      return `<li>${basis}: ${escapeHtml(lot.parcel.full_address)} (BBL ${escapeHtml(lot.parcel.bbl)}) · ${fmtUsd(lot.assessment.finmkttot)}</li>`;
-    }).join("");
+  function buildSourcePage() {
+    const path = window.location.pathname || "/pied-a-terre/";
+    const utm = (new URLSearchParams(window.location.search).get("utm_source") || "").toLowerCase();
+    return /^[a-z0-9_-]{1,32}$/.test(utm) ? `${path}?utm_source=${utm}` : path;
   }
 
-  async function lookUpBundleLot(bbl) {
+  function normalizeBblInput(raw) {
+    const trimmed = String(raw || "").trim();
+    const digits = trimmed.replace(/\D/g, "");
+    if (/^[1-5]\d{9}$/.test(digits) && !trimmed.includes("-")) return digits;
+    const parts = trimmed.split(/[\s-]+/).filter(Boolean);
+    if (parts.length === 3 && /^[1-5]$/.test(parts[0]) && /^\d{1,5}$/.test(parts[1]) && /^\d{1,4}$/.test(parts[2])) {
+      return parts[0] + parts[1].padStart(5, "0") + parts[2].padStart(4, "0");
+    }
+    return /^[1-5]\d{9}$/.test(digits) ? digits : null;
+  }
+
+  function phase1CondoBand(value) {
+    if (!Number.isFinite(value) || value < 1000000) return { rate: 0, label: "Below $1M entry threshold" };
+    if (value <= 3000000) return { rate: 4.0, label: "$1M – $3M (4.0%)" };
+    if (value <= 5000000) return { rate: 5.25, label: "Over $3M – $5M (5.25%)" };
+    return { rate: 6.5, label: "Over $5M (6.5%)" };
+  }
+
+  function renderBundleLots() {
+    const lotValues = Array.from(bundleReview.lots.values());
+    const items = lotValues.map(function (lot) {
+      const basis = lot.parcel.bbl === bundleReview.bbl ? "Selected lot" : "Additional lot";
+      return `<li>${basis}: ${escapeHtml(lot.parcel.full_address)} (BBL ${escapeHtml(lot.parcel.bbl)}) · ${fmtUsd(lot.assessment.finmkttot)}</li>`;
+    });
+    if (lotValues.length >= 2) {
+      const total = lotValues.reduce(function (sum, lot) {
+        return sum + (Number.isFinite(Number(lot.assessment.finmkttot)) ? Number(lot.assessment.finmkttot) : 0);
+      }, 0);
+      const band = phase1CondoBand(total);
+      const est = band.rate > 0 ? Math.round(total * band.rate / 100) : 0;
+      items.push(`<li class="bundle-total"><strong>Combined total (${lotValues.length} lots): ${fmtUsd(total)}</strong> · ${escapeHtml(band.label)}${est > 0 ? ` · ${fmtUsd(est)}/yr if non-primary` : ""}</li>`);
+    }
+    els.bundleLots.innerHTML = items.join("");
+  }
+
+  async function lookUpBundleLot(rawBbl) {
     const review = bundleReview;
     if (!review?.enabled || review.loading) return;
-    if (!/^[1-5]\d{9}$/.test(bbl) || review.lots.has(bbl)) {
-      els.bundleStatus.textContent = "Enter a different 10-digit BBL.";
+    const bbl = normalizeBblInput(rawBbl);
+    if (!bbl || review.lots.has(bbl)) {
+      els.bundleStatus.textContent = "Enter a different 10-digit BBL (hyphens allowed, e.g. 1-01138-1010).";
       return;
     }
     review.loading = true;
@@ -486,6 +524,8 @@
 
   function renderParcel(data) {
     currentParcel = data;
+    lastCoopEstimate = data.coop_default_estimate || null;
+    lastCoopShareMeta = null;
     clearError();
     els.resultSection.hidden = false;
 
@@ -646,6 +686,7 @@
     if (needsReview) els.coopCalculatorCard.hidden = true;
     renderBuildingContext(p, data.building_context, Boolean(data.evidence_gated), scope.is_coop_building);
     renderAcrisSales(data.acris_sales);
+    renderIncomeContext(data.income_context);
     renderDisclaimers(data.disclaimers);
     const collapseMobile = Boolean(window.matchMedia && window.matchMedia("(max-width: 760px)").matches);
     els.resultSection.querySelectorAll("details.card-accordion").forEach((det) => {
@@ -662,7 +703,8 @@
     nextUrl.searchParams.delete("session_id");
     nextUrl.searchParams.delete("checkout");
     window.history.replaceState({}, "", nextUrl.toString());
-    renderAnswer({ p, scope, assess, exp, displayExposure, reportApplies, needsReview, coopEstimate: data.coop_default_estimate, coopUnits, dofUnit, needsApt });
+    lastAnswerCtx = { p, scope, assess, exp, displayExposure, reportApplies, needsReview, coopEstimate: data.coop_default_estimate, coopUnits, dofUnit, needsApt };
+    renderAnswer(lastAnswerCtx);
     if (newParcel && needsReview && bundleReview.companion) {
       lookUpBundleLot(bundleReview.companion);
     }
@@ -753,9 +795,22 @@
     }
   }
 
-  function renderCoopEstimateOutput(estimate) {
+  function renderCoopEstimateOutput(estimate, shareMeta) {
     const exp = estimate.exposure;
     const cliff = exp.cliff;
+    const bldgVal = Number(estimate.building_market_value);
+    let bracketNote = "";
+    if (Number.isFinite(bldgVal) && bldgVal > 0 && estimate.allocation_method !== "dof_unit_value") {
+      const thresholds = [1000000, 3000000, 5000000];
+      const parts = thresholds.map(function (t) {
+        const pct = (t / bldgVal) * 100;
+        const shareStr = shareMeta && Number.isFinite(shareMeta.totalShares) && shareMeta.totalShares > 0
+          ? ` (${fmtNum(Math.ceil((t / bldgVal) * shareMeta.totalShares))} of ${fmtNum(shareMeta.totalShares)} shares)`
+          : "";
+        return `${pct.toFixed(3)}% = ${fmtUsd(t)}${shareStr}`;
+      });
+      bracketNote = `<p class="muted-line" style="margin-top:10px">At this building's FY2027 roll value (${fmtUsd(bldgVal)}), pure arithmetic puts the brackets at: ${escapeHtml(parts.join(" · "))}. Public-record division only; not valuation advice.</p>`;
+    }
     els.coopEstimateOutput.innerHTML = `
       <div class="stats-grid">
         <div class="kpi-box">
@@ -774,7 +829,52 @@
           <div class="kpi-note">${cliff ? `At or above the ${fmtUsd(exp.entry_threshold)} entry threshold` : `Below the ${fmtUsd(exp.entry_threshold)} entry threshold`}</div>
         </div>
       </div>
+      ${bracketNote}
     `;
+  }
+
+  function renderIncomeContext(ic) {
+    let card = document.getElementById("incomeCompsCard");
+    const comps = ic && Array.isArray(ic.comparables) ? ic.comparables : (ic && Array.isArray(ic.comps) ? ic.comps : []);
+    if (!ic || (!ic.subject && !comps.length)) {
+      if (card) card.hidden = true;
+      return;
+    }
+    if (!card) {
+      card = document.createElement("article");
+      card.id = "incomeCompsCard";
+      card.className = "card income-card";
+      const caveats = els.resultSection.querySelector(".caveats-card");
+      if (caveats) els.resultSection.insertBefore(card, caveats);
+      else els.resultSection.appendChild(card);
+    }
+    const fmtSf = (v) => v != null && Number.isFinite(Number(v)) ? `$${Number(v).toFixed(2)}/sf` : "N/A";
+    const subj = ic.subject || {};
+    const ry = ic.report_year || subj.report_year || "";
+    const staleNote = ry && Number(ry) <= 2021
+      ? ` <span class="badge badge-blue">Report year ${escapeHtml(ry)}</span>`
+      : "";
+    const multiNote = ic.multiple_residential_sections && ic.section
+      ? ` Multiple residential sections matched this condo; section ${escapeHtml(ic.section)} is shown.`
+      : "";
+    const subjRow = (subj.gross_income_per_sqft != null || subj.expense_per_sqft != null || subj.market_value_per_sqft != null)
+      ? `<p class="muted-line">DOF published inputs${ry ? ` (report year ${escapeHtml(ry)})` : ""}${staleNote}: Gross income ${fmtSf(subj.gross_income_per_sqft)} · Expenses ${fmtSf(subj.expense_per_sqft)} · Market value ${fmtSf(subj.market_value_per_sqft)}.${multiNote}</p>`
+      : `<p class="muted-line">DOF published rental-building comparisons${ry ? ` (report year ${escapeHtml(ry)})` : ""}${staleNote}.${multiNote}</p>`;
+    const compRows = comps.map(function (c) {
+      return `<tr>
+        <td>${escapeHtml(c.address || c.bbl || "-")}</td>
+        <td>${c.year_built ? escapeHtml(Math.round(Number(c.year_built))) : "-"}</td>
+        <td>${c.total_units != null ? fmtNum(Math.round(Number(c.total_units))) : "-"}</td>
+        <td>${c.distance_miles != null ? `${Number(c.distance_miles).toFixed(2)} mi` : "-"}</td>
+        <td>${fmtSf(c.gross_income_per_sqft)}</td>
+        <td>${fmtSf(c.expense_per_sqft)}</td>
+      </tr>`;
+    }).join("");
+    const tableHtml = compRows
+      ? `<div class="table-wrap"><table class="data-table"><thead><tr><th>Comparable rental</th><th>Built</th><th>Units</th><th>Distance</th><th>Income/sf</th><th>Expense/sf</th></tr></thead><tbody>${compRows}</tbody></table></div>`
+      : "";
+    card.innerHTML = `<details class="card-accordion" open><summary class="card-accordion-summary">DOF published rental comps${ry ? ` (${escapeHtml(ry)})` : ""}</summary><div class="card-accordion-body">${subjRow}${tableHtml}<p class="small-note" style="margin-top:8px">Published public records only. This tool does not suggest what value to claim on Form TC107.</p></div></details>`;
+    card.hidden = false;
   }
 
   function renderBuildingContext(p, ctx, evidenceGated, isCoop) {
@@ -935,14 +1035,17 @@
     const { p, scope, assess, exp, displayExposure, reportApplies, needsReview, coopEstimate, coopUnits, dofUnit, needsApt } = ctx;
     let state = "below";
     let headline = "Below the line: no surcharge on this value";
+    const zeroRoll = exp.in_scope && !needsReview && !needsApt && !scope.is_coop_building && Number(assess.finmkttot) === 0;
     if (needsReview) { state = "review"; headline = "Check first: this home may combine apartments"; }
     else if (!exp.in_scope) { state = "out"; headline = "Outside the surcharge"; }
     else if (needsApt) { state = "review"; headline = "Co-op: pick your apartment"; }
+    else if (zeroRoll) { state = "review"; headline = "Listed at $0 on FY2027 roll — verify construction/CO status under § 1351(g)"; }
     else if (dofUnit) { state = displayExposure.above_entry_threshold ? "over" : "below"; headline = displayExposure.above_entry_threshold ? "Over the line" : "Below the line: no surcharge on this value"; }
-    else if (scope.is_coop_building) { state = displayExposure.above_entry_threshold ? "over" : "below"; headline = "Co-op: estimate from your shares"; }
+    else if (scope.is_coop_building) { state = displayExposure.above_entry_threshold ? "over" : "below"; headline = coopEstimate && (coopEstimate.allocation_method === "unit_shares" || coopEstimate.allocation_method === "share_pct") ? (displayExposure.above_entry_threshold ? "Over the line (from your shares)" : "Below the line (from your shares)") : "Co-op: estimate from your shares"; }
     else if (displayExposure.above_entry_threshold) { state = "over"; headline = "Over the line"; }
     const value = scope.is_coop_building && coopEstimate ? coopEstimate.estimated_unit_market_value : assess.finmkttot;
-    const valueLabel = dofUnit ? `Apt ${coopUnits.selected} market value (DOF)` : scope.is_coop_building ? "Estimated unit value (equal shares)" : "City market value";
+    const isCustomShare = coopEstimate && (coopEstimate.allocation_method === "unit_shares" || coopEstimate.allocation_method === "share_pct");
+    const valueLabel = dofUnit ? `Apt ${coopUnits.selected} market value (DOF)` : isCustomShare ? `Estimated unit value (${fmtPct(coopEstimate.ownership_pct, 3)} share)` : scope.is_coop_building ? "Estimated unit value (equal shares)" : "City market value";
     const picker = coopUnits ? `
       <div class="apt-picker">
         <label for="coopAptSelect">${needsApt ? "DOF lists its own value for each apartment here. Your apartment:" : "Another apartment:"}</label>
@@ -1126,7 +1229,10 @@
       clearError();
       const q = els.searchInput.value.trim();
       if (!q) { els.searchInput.focus(); return; }
-      if (/^[1-5]\d{9}$/.test(q)) { els.acList.hidden = true; loadParcel(q); return; }
+      if (/^[1-5]\d{9}$/.test(q.replace(/\D/g, "")) && /^[\d\s-]+$/.test(q)) {
+        const norm = normalizeBblInput(q);
+        if (norm) { els.acList.hidden = true; loadParcel(norm); return; }
+      }
       if (!els.acList.hidden && acMatches.length) { selectMatch(acMatches[activeAcIndex >= 0 ? activeAcIndex : 0]); return; }
       if (!await runAutocomplete(q)) return;
       if (acMatches.length >= 1) {
@@ -1170,7 +1276,20 @@
     try {
       clearError();
       const data = await apiGet(`/v1/coop-estimate?${qs.toString()}`);
-      renderCoopEstimateOutput(data.estimate);
+      lastCoopEstimate = data.estimate;
+      lastCoopShareMeta = tShares ? { totalShares: Number(tShares) } : null;
+      renderCoopEstimateOutput(data.estimate, lastCoopShareMeta);
+      if (lastAnswerCtx && currentParcel && lastAnswerCtx.p.bbl === currentParcel.parcel.bbl) {
+        const estExp = data.estimate.exposure;
+        lastAnswerCtx = Object.assign({}, lastAnswerCtx, {
+          displayExposure: estExp,
+          coopEstimate: data.estimate,
+          dofUnit: false,
+          needsApt: false,
+        });
+        renderCliffPanel(lastAnswerCtx.scope, estExp, false);
+        renderAnswer(lastAnswerCtx);
+      }
     } catch (err) {
       showError(`Co-op calculation error: ${err.message}`);
     }
@@ -1224,10 +1343,17 @@
       return;
     }
     const p = currentParcel.parcel;
-    const exp = currentParcel.exposure;
+    const dofUnit = currentParcel.coop_default_estimate && currentParcel.coop_default_estimate.allocation_method === "dof_unit_value";
+    const aptSel = currentParcel.coop_units && currentParcel.coop_units.selected;
+    const activeEst = lastCoopEstimate || currentParcel.coop_default_estimate;
+    const useUnit = currentParcel.scope.is_coop_building && activeEst && (dofUnit || activeEst.allocation_method === "unit_shares" || activeEst.allocation_method === "share_pct");
+    const addr = dofUnit && aptSel ? `${p.full_address}, Apt ${aptSel}` : p.full_address;
+    const val = useUnit ? activeEst.estimated_unit_market_value : currentParcel.assessment.finmkttot;
+    const exp = useUnit ? activeEst.exposure : currentParcel.exposure;
+    const valLabel = dofUnit ? `DOF Apt ${aptSel} market value` : useUnit ? `Estimated unit value (${fmtPct(activeEst.ownership_pct, 3)} share)` : `NYC DOF ${p.year} Final Roll market value`;
     const text = [
-      `${p.full_address} (${p.borough_name}, BBL ${p.bbl})`,
-      `NYC DOF ${p.year} Final Roll market value: ${fmtUsd(currentParcel.assessment.finmkttot)} (${exp.band_label})`,
+      `${addr} (${p.borough_name}, BBL ${p.bbl})`,
+      `${valLabel}: ${fmtUsd(val)} (${exp.band_label})`,
       `Source: ${currentParcel.citation.source_label} — ${window.location.href}`,
     ].join(" | ");
     try {
@@ -1302,7 +1428,7 @@
         apt: (currentParcel.coop_units && currentParcel.coop_units.selected) || undefined,
         email: email,
         consent_deadline_emails: form.querySelector('input[name="consent"]').checked,
-        source_page: window.location.pathname,
+        source_page: buildSourcePage(),
         turnstile_token: turnstileToken,
       });
       const url = data && data.download_url;

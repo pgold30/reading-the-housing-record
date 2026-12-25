@@ -39,6 +39,9 @@
       <a href="../../pied-a-terre/coop-shares/">Co-op shares</a>
       <a href="../../pied-a-terre/houses/">Houses ($5M+)</a>
       <a href="../../pied-a-terre/tax-list/">Tax list</a>
+      <a href="../../pied-a-terre/out-of-town-owners/">Out-of-town</a>
+      <a href="../../pied-a-terre/for-buildings/" aria-current="page">For buildings</a>
+      <a href="../../pied-a-terre/for-firms/">For firms</a>
     </div>
   </nav>
 
@@ -47,7 +50,7 @@
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Overview</a><span>/</span><a href="../../pied-a-terre/">Pied-à-terre checker</a><span>/</span><span>For buildings</span></nav>
       <p class="eyebrow">Pied-à-terre tax · For boards and managing agents</p>
       <h1>Free building report for co-ops and condos</h1>
-      <p class="story-deck">Check the city’s figures before your next board meeting. Free by email. No payment or mailing list.</p>
+      <p class="story-deck">Check the city’s figures before your next board meeting. Free by email. Optional FY2028 roll-drop alert only if you tick the box.</p>
     </div></section>
 
     <article class="story-text">
@@ -62,13 +65,15 @@
         <input type="email" name="email" id="board-email" autocomplete="email" required maxlength="254" placeholder="you@example.com" aria-describedby="email-note">
         <small id="email-note">We use your email to deliver the report. <a href="../../privacy/#report-emails">How we store requests</a></small>
         <div id="building-check"></div>
+        <label class="free-report-consent" style="display:flex;gap:8px;align-items:flex-start;margin:10px 0 14px;font-size:.9rem;line-height:1.4;font-weight:400"><input type="checkbox" name="consent" style="width:auto;margin-top:3px"> <span>Email me when the FY2028 tentative roll drops on January 15, 2027 (optional, unsubscribe any time).</span></label>
         <button class="tool-button" type="submit" disabled>Get my free building PDF</button>
         <p role="status" id="report-status">Loading the report service…</p>
         <a class="tool-button" id="building-download" hidden target="_blank" rel="noopener noreferrer">Open building PDF</a>
         <noscript>Enable JavaScript to request a PDF.</noscript>
       </form>
-      <script src="../../assets/pied-a-terre/building-report.js?v=22b" defer></script>
-      <p class="small-note">Can’t find an address? Browse the <a href="../buildings/">directory</a> or use the <a href="../">individual property checker</a>. Building PDFs cover properties in the directory.</p>
+      <script src="../../assets/pied-a-terre/building-report.js?v=20261225b" defer></script>
+      <p class="small-note">Building PDFs cover <strong>14,200+ eligible NYC condo and co-op buildings</strong> on the assessment roll (beyond the 1,489 pages in the <a href="../buildings/">directory</a>). Can’t find an address? Use the <a href="../">individual property checker</a>.</p>
+      <p class="small-note">Managing multiple buildings or advising boards? See <a href="../for-firms/">bulk portfolio data &amp; API options for firms</a>.</p>
       <h2>What you can bring to the board</h2>
       <p>See how many apartments reach the city’s value cutoff, where the city lists those values. For co-ops with missing apartment values, the report explains how shares enter the calculation. The roll alone cannot tell you who received a bill.</p>
       <p>Where available, the PDF includes the city’s comparable rental buildings, estimated income and expenses, and the year of the comparison. Condo reports also summarize matched residential deed sales from 2023 through 2025.</p>

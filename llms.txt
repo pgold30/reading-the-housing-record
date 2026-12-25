@@ -7,11 +7,21 @@ Author: Pablo Loschi (ORCID 0009-0004-9455-4713). Contact details are on the pre
 ## Pied-à-terre tax
 - [Pied-à-terre tax checker](https://nychousingdata.com/pied-a-terre/): look up a condo, co-op or 1-3 family house on the published city roll. Shows the city's market value, the distance above the tax thresholds and the TC107 deadline. It does not give valuation advice or say what value to claim.
 - [What is the pied-à-terre tax](https://nychousingdata.com/pied-a-terre/what-is-the-pied-a-terre-tax/)
+- [Pied-à-terre tax calculator](https://nychousingdata.com/pied-a-terre/calculator/)
 - [Exemptions](https://nychousingdata.com/pied-a-terre/exemptions/)
+- [Out-of-town owners](https://nychousingdata.com/pied-a-terre/out-of-town-owners/)
 - [Co-op shares](https://nychousingdata.com/pied-a-terre/coop-shares/)
+- [1–3 family houses over $5M](https://nychousingdata.com/pied-a-terre/houses/)
+- [Condo and co-op building directory](https://nychousingdata.com/pied-a-terre/buildings/)
+- [Free building reports for boards](https://nychousingdata.com/pied-a-terre/for-buildings/)
+- [Bulk data and API for firms](https://nychousingdata.com/pied-a-terre/for-firms/)
 - [Got a bill](https://nychousingdata.com/pied-a-terre/got-a-bill/)
+- [Lawsuits challenging the surcharge](https://nychousingdata.com/pied-a-terre/lawsuits/)
 - [TC107 guide](https://nychousingdata.com/tc107-guide/)
+- [TC101 and TC108 vs. TC107](https://nychousingdata.com/pied-a-terre/tc101-vs-tc107/)
+- [2027 appeal deadline calendar](https://nychousingdata.com/march-1-deadline/)
 - [2027 Notice of Property Value guide](https://nychousingdata.com/notice-of-property-value/): what the mid-January city notice shows, which appeal form applies (TC101, TC108, TC109, TC106), and the March 1 and March 15 deadlines.
+- [Condo rental comparables guide](https://nychousingdata.com/condo-rental-comps/)
 - [Tax list](https://nychousingdata.com/pied-a-terre/tax-list/)
 
 ## Research papers
@@ -34,6 +44,9 @@ Author: Pablo Loschi (ORCID 0009-0004-9455-4713). Contact details are on the pre
 - [Paying the pied-à-terre tax in a co-op during an appeal](https://nychousingdata.com/stories/coop-pied-a-terre-tax-appeal/): who pays first, the two kinds of appeal, and how a refund could reach a shareholder.
 - [Capital gains tax on a NYC home sale](https://nychousingdata.com/stories/nyc-home-sale-capital-gains-tax/): the $250,000 and $500,000 exclusions, a worked $1 million sale, resale counts by borough, and two bills in Congress.
 - [Second-home tax cliff](https://nychousingdata.com/stories/second-home-tax-cliff/)
+- [Buying a condo: checking the second-home tax first](https://nychousingdata.com/stories/buying-a-condo-second-home-tax/)
+- [First second-home tax bills and December corrections](https://nychousingdata.com/stories/first-second-home-tax-bills/)
+- [NYC million-dollar mansion tax line](https://nychousingdata.com/stories/nyc-million-dollar-tax-line/)
 - [Mortgage recording tax](https://nychousingdata.com/stories/mortgage-recording-tax/)
 - [Cash-buyer discount](https://nychousingdata.com/stories/cash-buyer-discount/)
 

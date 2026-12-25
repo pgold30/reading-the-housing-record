@@ -1,5 +1,9 @@
 (() => {
   const api = 'https://api.nychousingdata.com';
+  function sourcePageWithUtm(path) {
+    const u = (new URLSearchParams(location.search).get('utm_source') || '').toLowerCase();
+    return /^[a-z0-9_-]{1,32}$/.test(u) ? path + '?utm_source=' + u : path;
+  }
   const form = document.getElementById('building-report');
   const search = form.elements.street, building = form.elements.property;
   const status = document.getElementById('report-status'), submit = form.querySelector('button');
@@ -120,7 +124,8 @@
     const token = widget != null ? window.turnstile.getResponse(widget) : undefined;
     if(widget != null && !token){status.textContent='Please complete the security check first.';return;}
     const body = JSON.stringify({bbl:building.value,email:form.elements.email.value.trim(),
-      source_page:'/pied-a-terre/for-buildings/',turnstile_token:token});
+      consent_deadline_emails:Boolean(form.elements.consent&&form.elements.consent.checked),
+      source_page:sourcePageWithUtm('/pied-a-terre/for-buildings/'),turnstile_token:token});
     const fields=[search,building,form.elements.email,submit];
     fields.forEach(f=>f.disabled=true);
     status.textContent='Preparing your link…';

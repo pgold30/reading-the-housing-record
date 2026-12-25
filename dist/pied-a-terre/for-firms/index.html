@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>NYC Pied-à-Terre Data &amp; API for Firms, Boards &amp; Agents</title>
+  <meta name="description" content="Building-level NYC FY2027/FY2028 pied-à-terre surcharge data, bulk roll-diff CSVs, API access, and aggregate board packets. Public records only, no owner names.">
+  <link rel="canonical" href="https://nychousingdata.com/pied-a-terre/for-firms/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NYC Housing Data">
+  <meta property="og:title" content="NYC Pied-à-Terre Data &amp; API for Firms, Boards &amp; Agents">
+  <meta property="og:description" content="Building-level NYC FY2027/FY2028 pied-à-terre surcharge data, bulk roll-diff CSVs, API access, and aggregate board packets. Public records only, no owner names.">
+  <meta property="og:url" content="https://nychousingdata.com/pied-a-terre/for-firms/">
+  <meta property="og:image" content="https://nychousingdata.com/papers/rental-proxies-on-a-million-dollar-notch/fig1_cutoff_and_comps.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../../assets/logo.svg">
+  <link rel="stylesheet" href="../../assets/site.css?v=20261221stitch">
+  <link rel="stylesheet" href="../../assets/stories.css?v=20261221stitch">
+  <link rel="stylesheet" href="../../assets/tools.css?v=20261221stitch">
+  <link rel="stylesheet" href="../../assets/ux.css?v=20261222d">
+  <link rel="stylesheet" href="../../assets/pied-a-terre/guide.css?v=20261225">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Overview","item":"https://nychousingdata.com/"},{"@type":"ListItem","position":2,"name":"Pied-à-terre checker","item":"https://nychousingdata.com/pied-a-terre/"},{"@type":"ListItem","position":3,"name":"For firms","item":"https://nychousingdata.com/pied-a-terre/for-firms/"}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="header-inner"><a class="brand" href="../../"><span class="brand-mark" aria-hidden="true"><img src="../../assets/logo.svg" width="43" height="43" alt=""></span><span class="brand-name">NYC Housing Data</span></a><nav class="site-nav" aria-label="Main navigation"><a href="../../explore/">Explore</a><a href="../../stories/">Stories</a><a href="../../#papers">Research</a><a href="../../data/">Data</a><a href="../../press/">Press</a><a href="../../#about">About</a><a class="nav-cta" href="../../pied-a-terre/" style="background:#C5A059;color:#1C1E1C;border-radius:2px;padding:7px 14px;text-decoration:none;font-weight:600;text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;white-space:nowrap">Pied-à-terre tax</a></nav></div></header>
+
+  <nav class="hub-subnav" aria-label="Pied-à-Terre Hub">
+    <div class="wrap hub-subnav-inner">
+      <span class="hub-kicker">Pied-à-Terre Hub</span>
+      <a href="../../pied-a-terre/">Tax checker</a>
+      <a href="../../pied-a-terre/calculator/">Calculator</a>
+      <a href="../../pied-a-terre/got-a-bill/">Got a bill?</a>
+      <a href="../../pied-a-terre/exemptions/">Exemptions</a>
+      <a href="../../tc107-guide/">Appeal (TC107)</a>
+      <a href="../../march-1-deadline/">Deadlines</a>
+      <a href="../../notice-of-property-value/">Notice of Value</a>
+      <a href="../../pied-a-terre/buildings/">Buildings</a>
+      <a href="../../pied-a-terre/coop-shares/">Co-op shares</a>
+      <a href="../../pied-a-terre/houses/">Houses ($5M+)</a>
+      <a href="../../pied-a-terre/tax-list/">Tax list</a>
+      <a href="../../pied-a-terre/out-of-town-owners/">Out-of-town</a>
+      <a href="../../pied-a-terre/for-buildings/">For buildings</a>
+      <a href="../../pied-a-terre/for-firms/" aria-current="page">For firms</a>
+    </div>
+  </nav>
+
+  <main id="main" class="pat-guide">
+    <section class="story-head"><div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Overview</a><span>/</span><a href="../../pied-a-terre/">Pied-à-terre checker</a><span>/</span><span>For firms</span></nav>
+      <p class="eyebrow">Pied-à-terre tax · Institutional &amp; Portfolio Access</p>
+      <h1>Building-level data and API access for firms</h1>
+      <p class="story-deck">Structured public-record tables, FY2027-to-FY2028 roll-change CSVs, and API access for managing agents, board counsel, tax-certiorari practices, and accounting firms.</p>
+    </div></section>
+
+    <article class="story-text">
+      <p>Individual building PDFs are free on the <a href="../for-buildings/">for-buildings page</a>. Firms that track many buildings at once can license structured public-record datasets and authenticated API access covering all <strong>923,030</strong> covered residential homes and <strong>14,200+</strong> eligible condos and co-ops in New York City.</p>
+
+      <h2>What is included (and what is never included)</h2>
+      <ul>
+        <li><strong>Included:</strong> building-level unit counts by surcharge bracket ($1M–$3M, $3M–$5M, $5M+ for condos/co-ops; $5M–$15M, $15M–$25M, $25M+ for Class 1 houses), near-threshold counts, year-over-year FY2026 to FY2027 and FY2028 tentative roll changes, DOF published income-approach comparable rental references (with report year and age-gap notes where available), and matched 2023–2025 ACRIS residential deed summaries.</li>
+        <li><strong>Never included:</strong> owner names, mailing addresses, unit-by-unit &ldquo;who pays&rdquo; lists, target values, claimed-value recommendations, or legal/appraisal advice.</li>
+      </ul>
+
+      <h2>Licensing tiers</h2>
+      <div class="story-table-wrap"><table>
+        <thead><tr><th scope="col">Tier</th><th scope="col">Annual fee</th><th scope="col">Best for</th><th scope="col">Deliverables</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Single Building PDF</strong></td><td>Free</td><td>One condo or co-op board</td><td>2-page aggregate summary PDF via <a href="../for-buildings/">For Buildings</a> (14,200+ eligible buildings).</td></tr>
+          <tr><td><strong>Managing Agent / Portfolio</strong></td><td>$1,500 / year</td><td>Managing agents &amp; multi-building boards</td><td>Building-level CSV covering your portfolio (or citywide aggregate building index), FY2028 tentative roll-diff update on January 15, and authenticated API key.</td></tr>
+          <tr><td><strong>Law &amp; Accounting Practice</strong></td><td>$3,500 / year</td><td>Tax-certiorari firms, CPAs, and brokerage research teams</td><td>Citywide residential building &amp; block roll-diff CSV (FY2026–FY2028), DOF comparable-rental reference join table, bulk API access (600 req/min), and custom aggregate packet exports (5–25 buildings).</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>Public-record scope and neutrality</h2>
+      <p>All feeds apply the same residential whitelist used in the live lookup: condos (<code>R1–R4</code>), co-ops and condops (<code>C6/C8/D0/D4/R9</code>), and Tax Class 1 houses and condos (<code>A*/B*/S*/C0/R3/R6</code>). Excluded commercial, hotel, parking, storage, and rental-declaration classes are omitted.</p>
+      <p>Data licenses cover public-record aggregation and software access only. They do not constitute legal advice, tax advice, appraisal work, or Form TC107 filing representation. See the <a href="../../tc107-guide/">Form TC107 guide</a> and <a href="../tc101-vs-tc107/">TC101 vs. TC107 overview</a> for official filing rules.</p>
+
+      <aside class="reader-takeaway" aria-label="Request a sample extract">
+        <h2>Request a sample schema or invoice</h2>
+        <p>Email <a href="mailto:loschi.pablo@gmail.com?subject=Firm%20Data%20or%20API%20License%20Request">loschi.pablo@gmail.com</a> with your firm type and whether you want a portfolio CSV, API key, or multi-building aggregate packet. I will reply with a redacted sample CSV header and JSON schema before any payment.</p>
+      </aside>
+
+      <p class="stories-home-link"><a class="tool-button" href="mailto:loschi.pablo@gmail.com?subject=Firm%20Data%20or%20API%20License%20Request">Request schema &amp; pricing →</a> <a class="tool-button secondary" href="../for-buildings/">Free single-building PDF</a> <a class="tool-button secondary" href="../../data/">Open research dataset</a></p>
+
+      <section class="story-sources" id="sources">
+        <h2>Sources</h2>
+        <p>NYC Department of Finance FY2027 final assessment roll (market values match the July 24, 2026 supplemental roll across all 923,030 covered homes); NYC Open Data comparable-rental income filings; ACRIS public deed records (2016–2025). This page describes public-record data products, not legal, tax, or appraisal advice.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer"><div class="wrap footer-inner footer-one-line"><p>Research by <a href="../../#about">Pablo Loschi</a> · <a href="../../pied-a-terre/">Live Lookup</a> · <a href="../../tc107-guide/">TC107 Guide</a> · <a href="../../march-1-deadline/">Appeal deadlines</a> · <a href="../../data/">Data</a> · <a href="../../privacy/">Privacy</a> · <a href="../../terms/">Terms</a> · <a href="../../refunds/">Refunds</a></p></div></footer>
+  <script type="module" src="../../assets/analytics.js"></script>
+</body>
+</html>
