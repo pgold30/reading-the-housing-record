@@ -775,3 +775,53 @@ button:disabled { cursor: not-allowed; opacity: .65; }
   .brand-name { font-size: 11px; }
   .brand-series { font-size: .65rem; }
 }
+
+/* ===== Shared look, 26 Dec 2026: sentence case, fewer boxes, no colored bars ===== */
+html .brand-name { font-size: 17px; letter-spacing: 0; text-transform: none; }
+html .site-nav a, html .site-nav a.nav-cta { font-size: 15px !important; letter-spacing: 0 !important; text-transform: none !important; }
+@media (min-width: 851px) { html .site-nav a.nav-cta { background: none !important; color: var(--accent) !important; padding: 0 !important; } }
+html :is(.eyebrow, .tool-button, .hero-kicker, .stitch-section-link, .card-bottom a, .sidebar h2, .copy-btn, .dn-label, .number, .companion-badge, .companion-kind, .hv-label, .flow-label, .hub-kicker, .metric h2, .press-editorial-cta, .resource-panel h2, .lookup-result-kind, .lookup-badge, .mobile-disclosure, .story-read, .story-topics a, .story-next-grid span, .stories-section-title h2, .wedge-download, .wedge-table thead, .btn-primary, .btn-secondary),
+html :is(.tool-table, .guide-table, .resource-table, .explorer-table, .tax-table) :is(th, td)::before, html :is(.tool-table, .guide-table, .resource-table) th { text-transform: none; letter-spacing: 0; }
+html .eyebrow { font-size: 15px; font-weight: 500; }
+html .breadcrumbs ~ .eyebrow { display: none; }
+html .tool-button, html .btn-primary, html .btn-secondary { font-size: 15px; }
+html :is(.sidebar h2, .resource-panel h2, .stories-section-title h2) { font-family: var(--font-serif); font-size: 1.3rem; color: var(--ink); }
+html :is(.story-read, .press-editorial-cta, .stitch-section-link, .copy-btn, .story-topics a, .mobile-disclosure) { font-size: 15px; }
+html .metric h2, html :is(.tool-table, .guide-table, .resource-table) th { font-size: 14px; }
+/* bars */
+html :is(.metric, .chart-card, .guide-card, .example-record, .tax-tool, .press-editorial-card, .press-download, .resource-panel, .lookup-card, .story-feature, .story-card, .sidebar, .theory-card, .benchmark-pillar, .companion-video-card, .wedge-explorer, .program-data, .program-branches article) { border-top: 1px solid var(--line); }
+html :is(.scope-box, .hero-note, .credit-line, .resource-explore, .press-feature, .reader-takeaway, .companion-card, .companion-audio-card, .scope-note, .wedge-context, .reader-summary, .flow-card, .hv-step) { border-left: 1px solid var(--line); }
+html .story-text p.story-pull { border-left: 0; padding-left: 0; }
+html .reader-takeaway, html .scope-box { border: 0; }
+/* number tiles become a plain row of figures */
+html .metric { background: none; border: 0; padding: 0; }
+html .metric-grid { gap: 28px; margin: 30px 0; }
+html .metric strong { font-family: var(--font-serif); font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
+html .metric p { font-size: 14px; }
+html :is(.tool-table td, .example-record dd strong, .tax-jump, .tax-bar-label strong, .calc-input, .story-card-meta, .story-data td, .stat-value, .resource-count) { font-family: var(--font-sans); font-variant-numeric: lining-nums tabular-nums; }
+html .lookup-subpanel { background: none; border: 0; padding-inline: 0; }
+html .lookup-card { border: 0; background: none; padding: 26px 0; }
+html :is(.guide-card, .example-record) { background: none; border-width: 1px 0 0; border-radius: 0; padding-inline: 0; }
+html .sidebar, html .resource-panel { background: none; border-width: 1px 0 0; border-radius: 0; padding-inline: 0; }
+html .press-editorial-card { background: none; border-width: 1px 0 0; padding-inline: 0; }
+/* second-home section menu: plain links that wrap instead of running off the page */
+@media (min-width: 851px) {
+  html .hub-subnav-inner { display: flex; flex-wrap: wrap; gap: 4px 22px; overflow: visible; padding-block: 10px; }
+  html .hub-subnav a { background: none; border: 0; padding: 4px 0; min-height: 28px; font-size: 15px; font-weight: 500; color: var(--ink); text-decoration: none; }
+  html .hub-subnav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  html .hub-subnav a[aria-current="page"] { background: none; color: var(--accent-dark); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  html .hub-kicker { display: none; }
+}
+#building-report { border-top-width: 1px; }
+#building-report button, #building-download { text-transform: none; letter-spacing: 0; }
+html .tool-button.secondary { background: none; border-color: transparent; padding-inline: 8px; text-decoration: underline; text-underline-offset: 4px; }
+html :is(.eyebrow, .tool-button, .btn-primary, .btn-secondary, .story-topics a, .mobile-disclosure, #building-report button, #building-download) { text-transform: none !important; letter-spacing: 0 !important; }
+html .metric { border: 0 !important; }
+@media (min-width: 721px) and (max-width: 850px) {
+  html .site-nav a.nav-cta { background: none !important; color: var(--accent) !important; padding: 0 !important; }
+  html .site-nav { gap: 6px 18px; }
+  html .hub-subnav-inner { flex-wrap: wrap; gap: 2px 18px; overflow: visible; }
+  html .hub-subnav a { background: none; border: 0; padding: 4px 0; font-size: 15px; font-weight: 500; }
+  html .hub-subnav a[aria-current="page"] { background: none; color: var(--accent-dark); text-decoration: underline; text-underline-offset: 6px; }
+  html .hub-kicker { display: none; }
+}

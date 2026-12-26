@@ -18,42 +18,32 @@
   <link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=20261221stitch2">
   <link rel="stylesheet" href="../assets/site.css?v=20261221stitch4">
   <link rel="stylesheet" href="../assets/stories.css?v=20261221stitch4">
-  <link rel="stylesheet" href="../assets/tools.css?v=20261221stitch4">
+  <link rel="stylesheet" href="../assets/tools.css?v=20261226">
   <link rel="stylesheet" href="../assets/pied-a-terre/checker.css?v=20261221stitch4">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Overview","item":"https://nychousingdata.com/"},{"@type":"ListItem","position":2,"name":"Pied-à-terre checker","item":"https://nychousingdata.com/pied-a-terre/"}]},{"@type":"WebApplication","name":"NYC Pied-a-Terre Surcharge & Live Unit Checker","url":"https://nychousingdata.com/pied-a-terre/","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"Live parcel-level NYC FY2026-27 Department of Finance Final Roll lookup covering 923,030 covered residential homes for enacted Phase 1 pied-a-terre surcharge brackets and threshold status.","creator":{"@type":"Person","name":"Pablo Loschi","sameAs":"https://orcid.org/0009-0004-9455-4713"},"isBasedOn":"https://doi.org/10.5281/zenodo.24605004"}]}</script>
-<link rel="stylesheet" href="../assets/pied-a-terre/guide.css?v=20261225"></head>
+<link rel="stylesheet" href="../assets/pied-a-terre/guide.css?v=20261226"></head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header"><div class="header-inner"><a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><img src="../assets/logo.svg?v=20261221stitch2" width="26" height="26" alt=""></span><span class="brand-name">NYC Housing Data</span></a><nav class="site-nav" aria-label="Main navigation"><a href="../explore/">Explore</a><a href="../stories/">Stories</a><a href="../#papers">Research</a><a href="../data/">Data</a><a href="../press/">Press</a><a href="../#about">About</a><a class="nav-cta" href="../pied-a-terre/" style="background:#C5A059;color:#1C1E1C;border-radius:2px;padding:7px 14px;text-decoration:none;font-weight:600;text-transform:uppercase;letter-spacing:.09em;font-size:.75rem;white-space:nowrap">Pied-à-terre tax</a></nav></div></header>
+  <header class="site-header"><div class="header-inner"><a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><img src="../assets/logo.svg?v=20261221stitch2" width="26" height="26" alt=""></span><span class="brand-name">NYC Housing Data</span></a><nav class="site-nav" aria-label="Main navigation"><a href="../explore/">Explore</a><a href="../stories/">Stories</a><a href="../#papers">Research</a><a href="../data/">Data</a><a href="../press/">Press</a><a href="../#about">About</a><a class="nav-cta" href="../pied-a-terre/">Pied-à-terre tax</a></nav></div></header>
 
   <main id="main" class="pat-app">
     <section class="deco-hero" aria-label="NYC pied-à-terre tax checker">
       <div class="pat-inner">
-        <div class="deco-status-strip">
-          <div class="deco-status-left">
-
-            <span id="statusBadge" class="status-pill">Loading city records…</span>
-            <span id="citywideMeta" class="meta-summary">2026–27 NYC DOF Roll · 923,030 homes indexed</span>
-          </div>
-          <span class="deco-status-date">City values as of July 24, 2026</span>
-        </div>
-
         <div class="deco-hero-grid">
           <div class="deco-hero-left">
             <div class="deco-title-block">
-              <div class="deco-accent-bar" aria-hidden="true"></div>
+              
               <div>
                 <h1>NYC pied-à-terre tax checker</h1>
-                <p class="deco-hero-sub">Look up your home’s city value, check your bill and see if you’re exempt.</p>
-                <p class="deco-hero-sub"><strong>The first bills are due January 4, 2027.</strong> <a href="got-a-bill/" style="color:inherit;text-decoration:underline">Got a bill?</a></p>
+                <p class="deco-hero-sub">See the value the city uses for your home and whether it reaches the tax. The first bills are due January 4, 2027.</p>
               </div>
             </div>
 
             <div class="deco-controls">
               <div>
-                <span class="deco-step-label">Your address or 10-digit tax lot number</span>
+                
                 <form id="searchForm" class="search-shell" role="search" autocomplete="off">
-                  <label class="sr-only" for="parcelSearch">Search by street address, apartment or tax lot number</label>
+                  <label class="calm-label" for="parcelSearch">Your address or 10-digit tax lot number</label>
                   <div class="search-input-row">
                     <div class="deco-input-wrap">
                       <span class="deco-search-icon" aria-hidden="true">
@@ -71,26 +61,19 @@
                       >
                     </div>
                     <button id="clearSearchBtn" class="clear-btn" type="button" hidden>Clear</button>
-                    <button id="searchSubmitBtn" class="search-submit" type="submit">Check</button>
+                    <button id="searchSubmitBtn" class="search-submit" type="submit">Look up my home</button>
                   </div>
                   <ul id="autocompleteList" class="autocomplete-list" role="listbox" hidden></ul>
                 </form>
-                <nav class="pat-action-cards" aria-label="Bills and appeals">
-          <a class="pat-action-card" href="got-a-bill/"><span>Check my bill</span><span class="pat-arrow" aria-hidden="true">→</span></a>
-          <a class="pat-action-card" href="got-a-bill/#self-check"><span>Am I exempt?</span><span class="pat-arrow" aria-hidden="true">→</span></a>
-          <a class="pat-action-card" href="../tc107-guide/"><span>How to appeal</span><span class="pat-arrow" aria-hidden="true">→</span></a>
-          <a class="pat-action-card" href="got-a-bill/#corrected-bill"><span>Bill adjustment</span><span class="pat-arrow" aria-hidden="true">→</span></a>
-        </nav>
-                <a class="letter-link" href="../march-1-deadline/#corrected-notice">Got a December 1 letter about residency?</a>
                 <div id="errorBanner" class="alert-banner" role="alert" hidden></div>
               </div>
 
               <div>
-                <span class="deco-step-label">Try an example</span>
+                <span class="calm-try">Try an example</span>
                 <div id="examplePills" class="preset-row" aria-label="Sample lookups"></div>
               </div>
 
-              <div class="deco-footer-row">
+              <div class="deco-footer-row"><span id="statusBadge" class="status-pill" role="status">Loading city records…</span><span id="citywideMeta" hidden></span>
                 <details class="checker-terms">
                   <summary>What do DOF, BBL and TC107 mean?</summary>
                   <dl class="terms-list">
@@ -99,35 +82,19 @@
                     <dt>TC107</dt><dd>The Tax Commission form for appealing the surcharge, either because the home is a primary residence or because the value is too high.</dd>
                   </dl>
                 </details>
-                <p class="deco-privacy-line">Different notice? <a href="mailto:loschi.pablo@gmail.com?subject=Pied-%C3%A0-terre%20value%20check">Tell me</a> · <a href="../privacy/">Lookup privacy</a></p>
+                <p class="deco-privacy-line">Different notice? <a href="mailto:loschi.pablo@gmail.com?subject=Pied-%C3%A0-terre%20value%20check">Tell me</a> <a href="../privacy/">Lookup privacy</a></p>
               </div>
             </div>
           </div>
 
           <aside class="deco-sandstone-card" aria-label="Second-home tax cutoffs and rates">
-            <div class="deco-card-head">
-              <div>
-                <p class="deco-card-eyebrow">NY Tax Law Article 30-C · FY2026–27</p>
-                <h2>Which value counts?</h2>
-              </div>
-              <span class="deco-card-badge">2026–27</span>
-            </div>
-
-            <div class="deco-metric-row">
-              <div>
-                <p class="deco-metric-label">Condos &amp; co-ops</p>
-                <p class="deco-metric-value">$1,000,000</p>
-              </div>
-              <div>
-                <p class="deco-metric-label">1–3 family houses</p>
-                <p class="deco-metric-value">$5,000,000</p>
-              </div>
-              <div>
-                <p class="deco-metric-label">Condo &amp; co-op rates</p>
-                <p class="deco-metric-value is-amber">4% – 6.5%</p>
-              </div>
-            </div>
-
+            <h2>Who pays in 2026–27?</h2>
+            <p>The tax applies to second homes with a city value at or above:</p>
+            <dl class="calm-cutoffs">
+              <div><dt>Condos and co-ops</dt><dd>$1,000,000</dd></div>
+              <div><dt>One- to three-family houses</dt><dd>$5,000,000</dd></div>
+            </dl>
+            <p>Condos and co-ops pay 4% to 6.5% of the whole value each year.</p>
             <details class="rate-more"><summary>How the condo and co-op rates work</summary><div class="deco-rate-block">
               <div class="deco-rate-head">
                 <span class="deco-metric-label">Condo &amp; co-op annual surcharge brackets</span>
@@ -139,22 +106,24 @@
                 <div class="deco-rate-seg-3"></div>
               </div>
               <div class="deco-rate-labels">
-                <span><strong>4.0%</strong>$1M – $3M</span>
-                <span><strong>5.25%</strong>Above $3M – $5M</span>
+                <span><strong>4.0%</strong>$1M to $3M</span>
+                <span><strong>5.25%</strong>Above $3M to $5M</span>
                 <span><strong>6.5%</strong>Above $5M</span>
               </div>
             </div>
 
-            </details><div class="deco-exempt-box">
-              <div>
-                <strong>Primary residence exemption</strong>
-                <p>Was this the main home of the owner, a qualifying relative or a tenant on January 5, 2026? A tenant or subtenant needs an arm’s-length lease of at least one year.</p>
-              </div>
-              <a class="deco-exempt-link" href="exemptions/">Who qualifies →</a>
-            </div>
+            </details>
+            <p class="calm-exempt"><strong>Primary residences are exempt.</strong> The home must have been the main home of the owner, a qualifying relative or a tenant on January 5, 2026. A tenant or subtenant needs an arm’s-length lease of at least one year. <a href="exemptions/">See who qualifies</a></p>
+            <p>Use the market value on your city notice. Your purchase price can be very different. This checker uses city values as of July 24, 2026.</p>
+          </aside><nav class="calm-next" aria-label="Bills and appeals">
+      <a href="got-a-bill/">Check my bill</a>
+      <a href="got-a-bill/#self-check">See if I’m exempt</a>
+      <a href="../tc107-guide/">File an appeal</a>
+      <a href="got-a-bill/#corrected-bill">Understand a bill adjustment</a>
+      <a href="../march-1-deadline/#corrected-notice">Answer a December 1 letter</a>
+    </nav>
 
-            <p class="deco-card-foot">Use the market value on your city notice. Your purchase price can be very different. A home at or above the cutoff may still be exempt.</p>
-          </aside>
+    
         </div>
       </div>
     </section>
@@ -315,7 +284,7 @@
       <div class="pat-inner">
         <div class="pat-section-bar">
           <h2 id="next-heading">Second-home tax guides</h2>
-          <div class="pat-section-rule" aria-hidden="true"></div>
+          
         </div>
         <div class="guide-columns">
           <div>
@@ -355,7 +324,7 @@
             <p>The checker shows the city’s value, the cutoff and the estimated yearly charge. The report adds more detail.</p>
             <p>See which rental buildings the city used to value your home, where available. The PDF also includes nearby sales, past appeals and a checklist for Form TC107.</p>
             <p data-paid-text="If your home reaches the cutoff, you can order the report from your result.">If your home reaches the cutoff, enter your email in the search result to download the free PDF.</p>
-            <p><a href="#parcelSearch">Find my home</a> · <a href="./?bbl=1011714520">Try a sample condo</a></p>
+            <p><a href="#parcelSearch">Find my home</a> <a href="./?bbl=1011714520">Try a sample condo</a></p>
             <details class="fold"><summary>Why can one dollar make a difference?</summary>
               <p>Under the 2026–27 formula, a taxable condo with a city value of $999,999 falls below the cutoff. At $1 million, 4% applies to the whole value, or $40,000 a year. <a href="../stories/first-second-home-tax-bills/">Some first bills were lower</a>.</p>
               <p>If the city lowers the value on appeal, the charge can fall. If it accepts a primary residence exemption, the charge is removed.</p>
@@ -366,7 +335,7 @@
           <div class="pat-report-right">
             <a class="report-preview" href="https://api.nychousingdata.com/v1/report/sample.pdf" target="_blank" rel="noopener">
               <img src="../assets/pied-a-terre/sample-unit-page1.png?v=20261204free" width="935" height="1210" alt="" loading="lazy">
-              <span>See both pages of a sample report (PDF) →</span>
+              <span>See both pages of a sample report (PDF)</span>
             </a>
           </div>
         </div>
@@ -376,9 +345,9 @@
       <div class="pat-inner">
         <div class="pat-b2b-panel">
           <div class="pat-b2b-copy">
-            <div class="hero-kicker">For managing agents, boards and firms</div>
+            
             <h2 id="for-firms-heading">A report for your board</h2>
-            <p>Get a building checklist and rental comparisons where available. Building-level data ($1,500 a year) and API access on request.</p>
+            <p>For managing agents, boards and firms. Get a building checklist and rental comparisons where available. Building-level data ($1,500 a year) and API access on request.</p>
             <p>Public city records only. No owner names, no unit lists.</p>
           </div>
           <div class="b2b-actions">
