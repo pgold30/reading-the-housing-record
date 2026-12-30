@@ -685,7 +685,7 @@
     renderCoopPanel(p, scope, needsApt ? null : data.coop_default_estimate);
     if (needsReview) els.coopCalculatorCard.hidden = true;
     renderBuildingContext(p, data.building_context, Boolean(data.evidence_gated), scope.is_coop_building);
-    renderAcrisSales(data.acris_sales);
+    renderAcrisSales(data.acris_sales, scope.is_coop_building);
     renderIncomeContext(data.income_context);
     renderDisclaimers(data.disclaimers);
     const collapseMobile = Boolean(window.matchMedia && window.matchMedia("(max-width: 760px)").matches);
@@ -880,6 +880,13 @@
   function renderBuildingContext(p, ctx, evidenceGated, isCoop) {
     els.blockUnitsTableWrap.hidden = true;
     els.blockUnitsTableWrap.innerHTML = "";
+    // Condos are grouped by building; co-ops and houses are grouped by tax block.
+    const byBlock = String(ctx.grouping || "").startsWith("block:");
+    document.getElementById("buildingCardTitle").textContent = byBlock ? "On your block" : "Your building";
+    document.getElementById("buildingCardNote").textContent = byBlock
+      ? "Homes and buildings on the same tax block. A co-op building counts once."
+      : "Compare other units in the same condo building.";
+    els.loadBlockUnitsBtn.textContent = byBlock ? "Show properties on this block" : "Show units in this building";
     const hideBulk = Boolean(evidenceGated || apiFlags.bulkRequiresKey);
     els.loadBlockUnitsBtn.hidden = hideBulk;
 
@@ -887,7 +894,7 @@
     if (evidenceGated) {
       extraHtml = `
         <div class="locked-box">
-          <div><strong>In the ${reportNoun()}:</strong> city values for up to 12 other units in the building, to compare with yours.</div>
+          <div><strong>In the ${reportNoun()}:</strong> ${byBlock ? "city values for up to 12 other properties on the block" : "city values for up to 12 other units in the building"}, to compare with yours.</div>
           <button type="button" class="btn-primary btn-sm js-unlock-pdf">${unlockLabel()}</button>
         </div>
       `;
@@ -897,7 +904,7 @@
 
     els.buildingContextSummary.innerHTML = `
       <table class="kv-table">
-        <tr><th>Properties in this building or block</th><td>${fmtNum(ctx.parcel_count)}</td></tr>
+        <tr><th>${byBlock ? "Properties on this block" : "Properties in this building"}</th><td>${fmtNum(ctx.parcel_count)}</td></tr>
         <tr><th>At or over the line</th><td>${fmtNum(ctx.above_threshold_parcels ?? ctx.above_threshold_count)}</td></tr>
         <tr><th>Near a rate line</th><td>${fmtNum(ctx.near_boundary_parcels ?? ctx.near_boundary_count)}</td></tr>
         ${isCoop ? "" : `<tr><th>Yearly surcharge if none is a primary residence</th><td>${fmtUsd(ctx.total_illustrative_annual_surcharge)}</td></tr>`}
@@ -906,10 +913,14 @@
     `;
   }
 
-  function renderAcrisSales(acris) {
+  function renderAcrisSales(acris, isCoop) {
+    // A co-op lot carries the whole building's value, so a ratio to one apartment's sale means nothing.
+    const showRatio = Boolean(acris && acris.finmkttot_to_last_sale_ratio && !isCoop);
     if (acris && acris.gated) {
-      const ratioNote = acris.finmkttot_to_last_sale_ratio
+      const ratioNote = showRatio
         ? `<p class="muted-line">Latest DOF Market Value / Last Sale Ratio: <strong>${Number(acris.finmkttot_to_last_sale_ratio).toFixed(2)}x</strong> (${fmtNum(acris.sale_count)} indexed parcel sale${acris.sale_count === 1 ? "" : "s"})</p>`
+        : isCoop
+        ? `<p class="muted-line">Recorded sales found for this building: ${Number(acris.sale_count) >= 10 ? "10 or more" : fmtNum(acris.sale_count || 0)}.</p>`
         : `<p class="muted-line">${fmtNum(acris.sale_count || 0)} direct parcel sale(s) plus building/ZIP comparable sales indexed in this roll.</p>`;
       els.acrisSalesWrap.innerHTML = `
         ${ratioNote}
@@ -929,7 +940,7 @@
       `;
       return;
     }
-    const ratioNote = acris.finmkttot_to_last_sale_ratio
+    const ratioNote = showRatio
       ? `<p class="muted-line">Latest DOF Market Value / Last Sale Ratio: <strong>${Number(acris.finmkttot_to_last_sale_ratio).toFixed(2)}x</strong></p>`
       : "";
     const rows = acris.recent_sales

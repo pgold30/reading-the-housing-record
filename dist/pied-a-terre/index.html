@@ -246,10 +246,10 @@
           <div class="two-col-grid">
             <article class="card building-card">
               <details class="card-accordion" open>
-                <summary class="card-accordion-summary">Your building</summary>
+                <summary class="card-accordion-summary" id="buildingCardTitle">Your building</summary>
                 <div class="card-accordion-body">
                   <div class="card-head-split">
-                    <span class="small-note">Compare other units in the same condo building.</span>
+                    <span id="buildingCardNote" class="small-note">Compare other units in the same condo building.</span>
                     <button id="loadBlockUnitsBtn" class="btn-secondary btn-sm" type="button">Show units in this building</button>
                   </div>
                   <div id="buildingContextSummary"></div>
@@ -364,7 +364,7 @@
   <script>
     window.PIED_A_TERRE_API_BASE = "https://api.nychousingdata.com";
   </script>
-  <script src="../assets/pied-a-terre/checker.js?v=20261225b"></script>
+  <script src="../assets/pied-a-terre/checker.js?v=20261230a"></script>
   <script type="module" src="../assets/analytics.js?v=20261221stitch4"></script>
 </body>
 </html>
