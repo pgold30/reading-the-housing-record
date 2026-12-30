@@ -33,8 +33,8 @@
     const taxClass = String(item.tax_class || "");
     const coop = /coop_building/.test(item.property_kind || "");
     if (taxClass.startsWith("1")) return { form: "TC108", due: "March 15, 2027", who: "" };
-    if (coop) return { form: "TC101", due: "March 1, 2027", who: "The co-op files for the whole building, so ask your board or managing agent." };
-    if (/^R/.test(item.bldg_class || "")) return { form: "TC109", due: "March 1, 2027", who: "A condo board can file one application for several apartments, so ask yours before filing on your own." };
+    if (coop) return { form: "TC101", due: "March 1, 2027", who: "The co-op does this for the whole building, so ask your board or managing agent." };
+    if (/^R/.test(item.bldg_class || "")) return { form: "TC109", due: "March 1, 2027", who: "A condo board can do this for several apartments at once, so ask yours first." };
     return { form: "TC101", due: "March 1, 2027", who: "" };
   }
 
@@ -44,13 +44,13 @@
     const link = el("a");
     link.href = "../pied-a-terre/?bbl=" + encodeURIComponent(item.bbl);
     if (/coop_building/.test(item.property_kind)) {
-      p.append("For the second-home tax, the city values each co-op apartment on its own. ");
+      p.append("For the second-home tax, the city looks at each apartment on its own. ");
       link.textContent = "Look up your apartment";
     } else {
       const line = item.schedule_type === "house_1_to_3" ? 5000000 : 1000000;
       p.append(item.finmkttot >= line
-        ? `This home is at or above the ${usd(line)} line for the city’s second-home tax. Primary residences are exempt. `
-        : `This home is below the ${usd(line)} line where the city’s second-home tax starts. `);
+        ? `This is high enough for the city’s second-home tax, which starts at $${line / 1e6} million for this kind of home. Primary residences don’t pay it. `
+        : `This is too low for the city’s second-home tax, which starts at $${line / 1e6} million for this kind of home. `);
       link.textContent = "See the full result";
     }
     p.append(link, ".");
@@ -66,14 +66,14 @@
     const heading = el("h2", item.full_address);
     heading.tabIndex = -1;
     card.append(heading);
-    card.append(el("p", coop ? "City market value for the whole building, 2026–27" : "City market value, 2026–27", "notice-label"));
+    card.append(el("p", coop ? "What the city says the whole building is worth, 2026–27" : "What the city says it’s worth, 2026–27", "notice-label"));
     card.append(el("p", value ? usd(value) : "No value listed", "notice-value"));
     if (value && before) {
       card.append(el("p", before === value ? "The same as the year before." : `The year before it was ${usd(before)}.`));
     }
-    card.append(el("p", "Your January notice will show a new value, for the tax year that starts July 1, 2027, next to this one."));
+    card.append(el("p", "In mid-January the city will mail a new value, for the tax year that starts July 1, 2027."));
     const file = el("p");
-    file.append("To appeal the assessed value, file ", el("strong", "Form " + a.form), ". The Tax Commission must receive it by ", el("strong", a.due), ".", a.who ? " " + a.who : "");
+    file.append("If you want to appeal that one, send ", el("strong", "Form " + a.form), " to the Tax Commission. It has to arrive by ", el("strong", a.due), ".", a.who ? " " + a.who : "");
     card.append(file);
     const second = secondHome(item);
     if (second) card.append(second);
