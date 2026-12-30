@@ -71,9 +71,9 @@
     if (value && before) {
       card.append(el("p", before === value ? "The same as the year before." : `The year before it was ${usd(before)}.`));
     }
-    card.append(el("p", "Your January notice will show a new value, for the tax year that starts July 1, 2027. Compare it with this one."));
+    card.append(el("p", "Your January notice will show a new value, for the tax year that starts July 1, 2027, next to this one."));
     const file = el("p");
-    file.append("To appeal, file ", el("strong", "Form " + a.form), ". The Tax Commission must receive it by ", el("strong", a.due), ".", a.who ? " " + a.who : "");
+    file.append("To appeal the assessed value, file ", el("strong", "Form " + a.form), ". The Tax Commission must receive it by ", el("strong", a.due), ".", a.who ? " " + a.who : "");
     card.append(file);
     const second = secondHome(item);
     if (second) card.append(second);
