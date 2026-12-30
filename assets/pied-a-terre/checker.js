@@ -916,12 +916,14 @@
   function renderAcrisSales(acris, isCoop) {
     // A co-op lot carries the whole building's value, so a ratio to one apartment's sale means nothing.
     const showRatio = Boolean(acris && acris.finmkttot_to_last_sale_ratio && !isCoop);
+    const ratioPct = showRatio ? Number(acris.finmkttot_to_last_sale_ratio) * 100 : 0;
+    const ratioText = `The city’s value is ${ratioPct < 1 ? "less than 1" : `about ${fmtNum(Math.round(ratioPct))}`}% of the last recorded sale price.`;
+    const saleCount = Number((acris && acris.sale_count) || 0);
+    const countText = `Recorded sales found for this ${isCoop ? "building" : "home"}: ${saleCount >= 10 ? "10 or more" : fmtNum(saleCount)}.`;
     if (acris && acris.gated) {
       const ratioNote = showRatio
-        ? `<p class="muted-line">Latest DOF Market Value / Last Sale Ratio: <strong>${Number(acris.finmkttot_to_last_sale_ratio).toFixed(2)}x</strong> (${fmtNum(acris.sale_count)} indexed parcel sale${acris.sale_count === 1 ? "" : "s"})</p>`
-        : isCoop
-        ? `<p class="muted-line">Recorded sales found for this building: ${Number(acris.sale_count) >= 10 ? "10 or more" : fmtNum(acris.sale_count || 0)}.</p>`
-        : `<p class="muted-line">${fmtNum(acris.sale_count || 0)} direct parcel sale(s) plus building/ZIP comparable sales indexed in this roll.</p>`;
+        ? `<p class="muted-line">${ratioText} ${countText}</p>`
+        : `<p class="muted-line">${countText}</p>`;
       els.acrisSalesWrap.innerHTML = `
         ${ratioNote}
         <div class="locked-box">
@@ -933,24 +935,21 @@
     }
     if (!acris || !acris.recent_sales || acris.recent_sales.length === 0) {
       els.acrisSalesWrap.innerHTML = `
-        <p class="muted-line">
-          No ACRIS residential sales linked to BBL ${escapeHtml(currentParcel.parcel.bbl)} in this index
-          (optional <code>sales.csv.gz</code> + <code>links.csv.gz</code> linkage applies when loaded at build time).
-        </p>
+        <p class="muted-line">I found no recorded sale for this property.</p>
       `;
       return;
     }
     const ratioNote = showRatio
-      ? `<p class="muted-line">Latest DOF Market Value / Last Sale Ratio: <strong>${Number(acris.finmkttot_to_last_sale_ratio).toFixed(2)}x</strong></p>`
+      ? `<p class="muted-line">${ratioText}</p>`
       : "";
     const rows = acris.recent_sales
       .map(function (sale) {
         const financing =
           sale.financed === null
-            ? "Unlinked"
+            ? "Not matched"
             : sale.financed
-            ? `${sale.cema ? "CEMA Mortgage" : "Mortgage"} (${fmtUsd(sale.mortgage_amount)})`
-            : "Cash / No Mtge";
+            ? `${sale.cema ? "Mortgage (CEMA)" : "Mortgage"} (${fmtUsd(sale.mortgage_amount)})`
+            : "No mortgage found";
         return `
           <tr>
             <td>${escapeHtml(sale.sale_date || "N/A")}</td>
