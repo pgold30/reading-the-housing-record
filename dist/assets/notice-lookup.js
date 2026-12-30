@@ -97,7 +97,7 @@
     card.hidden = true;
     list.hidden = true;
     if (q.length < 3) {
-      status.textContent = "Enter a street address, such as 200 East 62 Street 3A.";
+      status.textContent = "Enter a street address, such as 101 Central Park West.";
       return;
     }
     const run = ++latest;
